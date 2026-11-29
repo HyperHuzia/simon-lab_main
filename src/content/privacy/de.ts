@@ -19,14 +19,14 @@ export const privacy: PrivacyCopy = {
       ],
     },
     {
-      title: 'Ohne Einwilligung',
+      title: 'Nur notwendige',
       body: [
         'Die Website setzt keine eigenen Cookies und sendet nichts an Google. Cloudflare, das die Website vor Bots schützt, setzt sein Sicherheits-Cookie cf_clearance, gültig für ein Jahr; es ist für diesen Schutz erforderlich und dient weder der Messung noch der Werbung. Die Filme auf der Startseite laufen aus den eigenen Dateien der Website. Die Filme, 3D-Modelle und das Beispieldokument auf den Leistungsseiten kommen vom eigenen Server von Simon Lab (demo.simon-lab.org): Ein Film lädt erst nach einem Klick auf Wiedergabe, das Dokument nach einem Klick und ein 3D-Modell von selbst, wenn sein Block in die Nähe des sichtbaren Bereichs der Seite kommt (wenn der Browser Daten sparen soll, erst nach einem Klick).',
         'Gespeichert wird nur die Wahl im Cookie-Banner, im lokalen Speicher des Browsers (localStorage, Schlüssel sl-consent), für 12 Monate; danach fragt das Banner erneut.',
       ],
     },
     {
-      title: 'Mit Einwilligung: Google Ads',
+      title: 'Nach „Alle akzeptieren“: Google Ads',
       body: [
         'Google Ads, betrieben von Google Ireland Limited, misst, ob ein Besuch über eine Anzeige zu einer Kontaktaufnahme geführt hat: ein Klick auf die E-Mail-Adresse oder auf eine Schaltfläche, die sie anzeigt, oder das Kopieren der Adresse. Dafür lädt die Website das Google-Tag, das Cookies wie _gcl_au und _gcl_aw für bis zu 90 Tage setzt und Google die Klick-ID der Anzeige, die Seitenadresse und technische Daten des Browsers einschließlich der IP-Adresse übermittelt. Es gibt kein Remarketing und keine Analyse.',
         'Google kann diese Daten auch außerhalb des Europäischen Wirtschaftsraums verarbeiten, wie seine Datenschutzerklärung beschreibt (policies.google.com).',

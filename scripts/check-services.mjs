@@ -6,21 +6,27 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ADS_ON } from '../src/config.ts';
 import { PRODUCTS } from '../src/data/price-list.ts';
-import { switchLang } from '../src/i18n/config.ts';
+import { langFromPath, switchLang } from '../src/i18n/config.ts';
+import { t } from '../src/i18n/ui.ts';
 
 const languages = ['en', 'pl', 'de'];
 const read = (route) => fs.readFileSync(path.join('dist', route, 'index.html'), 'utf8');
 const reveals = (html) => (html.match(/<button\b[^>]*\bdata-email-reveal(?:\s|=|>)/g) ?? []).length;
 
 /** what every services page holds: its canonical address and language alternates, one main heading, no email draft,
- * no form, no tag before consent, the cookie banner */
+ * no form, no tag before consent, the cookie banner with its two choices ("Accept all" first, "Only necessary") */
 function common(route, group, html) {
   assert.match(html, new RegExp('rel="canonical" href="https://simon-lab\\.org' + route + '"'));
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1, route + ': one main heading');
   assert.doesNotMatch(html, /data-mailto|data-subject|data-body|href="mailto:|Dane na początek|What we need to start|Angaben für den Einstieg/, route + ': no email draft or project input questionnaire');
   // the Google Ads tag is injected only after consent (src/components/Consent.astro): never a script tag in the HTML
   assert.doesNotMatch(html, /<form\b|<script\b[^>]*\bsrc="[^"]*googletagmanager\.com|google-analytics\.com/, route + ': no form, no tag before consent, no analytics');
-  if (ADS_ON) assert.match(html, /<section\b[^>]*\bdata-consent\b[^>]*\bhidden/, route + ': cookie banner, hidden until its script runs');
+  if (ADS_ON) {
+    assert.match(html, /<section\b[^>]*\bdata-consent\b[^>]*\bhidden/, route + ': cookie banner, hidden until its script runs');
+    const ui = t(langFromPath(route));
+    const choices = [...html.matchAll(/<button\b[^>]*\bdata-consent-choice="(\w+)"[^>]*>([^<]*)<\/button>/g)].map((m) => `${m[1]}: ${m[2].trim()}`);
+    assert.deepEqual(choices, [`granted: ${ui('consent.accept')}`, `denied: ${ui('consent.decline')}`], route + ': the banner offers two choices, "accept all" first');
+  }
   for (const [i, language] of languages.entries()) {
     assert.equal(switchLang(route, language), group[i], route + ': correct language destination');
     assert.ok(html.includes(`hreflang="${language}" href="https://simon-lab.org${group[i]}"`), route + ': language alternate');
@@ -74,13 +80,18 @@ for (const page of pages) {
 // the catalogue's closing block keeps the id an ad's sitelink leads to
 for (const route of same('/services/')) assert.match(read(route), /\bid="zapytanie"/, route + ': the closing block keeps #zapytanie');
 
-// the privacy note names Cloudflare's cookie once, the demo host, and links the general terms of cooperation
+// the privacy note names Cloudflare's cookie once and the demo host, links the general terms of cooperation and names
+// its sections on cookies after the banner's buttons
 const terms = same('/services/terms/');
 for (const [i, route] of same('/privacy/').entries()) {
   const main = read(route).match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? '';
   assert.equal((main.match(/cf_clearance/g) ?? []).length, 1, route + ': cf_clearance named once');
   assert.match(main, /demo\.simon-lab\.org/, route + ': the demo host named');
   assert.ok(main.includes(`href="${terms[i]}"`), route + ': a link to the general terms of cooperation');
+  // the sections on cookies are named after the banner's buttons
+  const ui = t(langFromPath(route));
+  assert.ok(main.includes(`>${ui('consent.decline')}</h2>`), route + ': a section named after "Only necessary"');
+  assert.match(main, new RegExp(`<h2[^>]*>[^<]*${ui('consent.accept')}[^<]*</h2>`), route + ': a section named after "Accept all"');
   checked++;
 }
 

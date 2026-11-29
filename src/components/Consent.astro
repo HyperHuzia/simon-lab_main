@@ -1,12 +1,14 @@
 ---
 // The cookie banner and the Google Ads tag in basic consent mode: a small card in a bottom corner (no backdrop, no
-// scroll lock, no focus trap; fixed, so it moves nothing), one sentence, a privacy link and two buttons of equal weight.
-// Before consent nothing is requested from Google: the gtag stub only queues commands. After "Accept" (now or stored)
-// the tag loads with ad storage granted and personalization and analytics denied, and one delegated listener sends the
-// contact conversion, at most once per page view, on a click on a mailto link or on a control marked
+// scroll lock, no focus trap; fixed, so it moves nothing), one sentence, a privacy link and two buttons of equal weight,
+// "Accept all" and "Only necessary" (the owner's labels of 2026-11-29; no third option, no close button: the card stays
+// until one is chosen). Before consent nothing is requested from Google: the gtag stub only queues commands. After
+// "Accept all" (now or stored) the tag loads with ad storage granted and personalization and analytics denied, and one
+// delegated listener sends the contact conversion, at most once per page view, on a click on a mailto link or on a control marked
 // data-conversion="contact", or on copying the address. The choice is kept in localStorage (sl-consent) for 12
 // months; anything marked data-consent-open (the footer's "Cookie settings", the privacy page) opens the banner again,
-// and "Decline" after consent removes the _gcl_ cookies and reloads the page, so the tag stops.
+// and "Only necessary" after consent removes the _gcl_ cookies and reloads the page, so the tag stops. The stored
+// values stay 'granted' and 'denied'.
 // Rendered only when GOOGLE_ADS holds a real tag id (ADS_ON in src/config.ts). Strings carry data-ui keys for the 404
 // page; without JavaScript the banner stays hidden, as nothing can load.
 import { path, type Lang } from '../i18n/config';
@@ -200,9 +202,12 @@ const ui = t(lang);
     gap: 0.5rem;
   }
 
+  /* a longer label ("Akceptuję wszystkie") may take two lines on a narrow phone, centred */
   .consent .btn {
     justify-content: center;
     padding: 0.62em 1em;
+    line-height: 1.2;
+    text-align: center;
   }
 
   @keyframes consent-in {
