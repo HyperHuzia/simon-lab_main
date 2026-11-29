@@ -1,10 +1,10 @@
 ---
 // "Price list and ordering terms. General terms of cooperation" (/services/terms/): the owner's full text of
 // 2026-11-28 (src/content/terms), linked under the price list, under the short terms of cooperation and from every
-// product page; at its end the link to the confidentiality terms and "Write to us". The price list's rules (the process
-// unit, the double rate, the project stages) live here, not on the product pages.
+// product page; at its end the link to the confidentiality terms and "Write to us" (`EmailReveal`, the address only).
+// The price list's rules (the process unit, the double rate, the project stages) live here, not on the product pages.
+import EmailReveal from '../components/EmailReveal.astro';
 import Icon from '../components/Icon.astro';
-import MailtoButton from '../components/MailtoButton.astro';
 import LegalDocument from '../components/services/LegalDocument.astro';
 import { ogImage } from '../data/media';
 import { servicesFor } from '../data/services';
@@ -28,12 +28,12 @@ const doc = termsFor(lang).terms;
   <section class="hp-sec terms">
     <LegalDocument lang={lang} doc={doc}>
       <p class="terms-more">
-        <a class="hp-more" href={path('/services/confidentiality/', lang)} data-keep-ref>
+        <a class="hp-more" href={path('/services/confidentiality/', lang)}>
           {ui('services.confidentiality')}
           <Icon name="arrow-right" size={15} />
         </a>
       </p>
-      <MailtoButton label={copy.order.write} subject={copy.hero.eyebrow} />
+      <EmailReveal label={copy.order.write} />
     </LegalDocument>
   </section>
 </Base>

@@ -81,7 +81,6 @@ export const services: ServicesCopy = {
   products: {
     cfd: {
       name: 'CFD-Simulation eines Apparats',
-      subject: 'CFD-Simulation',
       description: 'Die Antwort auf eine Frage zu einem Apparat: ob er durchmischt, ob er die Partikel in Schwebe hält, ob er die Wärme abführt, welcher Antrieb zu wählen ist.',
       about: {
         title: 'Was sie ist und wann sie hilft',
@@ -118,7 +117,6 @@ export const services: ServicesCopy = {
     },
     'strength-calculations': {
       name: 'Festigkeitsberechnungen (FEM)',
-      subject: 'Festigkeitsberechnungen',
       description: 'Die Prüfung, ob eine Tragkonstruktion oder ein Maschinenteil die Lasten trägt, bevor es in die Werkstatt geht.',
       handOver: [
         'ein 3D-Modell (STEP) oder bemaßte Zeichnungen',
@@ -139,7 +137,6 @@ export const services: ServicesCopy = {
     },
     'process-concept': {
       name: 'Verfahrenskonzept',
-      subject: 'Verfahrenskonzept',
       description: 'Welche Anlage, in welcher Variante und wo sie steht: von den Eingangsdaten, bei Bedarf vom Scan der Halle, bis zum Vergleich der Versionen.',
       handOver: [
         'Ziel und Kapazität: das Produkt, die Menge je Charge oder je Stunde',
@@ -159,7 +156,6 @@ export const services: ServicesCopy = {
     },
     'pid-simulation': {
       name: 'R&I-Fließbild mit Prozesssimulation',
-      subject: 'R&I-Fließbild mit Simulation',
       description: 'Eine Variante bis zu jeder Armatur und jeder Messstelle ausgearbeitet, mit Rezept, Verriegelungen und einem in der Simulation geprüften Chargenablauf. Auch für Anlagen, die bereits laufen und kein aktuelles Fließbild haben.',
       handOver: [
         'das Verfahrenskonzept (unseres oder Ihr eigenes), bei einer bestehenden Anlage ihre Dokumentation, Fotos und die Geräteliste',
@@ -180,7 +176,6 @@ export const services: ServicesCopy = {
     },
     'basic-engineering': {
       name: 'Basic Engineering',
-      subject: 'Basic Engineering',
       description: 'Die Prozesseinheit berechnet und in 3D modelliert, durch Berechnungen geprüft, mit einer vollständigen Dokumentation abgeschlossen. Die Dokumentation wird aus dem Modell erzeugt, und der verantwortliche Ingenieur prüft und verifiziert die Anlage.',
       handOver: ['das Verfahrenskonzept', 'Mediendaten und die Qualitätsanforderungen an das Produkt', 'Werksstandards: Werkstoffe, Armaturen, Kennzeichnung', 'ein Modell oder Zeichnungen des Aufstellungsorts'],
       receive: [
@@ -200,7 +195,6 @@ export const services: ServicesCopy = {
     },
     'detailed-design': {
       name: 'Ausführungsplanung der Anlage: Verfahrenstechnik, Mechanik, Automatisierung',
-      subject: 'Ausführungsplanung',
       description: 'Die Unterlagen, nach denen die Werkstatt fertigt und die Montage aufbaut: von den Ausführungszeichnungen bis zu den Schaltschränken und Kabeltrassen.',
       handOver: ['das Basic Engineering', 'die gewählten Lieferanten oder den Einkaufsstandard des Werks', 'die Montagebedingungen: Zugang, Transport, Produktionsstillstände'],
       receiveScope: 'über das Basic Engineering hinaus',
@@ -220,7 +214,6 @@ export const services: ServicesCopy = {
     },
     'assembly-drawings': {
       name: 'Zusammenbauzeichnungen von Maschinen',
-      subject: 'Zusammenbauzeichnungen von Maschinen',
       description: 'Eine Maschine oder ein Apparat, aus dem 3D-Modell gezeichnet: eine Zusammenbauzeichnung mit Abmessungen, Anschlüssen und Stückliste. Auch Prototyp-Apparate.',
       handOver: [
         'die Aufgabe der Maschine: was sie tun soll, mit welcher Leistung und mit welchem Medium',
@@ -244,7 +237,6 @@ export const services: ServicesCopy = {
     },
     'control-software': {
       name: 'Steuerungssoftware und Visualisierungsbilder',
-      subject: 'Steuerungssoftware',
       description: 'Das SPS-Programm und die Bedienbilder für eine Prozesseinheit, auf einer emulierten SPS geprüft, bevor sie auf die Anlage kommen.',
       handOver: [
         'das R&I-Fließbild mit Rezept und Verriegelungen (unseres oder Ihr eigenes)',
@@ -263,7 +255,6 @@ export const services: ServicesCopy = {
     },
     'building-scan': {
       name: 'Gebäudescan und BIM-Modell',
-      subject: 'Gebäudescan und BIM-Modell',
       description: 'Eine bestehende Halle oder ein Gebäude als Modell, in dem sich planen lässt: Scan vor Ort, BIM-Modell des Innenraums und 2D-Pläne aus dem Modell.',
       handOver: ['Zugang zum Gebäude für einige Stunden Scannen', 'was das Modell enthalten soll: Tragwerk, Wände, Tore, Installationen', 'vorhandene Zeichnungen, falls es sie gibt'],
       receive: [
@@ -276,7 +267,6 @@ export const services: ServicesCopy = {
     },
     'plant-inventory': {
       name: 'Bestandsaufnahme einer bestehenden verfahrenstechnischen Anlage',
-      subject: 'Bestandsaufnahme der Anlage',
       description: 'Eine laufende Anlage, als 3D-Modell nachgebildet: der Ausgangspunkt für eine Modernisierung, eine Erweiterung oder eine geordnete Dokumentation.',
       handOver: ['Zugang zur Anlage nach den Regeln des Werks', 'die vorhandene Dokumentation', 'den Umfang: welche Apparate und Leitungen'],
       receive: ['den Scan der Anlage zum Durchsehen', 'ein 3D-Modell der Apparate, Rohrleitungen, Armaturen und Konstruktionen', 'Apparate- und Rohrleitungslisten (XLSX)', 'Aufstellungszeichnungen aus dem Modell: Grundriss und Ansichten (PDF)'],
@@ -284,7 +274,6 @@ export const services: ServicesCopy = {
     },
     'architecture-concept': {
       name: 'Architekturkonzept für ein Industrieobjekt',
-      subject: 'Architekturkonzept',
       description: 'Das Werk um den Prozess: Halle, Räume und Gelände so angeordnet, wie es die Prozesslinie, der Transport und die Vorschriften verlangen.',
       handOver: ['Standort und Raumprogramm: was Platz finden muss', 'die Prozesslinie oder ihre Abmessungen und Medien', 'die Anforderungen des Investors: Belegschaft, Lager, Transport'],
       receive: [
@@ -302,7 +291,6 @@ export const services: ServicesCopy = {
     },
     'environmental-documentation': {
       name: 'Umweltdokumentation',
-      subject: 'Umweltdokumentation',
       description: 'Das Projektinformationsblatt und die Unterlagen für den Antrag auf die Entscheidung über die Umweltbedingungen, abgestimmt auf die Anlagenplanung.',
       handOver: [
         'eine Beschreibung des Vorhabens: was, wo und in welchem Umfang',
@@ -320,7 +308,6 @@ export const services: ServicesCopy = {
     },
     'grant-documentation': {
       name: 'Unterstützung bei Förderunterlagen',
-      subject: 'Förderunterlagen',
       description: 'Der technische Teil eines Förderantrags: Technologie, Umfang der Investition, Zeitplan und Budget, abgestimmt auf die Planung.',
       handOver: [
         'das Programm und den Aufruf, für den der Antrag gestellt wird',
@@ -338,7 +325,6 @@ export const services: ServicesCopy = {
     },
     'financial-model': {
       name: 'Finanzmodell',
-      subject: 'Finanzmodell',
       description: 'Ein Finanzmodell der Investition auf Grundlage der Projektdaten: Investitionen, Produktionskosten, Erlöse und Szenarien.',
       handOver: [
         'den Umfang der Investition und ihre Kosten, aus der Planung oder aus Angeboten',
@@ -356,7 +342,6 @@ export const services: ServicesCopy = {
     },
     'lab-procedures': {
       name: 'Laborverfahren und Standards der Qualitätskontrolle',
-      subject: 'Laborverfahren',
       description: 'Prüfverfahren und Standards der Qualitätskontrolle für einen chemischen Prozess: was geprüft wird, wie oft und welche Ergebnisse eine Charge freigeben.',
       handOver: [
         'eine Beschreibung des Prozesses und der Produkte',
@@ -374,7 +359,6 @@ export const services: ServicesCopy = {
     },
     'investment-supervision': {
       name: 'Überwachung der Investitionsdurchführung',
-      subject: 'Überwachung der Investitionsdurchführung',
       description: 'Die Errichtung der Anlage auf der Seite des Investors führen: Einkauf, Montageüberwachung, Abnahmen und Inbetriebnahme.',
       handOver: [
         'die Anlagenplanung, von uns oder von einem anderen Büro',

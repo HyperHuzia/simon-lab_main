@@ -138,7 +138,7 @@ export const shared: ProfilesShared = {
           app: 'iongrid',
           image: '/media/iongrid/ig-open-1920.webp',
           title: 'Automation and power',
-          description: 'Control cabinets and their power supply, built from manufacturers’ catalogue components, with heat-loss data and engineering registers.',
+          description: 'Power and control cabinet design using catalogue components and instrumentation, diagrams and instrumentation schedules, PLC programs and computer applications for process supervision and management.',
         },
         {
           app: 'plantmesh',

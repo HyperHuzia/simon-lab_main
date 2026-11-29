@@ -16,8 +16,6 @@ import type { Lang } from '../../i18n/config';
 
 export interface ProductCopy {
   name: string;
-  /** the email's subject of "Write to us" */
-  subject: string;
   /** one or two sentences under the name, also on its tile */
   description: string;
   /** a section under the introduction: what the service is and when it helps (the CFD page) */
@@ -63,7 +61,8 @@ export interface ServicesCopy {
   /** the terms of cooperation in brief (the owner's part C of 2026-11-28), under the price list: each point starts
    * with its lead in bold; under them the links to both legal pages */
   brief: { eyebrow: string; title: string; points: string[] };
-  /** orders by email, no form (MailtoButton): the invitation at the end of the services page */
+  /** orders by email, no form: the invitation at the end of the services page; `write` labels every contact button of
+   * the services pages (EmailReveal: a click shows the address in its place, no mail draft) */
   order: { eyebrow: string; title: string; body: string; write: string };
   /** sentences every product page carries */
   card: {

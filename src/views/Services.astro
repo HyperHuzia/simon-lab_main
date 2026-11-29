@@ -3,11 +3,13 @@
 // the owner's slogan with the supervising engineer under it and a contact block beside it (under it on a phone); the
 // open price list as tiles in their groups (each tile links its page and shows its "from" price), with the notes and the
 // terms' link under them; the terms of cooperation in brief, with the links to the terms and to the confidentiality
-// terms; the invitation to write, with one "Write to us" (no form).
+// terms; the invitation to write, with one "Write to us" (no form). Both "Write to us" buttons are `EmailReveal`: a
+// click shows the selectable address in the button's place, with no mail draft (the contact rule, AGENTS.md); the
+// closing block keeps the id `zapytanie`, where an ad's sitelink leads.
 // The price list's rules (the process unit, the double rate, the project stages) are on the terms page. Copy from
 // src/content/services (per language), prices from src/data/price-list.ts.
+import EmailReveal from '../components/EmailReveal.astro';
 import Icon from '../components/Icon.astro';
-import MailtoButton from '../components/MailtoButton.astro';
 import Rich from '../components/services/Rich.astro';
 import ServiceTiles from '../components/services/ServiceTiles.astro';
 import Slogan from '../components/Slogan.astro';
@@ -69,7 +71,7 @@ const jsonLd = {
     </header>
     <aside class="card sv-contact" aria-label={copy.order.write}>
       <p>{copy.hero.contact}</p>
-      <MailtoButton label={copy.order.write} subject={copy.hero.eyebrow} />
+      <EmailReveal label={copy.order.write} />
     </aside>
   </section>
 
@@ -83,7 +85,7 @@ const jsonLd = {
       <p>{copy.card.leadFrom}</p>
       <p>{copy.priceList.note}</p>
       <p>
-        <a class="hp-more" href={path('/services/terms/', lang)} data-keep-ref>
+        <a class="hp-more" href={path('/services/terms/', lang)}>
           {ui('services.terms')}
           <Icon name="arrow-right" size={15} />
         </a>
@@ -107,24 +109,24 @@ const jsonLd = {
       }
     </ul>
     <p class="sv-terms">
-      <a class="hp-more" href={path('/services/terms/', lang)} data-keep-ref>
+      <a class="hp-more" href={path('/services/terms/', lang)}>
         {ui('services.terms')}
         <Icon name="arrow-right" size={15} />
       </a>
-      <a class="hp-more" href={path('/services/confidentiality/', lang)} data-keep-ref>
+      <a class="hp-more" href={path('/services/confidentiality/', lang)}>
         {ui('services.confidentiality')}
         <Icon name="arrow-right" size={15} />
       </a>
     </p>
   </section>
 
-  <section class="hp-sec sv-order" aria-labelledby="sv-order-title">
+  <section class="hp-sec sv-order" id="zapytanie" aria-labelledby="sv-order-title">
     <header class="hp-head">
       <p class="hp-eyebrow">{copy.order.eyebrow}</p>
       <h2 class="hp-title" id="sv-order-title">{copy.order.title}</h2>
       <p class="hp-lede">{copy.order.body}</p>
     </header>
-    <MailtoButton label={copy.order.write} subject={copy.hero.eyebrow} />
+    <EmailReveal label={copy.order.write} />
   </section>
 </Base>
 
@@ -156,7 +158,7 @@ const jsonLd = {
     color: var(--text);
   }
 
-  .sv-contact :global(.write) {
+  .sv-contact :global(.email-contact) {
     margin-top: 1.25rem;
   }
 

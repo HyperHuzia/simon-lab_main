@@ -19,11 +19,12 @@ Simon Lab runs a private beta with trusted partners; open source is coming soon.
   - A page per service: https://simon-lab.org/services/<service>/, for example https://simon-lab.org/services/basic-engineering/
   - Price list and ordering terms, general terms of cooperation: https://simon-lab.org/services/terms/
   - General terms of confidentiality, with an agreement to sign: https://simon-lab.org/services/confidentiality/
+  - Three service landing pages, which the ads lead to: https://simon-lab.org/services/process-engineering/, https://simon-lab.org/services/automation/, https://simon-lab.org/services/tanks-mixing/ (Polish and German under their own slugs, listed in https://simon-lab.org/services.md)
 - Roadmap: https://simon-lab.org/roadmap/ (summary: https://simon-lab.org/roadmap.md)
 - Team: https://simon-lab.org/team/
 - Join the beta: https://simon-lab.org/beta/
 - Contact: https://simon-lab.org/#contact
-- Privacy: no cookies, no analytics, no forms. The examples on the service pages come from Simon Lab's own server, https://demo.simon-lab.org/, after a short health check of that host when their block nears the view: 3D models load by themselves (on a click when the browser asks to save data), films play only when play is pressed, the CFD page's example report opens on a click; before that the pages show the site's own posters and thumbnail.
+- Privacy: https://simon-lab.org/privacy/ (no forms, no analytics; without consent the site sets no cookies of its own and sends nothing to Google; Cloudflare, which protects the site from bots, sets its security cookie cf_clearance; the Google Ads conversion tag and its cookies only after "Accept" in the cookie banner). The examples on the service pages come from Simon Lab's own server, https://demo.simon-lab.org/, after a short health check of that host when their block nears the view: 3D models load by themselves (on a click when the browser asks to save data), films play only when play is pressed, the CFD page's example report opens on a click; before that the pages show the site's own posters and thumbnail.
 
 ## The applications
 Each application covers one discipline and exchanges data with the others; in the bottom-up order each reads the one below.

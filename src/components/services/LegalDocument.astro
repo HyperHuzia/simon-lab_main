@@ -24,7 +24,7 @@ const fill = (text: string) => fillTerms(text, lang);
 
 <article class="legal">
   <header class="hp-head legal-head">
-    <a class="legal-back" href={path('/services/', lang)} data-keep-ref>← {ui('services.all')}</a>
+    <a class="legal-back" href={path('/services/', lang)}>← {ui('services.all')}</a>
     <p class="hp-eyebrow">{servicesFor(lang).hero.eyebrow}</p>
     <h1 class="hp-title">{doc.title}</h1>
     <p class="legal-version">{fill(copy.version)}</p>

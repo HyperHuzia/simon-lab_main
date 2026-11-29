@@ -2,7 +2,7 @@
 // One product of the price list (/services/<product>/): its icon, group (a project stage with its mark), name and
 // description, the supervising engineer (the owner's fixed sentence) and the applications it is made in, where they are
 // published; beside them the "from" price in the language's currency and what it is for (or "quoted by scope"), the
-// lead time and "Write to us" with the product as the email's subject. The page describes the service and does not
+// lead time and "Write to us" (`EmailReveal`: a click shows the selectable address, no mail draft). The page describes the service and does not
 // explain how its price or lead time is built: the price list's rules are on the terms page. Then what it is and when
 // it helps (where the copy has it), what the client hands over, receives and what it does not include, the example
 // where there is one, in this order: an example document (its page as a tile, the PDF on the demo host), cases as
@@ -10,9 +10,9 @@
 // homepage's drawing, the demonstration project's pictures; then the neighbouring products. Facts from
 // src/data/price-list.ts, words from src/content/services.
 import DemoViewer from '../components/DemoViewer.astro';
+import EmailReveal from '../components/EmailReveal.astro';
 import Figure from '../components/Figure.astro';
 import Icon from '../components/Icon.astro';
-import MailtoButton from '../components/MailtoButton.astro';
 import BatchReplay from '../components/services/BatchReplay.astro';
 import DocumentTile from '../components/services/DocumentTile.astro';
 import ServiceFilm from '../components/services/ServiceFilm.astro';
@@ -104,7 +104,7 @@ const description = p.price ? `${c.description} ${ui('services.price')}: ${price
 <Base lang={lang} route={route} title={title} description={description} ogImage={ogImage('default')} jsonLd={jsonLd} markdown="/services.md">
   <section class="hp-sec svc-hero" aria-labelledby="svc-title">
     <div class="svc-hero-copy">
-      <a class="svc-back" href={path('/services/', lang)} data-keep-ref>← {ui('services.all')}</a>
+      <a class="svc-back" href={path('/services/', lang)}>← {ui('services.all')}</a>
       <div class="svc-icon" data-scene-trigger><ServiceIcon id={p.id} /></div>
       <p class="hp-eyebrow">
         {group.name}
@@ -146,9 +146,9 @@ const description = p.price ? `${c.description} ${ui('services.price')}: ${price
         </div>
       </dl>
       {c.footnote && <p class="svc-small">{fill(c.footnote)}</p>}
-      <MailtoButton label={copy.order.write} subject={c.subject} />
+      <EmailReveal label={copy.order.write} />
       <p class="svc-small svc-terms-link">
-        <a href={path('/services/terms/', lang)} data-keep-ref>{ui('services.terms')}</a>
+        <a href={path('/services/terms/', lang)}>{ui('services.terms')}</a>
       </p>
     </aside>
   </section>
@@ -250,7 +250,7 @@ const description = p.price ? `${c.description} ${ui('services.price')}: ${price
   <nav class="hp-sec svc-steps" aria-label={ui('services.steps')}>
     {
       prev ? (
-        <a class="card svc-step" href={path(`/services/${prev.id}/`, lang)} data-keep-ref>
+        <a class="card svc-step" href={path(`/services/${prev.id}/`, lang)}>
           <span class="svc-step-label">← {ui('services.prev')}</span>
           <strong>{prev.copy.name}</strong>
           <span>{copy.groups[prev.group].name}</span>
@@ -261,7 +261,7 @@ const description = p.price ? `${c.description} ${ui('services.price')}: ${price
     }
     {
       next && (
-        <a class="card svc-step svc-step--next" href={path(`/services/${next.id}/`, lang)} data-keep-ref>
+        <a class="card svc-step svc-step--next" href={path(`/services/${next.id}/`, lang)}>
           <span class="svc-step-label">{ui('services.next')} →</span>
           <strong>{next.copy.name}</strong>
           <span>{copy.groups[next.group].name}</span>
@@ -427,7 +427,7 @@ const description = p.price ? `${c.description} ${ui('services.price')}: ${price
     color: var(--text-3);
   }
 
-  .svc-facts :global(.write) {
+  .svc-facts :global(.email-contact) {
     margin-top: 1.4rem;
   }
 

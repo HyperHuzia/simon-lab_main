@@ -84,7 +84,6 @@ export const services: ServicesCopy = {
   products: {
     cfd: {
       name: 'Symulacja CFD aparatu',
-      subject: 'Symulacja CFD',
       description: 'Odpowiedź na jedno pytanie o aparat: czy zamiesza, czy zawiesi cząstki, czy odbierze ciepło, jaki napęd dobrać.',
       about: {
         title: 'Co to jest i kiedy się przydaje',
@@ -121,7 +120,6 @@ export const services: ServicesCopy = {
     },
     'strength-calculations': {
       name: 'Obliczenia wytrzymałościowe (MES)',
-      subject: 'Obliczenia wytrzymałościowe',
       description: 'Sprawdzenie, czy konstrukcja wsporcza albo element maszyny przeniesie obciążenia, zanim trafi do warsztatu.',
       handOver: [
         'model 3D (STEP) albo rysunki z wymiarami',
@@ -139,7 +137,6 @@ export const services: ServicesCopy = {
     },
     'process-concept': {
       name: 'Koncepcja procesowa',
-      subject: 'Koncepcja procesowa',
       description: 'Jaka instalacja, w jakim wariancie i gdzie stanie: od danych wejściowych, a jeśli trzeba, od skanu hali, do porównania wersji.',
       handOver: [
         'cel i wydajność: produkt, ilość na szarżę albo na godzinę',
@@ -159,7 +156,6 @@ export const services: ServicesCopy = {
     },
     'pid-simulation': {
       name: 'Schemat P&ID z symulacją procesu',
-      subject: 'Schemat P&ID z symulacją',
       description: 'Jeden wariant rozpisany do każdego zaworu i pomiaru, z recepturą, blokadami i przebiegiem szarży sprawdzonym w symulacji. Także dla instalacji, które już pracują, a nie mają aktualnego schematu.',
       handOver: [
         'koncepcję procesu (naszą albo własną), a dla istniejącej instalacji jej dokumentację, zdjęcia i listę urządzeń',
@@ -180,7 +176,6 @@ export const services: ServicesCopy = {
     },
     'basic-engineering': {
       name: 'Basic engineering',
-      subject: 'Basic engineering',
       description: 'Węzeł policzony i zamodelowany w 3D, sprawdzony obliczeniami, zakończony kompletem dokumentacji. Dokumentacja jest generowana z modelu, a instalację sprawdza i weryfikuje inżynier prowadzący temat.',
       handOver: ['koncepcję procesową', 'dane mediów i wymagania jakościowe produktu', 'standardy zakładu: materiały, armatura, oznaczenia', 'model albo rysunki miejsca'],
       receive: [
@@ -200,7 +195,6 @@ export const services: ServicesCopy = {
     },
     'detailed-design': {
       name: 'Projekt wykonawczy instalacji: technologia, mechanika, automatyka',
-      subject: 'Projekt wykonawczy',
       description: 'Dokumentacja, według której warsztat wykonuje, a ekipa montuje: od rysunków wykonawczych po szafy sterownicze i trasy kablowe.',
       handOver: ['basic engineering', 'wybranych dostawców albo standard zakupowy zakładu', 'warunki montażu: dostęp, transport, przerwy w produkcji'],
       receiveScope: 'ponad basic engineering',
@@ -220,7 +214,6 @@ export const services: ServicesCopy = {
     },
     'assembly-drawings': {
       name: 'Rysunki złożeniowe maszyn',
-      subject: 'Rysunki złożeniowe maszyn',
       description: 'Maszyna albo aparat narysowany z modelu 3D: rysunek złożeniowy z wymiarami, przyłączami i listą części. Także aparaty prototypowe.',
       handOver: [
         'zadanie maszyny: co ma robić, z jaką wydajnością i z jakim medium',
@@ -244,7 +237,6 @@ export const services: ServicesCopy = {
     },
     'control-software': {
       name: 'Oprogramowanie sterowania i ekrany wizualizacji',
-      subject: 'Oprogramowanie sterowania',
       description: 'Program sterownika PLC i ekrany operatora dla jednego węzła, sprawdzone na emulowanym sterowniku, zanim trafią na obiekt.',
       handOver: [
         'schemat P&ID z recepturą i blokadami (nasz albo własny)',
@@ -263,7 +255,6 @@ export const services: ServicesCopy = {
     },
     'building-scan': {
       name: 'Skan i model BIM budynku',
-      subject: 'Skan i model BIM budynku',
       description: 'Istniejąca hala albo budynek jako model, w którym można projektować: skan na miejscu, model BIM wnętrza i dokumentacja 2D z modelu.',
       handOver: ['dostęp do obiektu na kilka godzin skanowania', 'informację, co ma być w modelu: konstrukcja, ściany, bramy, instalacje', 'istniejące rysunki, jeśli są'],
       receive: [
@@ -276,7 +267,6 @@ export const services: ServicesCopy = {
     },
     'plant-inventory': {
       name: 'Inwentaryzacja istniejącej instalacji procesowej',
-      subject: 'Inwentaryzacja instalacji',
       description: 'Pracująca instalacja odtworzona jako model 3D: punkt wyjścia do modernizacji, rozbudowy albo uporządkowania dokumentacji.',
       handOver: ['dostęp do instalacji zgodnie z zasadami zakładu', 'istniejącą dokumentację', 'zakres: które aparaty i linie'],
       receive: ['skan instalacji do przeglądania', 'model 3D aparatów, rurociągów, armatury i konstrukcji', 'listy aparatów i rurociągów (XLSX)', 'rysunki układu z modelu: rzut i widoki (PDF)'],
@@ -284,7 +274,6 @@ export const services: ServicesCopy = {
     },
     'architecture-concept': {
       name: 'Koncepcja architektoniczna obiektu przemysłowego',
-      subject: 'Koncepcja architektoniczna',
       description: 'Zakład wokół procesu: hala, pomieszczenia i teren ułożone tak, jak wymagają tego linia technologiczna, transport i przepisy.',
       handOver: ['lokalizację i program: co ma się zmieścić', 'linię technologiczną albo jej wymiary i media', 'wymagania inwestora: zatrudnienie, magazyny, transport'],
       receive: [
@@ -302,7 +291,6 @@ export const services: ServicesCopy = {
     },
     'environmental-documentation': {
       name: 'Dokumentacja środowiskowa',
-      subject: 'Dokumentacja środowiskowa',
       description: 'Karta informacyjna przedsięwzięcia i materiały do wniosku o decyzję o środowiskowych uwarunkowaniach, spójne z projektem instalacji.',
       handOver: [
         'opis przedsięwzięcia: co, gdzie i w jakiej skali',
@@ -320,7 +308,6 @@ export const services: ServicesCopy = {
     },
     'grant-documentation': {
       name: 'Asysta w przygotowaniu dokumentacji dotacyjnej',
-      subject: 'Dokumentacja dotacyjna',
       description: 'Część techniczna wniosku o dofinansowanie: opis technologii, zakres inwestycji, harmonogram i budżet, które zgadzają się z projektem.',
       handOver: [
         'program i nabór, do którego składany jest wniosek',
@@ -338,7 +325,6 @@ export const services: ServicesCopy = {
     },
     'financial-model': {
       name: 'Budowa modelu finansowego',
-      subject: 'Model finansowy',
       description: 'Model finansowy inwestycji oparty na danych z projektu: nakłady, koszty produkcji, przychody i scenariusze.',
       handOver: [
         'zakres inwestycji i jej koszt, z projektu albo z ofert',
@@ -356,7 +342,6 @@ export const services: ServicesCopy = {
     },
     'lab-procedures': {
       name: 'Procedury laboratoryjne i standardy kontroli jakości',
-      subject: 'Procedury laboratoryjne',
       description: 'Procedury badań i standardy kontroli jakości dla procesu chemicznego: co badać, jak często i jakie wyniki dopuszczają partię.',
       handOver: [
         'opis procesu i produktów',
@@ -374,7 +359,6 @@ export const services: ServicesCopy = {
     },
     'investment-supervision': {
       name: 'Nadzór nad realizacją inwestycji',
-      subject: 'Nadzór nad realizacją inwestycji',
       description: 'Prowadzenie budowy instalacji po stronie inwestora: zakupy, nadzór nad montażem, odbiory i rozruch.',
       handOver: [
         'projekt instalacji, nasz albo innego biura',

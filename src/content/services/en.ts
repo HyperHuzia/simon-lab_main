@@ -87,7 +87,6 @@ export const services: ServicesCopy = {
   products: {
     cfd: {
       name: 'CFD simulation of an apparatus',
-      subject: 'CFD simulation',
       description: 'An answer to one question about an apparatus: will it mix, will it keep the particles suspended, will it remove the heat, which drive to choose.',
       about: {
         title: 'What it is and when it helps',
@@ -124,7 +123,6 @@ export const services: ServicesCopy = {
     },
     'strength-calculations': {
       name: 'Strength calculations (FEM)',
-      subject: 'Strength calculations',
       description: 'A check that a support structure or a machine part will carry its loads, before it goes to the workshop.',
       handOver: [
         'a 3D model (STEP) or dimensioned drawings',
@@ -145,7 +143,6 @@ export const services: ServicesCopy = {
     },
     'process-concept': {
       name: 'Process concept',
-      subject: 'Process concept',
       description: 'Which plant, in which variant and where it will stand: from the input data, and from a scan of the hall if needed, to a comparison of the versions.',
       handOver: [
         'the goal and the capacity: the product, the quantity per batch or per hour',
@@ -165,7 +162,6 @@ export const services: ServicesCopy = {
     },
     'pid-simulation': {
       name: 'P&ID with process simulation',
-      subject: 'P&ID with simulation',
       description: 'One variant worked out down to every valve and measuring point, with the recipe, the interlocks and the course of the batch checked in a simulation. Also for plants that already run and have no up-to-date diagram.',
       handOver: [
         'the process concept (ours or your own), and for an existing plant its documentation, photographs and the list of equipment',
@@ -186,7 +182,6 @@ export const services: ServicesCopy = {
     },
     'basic-engineering': {
       name: 'Basic engineering',
-      subject: 'Basic engineering',
       description: 'The process unit calculated and modelled in 3D, checked by calculations, finished with a complete set of documents. The documentation is generated from the model, and the engineer in charge checks and verifies the plant.',
       handOver: ['the process concept', 'media data and the product’s quality requirements', 'the plant’s standards: materials, valves, tagging', 'a model or drawings of the place'],
       receive: [
@@ -206,7 +201,6 @@ export const services: ServicesCopy = {
     },
     'detailed-design': {
       name: 'Detailed design of the plant: process, mechanical, automation',
-      subject: 'Detailed design',
       description: 'The documents the workshop builds from and the crew installs from: from the detailed drawings to the control cabinets and the cable routes.',
       handOver: ['the basic engineering', 'the chosen suppliers or the plant’s purchasing standard', 'the installation conditions: access, transport, production stops'],
       receiveScope: 'on top of basic engineering',
@@ -226,7 +220,6 @@ export const services: ServicesCopy = {
     },
     'assembly-drawings': {
       name: 'Assembly drawings of machines',
-      subject: 'Assembly drawings of machines',
       description: 'A machine or apparatus drawn from its 3D model: an assembly drawing with dimensions, connections and a parts list. Prototype apparatus too.',
       handOver: [
         'the machine’s task: what it has to do, at what capacity and with which medium',
@@ -250,7 +243,6 @@ export const services: ServicesCopy = {
     },
     'control-software': {
       name: 'Control software and HMI screens',
-      subject: 'Control software',
       description: 'The PLC program and the operator screens for one process unit, tested on an emulated PLC before they reach the site.',
       handOver: [
         'the P&ID with the recipe and the interlocks (ours or your own)',
@@ -269,7 +261,6 @@ export const services: ServicesCopy = {
     },
     'building-scan': {
       name: 'Building scan and BIM model',
-      subject: 'Building scan and BIM model',
       description: 'An existing hall or building as a model to design in: a scan on site, a BIM model of the interior and 2D drawings from the model.',
       handOver: ['access to the building for a few hours of scanning', 'what the model should contain: structure, walls, gates, services', 'existing drawings, if there are any'],
       receive: [
@@ -282,7 +273,6 @@ export const services: ServicesCopy = {
     },
     'plant-inventory': {
       name: 'As-built survey of an existing process plant',
-      subject: 'As-built survey',
       description: 'A running plant rebuilt as a 3D model: the starting point for a modernization, an extension or for putting the documentation in order.',
       handOver: ['access to the plant under the site’s rules', 'the existing documentation', 'the scope: which apparatus and lines'],
       receive: ['the scan of the plant, to browse', 'a 3D model of apparatus, piping, valves and structures', 'lists of apparatus and lines (XLSX)', 'layout drawings from the model: plan and views (PDF)'],
@@ -290,7 +280,6 @@ export const services: ServicesCopy = {
     },
     'architecture-concept': {
       name: 'Architectural concept for an industrial facility',
-      subject: 'Architectural concept',
       description: 'The plant around the process: the hall, the rooms and the site laid out as the process line, transport and regulations require.',
       handOver: ['the location and the brief: what has to fit', 'the process line, or its dimensions and utilities', 'the investor’s requirements: staffing, storage, transport'],
       receive: [
@@ -308,7 +297,6 @@ export const services: ServicesCopy = {
     },
     'environmental-documentation': {
       name: 'Environmental documentation',
-      subject: 'Environmental documentation',
       description: 'The project information sheet and the material for the application for the decision on environmental conditions, consistent with the plant design.',
       handOver: [
         'a description of the project: what, where and at what scale',
@@ -326,7 +314,6 @@ export const services: ServicesCopy = {
     },
     'grant-documentation': {
       name: 'Assistance with grant documentation',
-      subject: 'Grant documentation',
       description: 'The technical part of a funding application: the technology, the scope of the investment, the schedule and the budget, consistent with the design.',
       handOver: [
         'the programme and the call the application goes to',
@@ -344,7 +331,6 @@ export const services: ServicesCopy = {
     },
     'financial-model': {
       name: 'Financial model',
-      subject: 'Financial model',
       description: 'A financial model of the investment built on the project’s data: capital expenditure, production costs, revenue and scenarios.',
       handOver: [
         'the scope of the investment and its cost, from the design or from quotations',
@@ -362,7 +348,6 @@ export const services: ServicesCopy = {
     },
     'lab-procedures': {
       name: 'Laboratory procedures and quality control standards',
-      subject: 'Laboratory procedures',
       description: 'Test procedures and quality control standards for a chemical process: what to test, how often, and which results release a batch.',
       handOver: [
         'a description of the process and the products',
@@ -380,7 +365,6 @@ export const services: ServicesCopy = {
     },
     'investment-supervision': {
       name: 'Supervision of investment execution',
-      subject: 'Supervision of investment execution',
       description: 'Running the construction of the plant on the investor’s side: purchasing, supervision of the installation, acceptance and commissioning.',
       handOver: [
         'the plant design, ours or another office’s',

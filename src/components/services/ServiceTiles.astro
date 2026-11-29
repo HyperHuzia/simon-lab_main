@@ -43,7 +43,7 @@ const groups = groupsFor(lang).map((g) => ({
       <ul class="sv-tiles">
         {g.items.map((p) => (
           <li>
-            <a class="card sv-tile" href={path(`/services/${p.id}/`, lang)} data-keep-ref data-scene-trigger>
+            <a class="card sv-tile" href={path(`/services/${p.id}/`, lang)} data-scene-trigger>
               <ServiceIcon id={p.id} class="sv-tile-icon" />
               <span class="sv-tile-text">
                 {p.stage && <span class="sv-tile-stage">{p.stage}</span>}
