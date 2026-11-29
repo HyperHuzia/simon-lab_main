@@ -2,7 +2,7 @@ import type { Lang } from '../../i18n/config';
 
 // The knowledge base: the illustrated articles and the ones still in preparation. One file per language; the list
 // of entries, their routes and status live in src/data/knowledge.ts.
-export type KnowledgeId = 'project-as-code' | 'bottom-up' | 'your-agent' | 'hardware';
+export type KnowledgeId = 'project-as-code' | 'bottom-up' | 'engineering-factories' | 'your-agent' | 'hardware';
 
 export interface KnowledgeCopy {
   lang: Lang;

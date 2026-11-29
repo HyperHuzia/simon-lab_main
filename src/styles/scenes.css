@@ -1,0 +1,37 @@
+/* The scenes of "Engineering factories" (src/data/factories.ts): the deck's colour and type tokens, re-coloured to the
+   site's calm dark look, set on the scenes' hosts and inherited into their shadow roots. No white paper: shapes take a
+   ground a step above the page, lines the site's secondary text, the blues stay the accent; the one red mark of the
+   talk (its last scene) stays red. */
+.ef-look,
+.ef-host {
+  --paper: #121723;
+  --b-50: #0b0e17;
+  --b-100: #142033;
+  --b-200: #1b3150;
+  --b-300: #284a76;
+  --b-400: #3c6ea8;
+  --b-500: #5aa5e2;
+  --b-700: #9cc9ee;
+  --ink: #b6bdcb;
+  --g-100: #171c28;
+  --g-200: #222a3b;
+  --g-400: #59637a;
+  --g-600: #8a93a5;
+  --red: #e5484d;
+  --bg: #0b0e17;
+  --f-say: var(--font-display);
+  --f-lbl: var(--font-body);
+}
+
+/* a static figure (no JavaScript) scales its drawing to its width (HOST_CSS); on a phone it keeps a readable size and
+   the figure scrolls sideways, like a code block */
+.ef-host {
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+  .sfig--ef .ef-host {
+    width: 50rem;
+    max-width: none;
+  }
+}

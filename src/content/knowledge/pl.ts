@@ -5,7 +5,7 @@ export const knowledge: KnowledgeCopy = {
   meta: {
     title: 'Baza wiedzy | Simon Lab',
     description:
-      'Ilustrowane artykuły o ideach stojących za Simon Lab: metoda bottom-up i projekt jako kod.',
+      'Ilustrowane artykuły o ideach stojących za Simon Lab: metoda bottom-up, projekt jako kod i fabryki inżynierii.',
   },
   hero: {
     eyebrow: 'Baza wiedzy',
@@ -29,6 +29,11 @@ export const knowledge: KnowledgeCopy = {
       title: 'Inżynieria chemiczna metodą bottom-up',
       standfirst:
         'Kompletny węzeł przygotowania roztworu ługu sodowego, budowany warstwa po warstwie: specyfikacja, proces, maszyny, szafy sterownicze, złożenie 3D, teren i dokumenty.',
+    },
+    'engineering-factories': {
+      title: 'Fabryki inżynierii',
+      standfirst:
+        'Czego agent AI nie wie o biurze projektowym, dlaczego projektowanie szyte na miarę odejdzie do muzeum i jakie dwa produkty są w cenie projektu. Z filmem.',
     },
     'your-agent': {
       title: 'Twój agent AI, nasza praktyka inżynierska',

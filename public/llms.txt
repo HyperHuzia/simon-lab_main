@@ -9,6 +9,7 @@ The site is published in English (default), Polish (`/pl/`) and German (`/de/`);
 - [Knowledge base](https://simon-lab.org/knowledge/): illustrated articles
 - [Project as code](https://simon-lab.org/knowledge/project-as-code/): why a plant project works better as structured, versioned data; one model, generated documents, revisions, checks that run like tests, open formats
 - [Bottom-up chemical engineering](https://simon-lab.org/knowledge/bottom-up/): the platform's applications followed layer by layer through an anonymized caustic soda (NaOH) batch dissolution unit
+- [Engineering factories](https://simon-lab.org/knowledge/engineering-factories/): one illustrated story with a film: the unwritten culture of a design office that an AI agent does not know, the form that ties the documents of every discipline into a whole, why made-to-measure design will go to the museum, two kinds of clients, and the two products in the price of a design (the design itself and the responsibility for it)
 - [Applications](https://simon-lab.org/apps/): all applications
 - [Engineering services](https://simon-lab.org/services/): engineering orders for chemical plants, a whole project or one discipline (process engineering and process automation, mechanical design, automation and power, 3D modeling, architecture and BIM), built as code on the platform, delivered fast and checked by experienced engineers; the client receives the documents and the project as data
 - [Process plant design](https://simon-lab.org/services/process-engineering/): P&ID, equipment selection, hydraulics and industrial piping
@@ -31,6 +32,7 @@ The site is published in English (default), Polish (`/pl/`) and German (`/de/`);
 - [Site overview](https://simon-lab.org/site.md)
 - [Project as code, summarized](https://simon-lab.org/project-as-code.md)
 - [Bottom-up chemical engineering, summarized](https://simon-lab.org/bottom-up.md)
+- [Engineering factories, summarized](https://simon-lab.org/engineering-factories.md)
 - [Roadmap, summarized](https://simon-lab.org/roadmap.md)
 - [Engineering services, summarized](https://simon-lab.org/services.md)
 - [ProcessView, summarized](https://simon-lab.org/apps/process-view.md)

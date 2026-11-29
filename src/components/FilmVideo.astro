@@ -1,16 +1,18 @@
 ---
 // The narrated film for the page's language, as a template: nothing loads until a script clones it (the play button of
-// the article's FilmBlock, the homepage's FilmDialog). EN film for EN and DE pages, PL film for PL; caption tracks
+// the article's FilmBlock, the homepage's FilmDialog). `film` is the id in the media manifest (src/data/media.ts
+// filmFor: the EN film for EN and DE pages, the PL film for PL; the Bottom-up film when none is given); caption tracks
 // en/pl/de, the German track on by default on DE pages.
 import { film, words } from '../data/media';
 import { LANG_LABEL, isLang, type Lang } from '../i18n/config';
 
 interface Props {
   lang: Lang;
+  film?: string;
 }
 
-const { lang } = Astro.props;
-const filmId = lang === 'pl' ? 'film-pl' : 'film-en';
+const { lang, film: given } = Astro.props;
+const filmId = given ?? (lang === 'pl' ? 'film-pl' : 'film-en');
 const f = film(filmId);
 const alt = words(filmId, lang).alt;
 const posterSrc = f?.poster ? ([...f.poster.webp].sort((a, b) => a.w - b.w).find((s) => s.w >= 1280) ?? f.poster.webp[f.poster.webp.length - 1]) : undefined;

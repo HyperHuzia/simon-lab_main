@@ -10,16 +10,17 @@ import MediaLayer from './MediaLayer.astro';
 interface Props {
   closing: Article['closing'];
   lang: Lang;
+  /** the film's id in the media manifest (src/data/media.ts filmFor) */
+  film: string;
 }
 
-const { closing, lang } = Astro.props;
-const filmId = lang === 'pl' ? 'film-pl' : 'film-en';
+const { closing, lang, film: filmId } = Astro.props;
 const f = film(filmId);
 const srcset = (list: { w: number; src: string }[]) => list.map((s) => `${s.src} ${s.w}w`).join(', ');
 const posterSrc = f?.poster ? [...f.poster.webp].sort((a, b) => a.w - b.w).find((s) => s.w >= 1280) ?? f.poster.webp[f.poster.webp.length - 1] : undefined;
 // meta chips under the frame: duration, narration language, caption languages
 const duration = f?.duration ? `${Math.floor(f.duration / 60)}:${String(Math.round(f.duration % 60)).padStart(2, '0')}` : undefined;
-const narration = (f?.lang ?? (filmId === 'film-pl' ? 'pl' : 'en')).toUpperCase();
+const narration = (f?.lang ?? (filmId.endsWith('-pl') ? 'pl' : 'en')).toUpperCase();
 const captionLangs = f?.tracks.map((t) => t.lang.toUpperCase()).join(' · ');
 ---
 
@@ -44,7 +45,7 @@ const captionLangs = f?.tracks.map((t) => t.lang.toUpperCase()).join(' · ');
         <span class="film-play-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.2v13.6L19 12z" fill="currentColor"></path></svg></span>
         <span>{closing.play}</span>
       </button>
-      <FilmVideo lang={lang} />
+      <FilmVideo lang={lang} film={filmId} />
     </div>
     <div class="film-meta">
       <p class="film-caption" id={`${filmId}-desc`}>{closing.filmCaption}</p>

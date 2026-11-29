@@ -2,18 +2,24 @@
 // A scroll article of the knowledge base (/knowledge/<id>/). Copy per language from src/content/<id>
 // (src/data/article.ts falls back to English when a language has no file yet); media from the reviewed film export
 // (src/data/media.ts). Engine: src/scripts/scrolly.ts; stage components: src/components/article/.
-// "Bottom-up" keeps its delaminating hero, the layer HUD and the film; other articles open with a text hero and
-// close with their text and the calls to action.
+// "Bottom-up" keeps its delaminating hero and the layer HUD; other articles open with a text hero. A chaptered article
+// gives every chapter its own sticky stage (Chapter); a story (`layout: 'story'`, Engineering factories) has one stage
+// for the whole article and its chapters as headings in the text (Story). An article with a film (FILMS in
+// src/data/article.ts, once the media export has it) offers it in the hero and closes with the film block and window;
+// the others close with their text and the calls to action (a closing written to introduce the film keeps only the
+// calls to action until the film is there).
 import Chapter from '../components/article/Chapter.astro';
 import FilmBlock from '../components/article/FilmBlock.astro';
 import FilmDialog from '../components/FilmDialog.astro';
 import Hero from '../components/article/Hero.astro';
 import LayerHud from '../components/article/LayerHud.astro';
 import Notes from '../components/article/Notes.astro';
+import Story from '../components/article/Story.astro';
 import Icon from '../components/Icon.astro';
-import { articleFor, type ArticleId } from '../data/article';
+import { articleFor, FILMS, type ArticleId } from '../data/article';
+import { sceneProperties } from '../data/factories';
 import { knowledgeFor } from '../data/knowledge';
-import { ogImage } from '../data/media';
+import { filmFor, ogImage } from '../data/media';
 import { path, type Lang } from '../i18n/config';
 import Base from '../layouts/Base.astro';
 import '../styles/article.css';
@@ -27,7 +33,13 @@ const { lang, id } = Astro.props;
 const article = articleFor(lang, id);
 const kb = knowledgeFor(lang);
 const route = `/knowledge/${id}/`;
-const film = id === 'bottom-up';
+const bottomUp = id === 'bottom-up';
+const filmBase = FILMS[id];
+const filmId = filmBase ? filmFor(filmBase, lang) : undefined;
+// the closing of an article whose film is not exported yet: its text only when it is not the film's introduction
+const closingText = !article.closing.filmTitle;
+// the Engineering factories scenes animate two registered custom properties: @property counts only in the page's styles
+const scenes = article.chapters.some((c) => c.steps.some((s) => s.stage.startsWith('ef-')));
 const site = import.meta.env.SITE ?? 'https://simon-lab.org';
 const jsonLd = [
   {
@@ -60,9 +72,10 @@ const first = article.chapters[0]?.id ?? '';
   ogImage={ogImage(id) ?? ogImage('default')}
   jsonLd={jsonLd}
   markdown={`/${id}.md`}
-  bodyClass={film ? 'page-bu' : 'page-article'}
+  bodyClass={bottomUp ? 'page-bu' : 'page-article'}
 >
-  {film && <LayerHud />}
+  {scenes && <style slot="head" is:inline set:html={sceneProperties(lang)} />}
+  {bottomUp && <LayerHud />}
   <nav class="crumbs" aria-label={kb.hero.eyebrow}>
     <a href={path('/knowledge/', lang)}>
       <Icon name="book-open" size={15} />
@@ -71,28 +84,48 @@ const first = article.chapters[0]?.id ?? '';
   </nav>
   <article class="bu" data-article lang={article.lang !== lang ? article.lang : undefined}>
     {
-      film ? (
+      bottomUp ? (
         <Hero hero={article.hero} label={article.labels.project} />
       ) : (
         <header class="art-hero">
           <p class="art-eyebrow">{article.hero.eyebrow}</p>
           <h1>{article.hero.title}</h1>
           <p class="art-standfirst">{article.hero.standfirst}</p>
-          <a class="btn btn-solid" href={`#${first}`}>
-            {article.hero.read}
-          </a>
+          <div class="art-hero-ctas">
+            <a class="btn btn-solid" href={`#${first}`}>
+              {article.hero.read}
+            </a>
+            {filmId && article.hero.watch && (
+              <a class="btn btn-primary" href="#film" data-film-open>
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                  <path d="M4.5 2.8v10.4L13 8z" fill="currentColor" />
+                </svg>
+                {article.hero.watch}
+              </a>
+            )}
+          </div>
         </header>
       )
     }
-    {article.chapters.map((chapter, index) => <Chapter chapter={chapter} labels={article.labels} lang={lang} index={index} />)}
     {
-      film ? (
-        <FilmBlock closing={article.closing} lang={lang} />
+      article.layout === 'story' ? (
+        <Story article={article} lang={lang} />
       ) : (
-        <section class="art-close" aria-labelledby="art-close-title">
-          <p class="art-eyebrow">{article.closing.eyebrow}</p>
-          <h2 id="art-close-title">{article.closing.title}</h2>
-          {article.closing.body.map((p) => <p set:html={p} />)}
+        article.chapters.map((chapter, index) => <Chapter chapter={chapter} labels={article.labels} lang={lang} index={index} />)
+      )
+    }
+    {
+      filmId ? (
+        <FilmBlock closing={article.closing} lang={lang} film={filmId} />
+      ) : (
+        <section class="art-close" aria-labelledby={closingText ? 'art-close-title' : undefined}>
+          {closingText && (
+            <>
+              <p class="art-eyebrow">{article.closing.eyebrow}</p>
+              <h2 id="art-close-title">{article.closing.title}</h2>
+              {article.closing.body.map((p) => <p set:html={p} />)}
+            </>
+          )}
           <div class="art-ctas">
             <a class="btn btn-solid" href={path('/beta/', lang)}>{article.closing.cta.beta}</a>
             <a class="btn" href={path('/apps/', lang)}>{article.closing.cta.apps}</a>
@@ -103,7 +136,7 @@ const first = article.chapters[0]?.id ?? '';
     <Notes notes={article.notes} />
   </article>
   {/* the hero's "Watch the film" opens the film in a window instead of jumping to the end of the article */}
-  {film && <FilmDialog lang={lang} title={kb.entries[id].title} />}
+  {filmId && <FilmDialog lang={lang} title={kb.entries[id].title} film={filmId} />}
 </Base>
 
 <script>
@@ -118,6 +151,7 @@ const first = article.chapters[0]?.id ?? '';
   import { initTerminals } from '../scripts/article/terminal';
   import '../scripts/lazy-video';
   import { start } from '../scripts/scrolly';
+  // the Engineering factories scenes bring their own module, loaded only on that article's pages
 
   // every init looks for its own stages and does nothing on a page without them; order matters only within a
   // stage: clips restart before the batch chart starts following its clip
@@ -131,6 +165,7 @@ const first = article.chapters[0]?.id ?? '';
   initDocs();
   initFilm();
   initFilmDialog();
+  if (document.querySelector('[data-ef]')) void import('../scripts/article/factories').then((m) => m.initFactories());
   start();
 </script>
 
@@ -176,6 +211,12 @@ const first = article.chapters[0]?.id ?? '';
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--text-3);
+  }
+
+  .art-hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
   }
 
   .art-standfirst {

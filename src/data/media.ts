@@ -359,6 +359,16 @@ export const WORDS: Record<string, Localized> = {
     pl: { alt: 'Dwuminutowy film „Bottom-Up” z polską narracją: jeden projekt od specyfikacji do planu zagospodarowania terenu.', caption: 'Bottom-Up · polska narracja' },
     de: { alt: 'Der zweiminütige Film „Bottom-Up“, polnisch gesprochen: ein Projekt von der Spezifikation bis zum Lageplan.', caption: 'Bottom-Up · polnischer Sprecher' },
   },
+  'factories-en': {
+    en: { alt: 'The two-minute film “Engineering factories”, narrated in English: the article’s story, told in its drawings.', caption: 'Engineering factories · English narration' },
+    pl: { alt: 'Dwuminutowy film „Fabryki inżynierii” z narracją po angielsku: opowieść z artykułu na jego rysunkach.', caption: 'Fabryki inżynierii · narracja angielska' },
+    de: { alt: 'Der zweiminütige Film „Engineering-Fabriken“, englisch gesprochen: die Geschichte des Artikels, erzählt in seinen Zeichnungen.', caption: 'Engineering-Fabriken · englischer Sprecher' },
+  },
+  'factories-pl': {
+    en: { alt: 'The two-minute film “Engineering factories”, narrated in Polish: the article’s story, told in its drawings.', caption: 'Engineering factories · Polish narration' },
+    pl: { alt: 'Dwuminutowy film „Fabryki inżynierii” z polską narracją: opowieść z artykułu na jego rysunkach.', caption: 'Fabryki inżynierii · polska narracja' },
+    de: { alt: 'Der zweiminütige Film „Engineering-Fabriken“, polnisch gesprochen: die Geschichte des Artikels, erzählt in seinen Zeichnungen.', caption: 'Engineering-Fabriken · polnischer Sprecher' },
+  },
   // the team page (owner photos after the media repo's team intake)
   'team-portrait': {
     en: { alt: 'Szymon in a yellow sailing jacket, misty mountains and water behind him.', caption: 'Szymon' },
@@ -470,6 +480,13 @@ export function film(id: string): FilmItem | undefined {
     ? list
     : Object.entries(list ?? {}).map(([lang, t]) => (typeof t === 'string' ? { lang, src: t } : { lang, src: t.src, label: t.label }));
   return { id, lang: raw.lang, width: raw.width ?? 1280, height: raw.height ?? 720, duration: raw.duration, sources: raw.sources, poster: raw.poster, tracks };
+}
+
+/** The film of a page in its language, by the base of its ids (`film`, `factories`): `<base>-pl` on Polish pages,
+ *  `<base>-en` elsewhere (German pages play the English film with German captions); undefined until the export has it. */
+export function filmFor(base: string, lang: Lang): string | undefined {
+  const id = `${base}-${lang === 'pl' ? 'pl' : 'en'}`;
+  return film(id) ? id : undefined;
 }
 
 /** A link-preview image (1200 × 630) exported for a page, by name. */

@@ -11,6 +11,7 @@ import chevronDown from 'lucide-static/icons/chevron-down.svg?raw';
 import cog from 'lucide-static/icons/cog.svg?raw';
 import copy from 'lucide-static/icons/copy.svg?raw';
 import cpu from 'lucide-static/icons/cpu.svg?raw';
+import factory from 'lucide-static/icons/factory.svg?raw';
 import database from 'lucide-static/icons/database.svg?raw';
 import fileCheck from 'lucide-static/icons/file-check.svg?raw';
 import fileText from 'lucide-static/icons/file-text.svg?raw';
@@ -49,6 +50,7 @@ export const ICONS = {
   copy,
   cpu,
   database,
+  factory,
   'file-check': fileCheck,
   'file-text': fileText,
   'file-x': fileX,

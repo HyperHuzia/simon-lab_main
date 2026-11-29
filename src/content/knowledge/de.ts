@@ -5,7 +5,7 @@ export const knowledge: KnowledgeCopy = {
   meta: {
     title: 'Wissensbasis | Simon Lab',
     description:
-      'Illustrierte Artikel über die Ideen hinter Simon Lab: die Bottom-up-Methode und das Projekt als Code.',
+      'Illustrierte Artikel über die Ideen hinter Simon Lab: die Bottom-up-Methode, das Projekt als Code und Engineering-Fabriken.',
   },
   hero: {
     eyebrow: 'Wissensbasis',
@@ -29,6 +29,11 @@ export const knowledge: KnowledgeCopy = {
       title: 'Chemieanlagenbau nach dem Bottom-up-Prinzip',
       standfirst:
         'Eine vollständige Anlage zum Ansetzen von Natronlauge, Ebene für Ebene aufgebaut: Spezifikation, Prozess, Maschinen, Schaltschränke, 3D-Montage, Standort und Dokumente.',
+    },
+    'engineering-factories': {
+      title: 'Engineering-Fabriken',
+      standfirst:
+        'Was ein KI-Agent über ein Planungsbüro nicht weiß, warum die maßgeschneiderte Planung ins Museum wandern wird und welche zwei Produkte im Preis eines Projekts stecken. Mit Film.',
     },
     'your-agent': {
       title: 'Ihr KI-Agent, unsere Ingenieurpraxis',

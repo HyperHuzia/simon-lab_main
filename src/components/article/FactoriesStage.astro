@@ -1,0 +1,168 @@
+---
+// The stage of "Engineering factories" (states ef-<scene id>): the talk's drawings, one scene per step, exported from
+// its slide deck (src/data/factories.ts). It is the one sticky stage of the story (Story.astro). The markup is only the
+// frame and one empty layer per step ([data-look]: the scroll engine marks the step's layer data-on and CSS cross-fades
+// it); src/scripts/article/factories.ts builds the active scene and its neighbours in shadow roots from the steps'
+// <noscript> figures, so each scene is shipped once, and plays its internal steps once when the step's text arrives.
+//   · a desktop fits what a scene draws (over all its internal steps) into the frame, centred, as large as the frame
+//     allows (a scene that draws less than the slide's width up to DESK_ZOOM times its slide-width fit);
+//   · a phone shows it about two and a half times larger and pans to the part each internal step reveals;
+//   · the corner tag says it is an illustration; "Play again" replays the scene in view (not for calm readers).
+import type { Step } from '../../content/article-types';
+import { CROP, SCENES_CSS } from '../../data/factories';
+import '../../styles/scenes.css';
+
+interface Props {
+  steps: Step[];
+  labels: Record<string, string>;
+}
+
+const { steps, labels: L } = Astro.props;
+const figure = L['ef.figure'] ?? 'Illustration';
+// a layer's accessible name: "Illustration: <what it shows>" (the step's figure, else its title)
+const name = (step: Step) => {
+  const named = step.figure ?? step.title;
+  return named ? `${figure}: ${named}` : figure;
+};
+---
+
+<div class="ef" data-ef data-css={SCENES_CSS} data-crop={`${CROP.top} ${CROP.bottom}`}>
+  <div class="ef-frame" data-ef-frame>
+    {steps.map((step) => <div class="ef-look" data-look={step.stage} role="img" aria-label={name(step)}></div>)}
+    <span class="ef-tag" aria-hidden="true">{figure}</span>
+    <button type="button" class="ef-replay" data-ef-replay hidden>
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M3 3v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <span>{L['ef.replay'] ?? 'Play again'}</span>
+    </button>
+  </div>
+</div>
+
+<style>
+  .ef {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+  }
+
+  /* the drawing's window on a desktop: as wide as the stage, a little wider than tall (the scenes draw wide; the tag and
+     "Play again" sit at its lower corners, in a band the script keeps free under the drawing); the script fits each
+     scene into it */
+  .ef-frame {
+    position: relative;
+    width: min(100cqw, 100cqh * 1.7);
+    aspect-ratio: 1.7;
+    overflow: hidden;
+  }
+
+  /* one layer per step, 1920 × 1080 like the deck's stage, scaled and placed by the script; the step's layer fades
+     in over the last one. Only opacity and transform move. */
+  .ef-look {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    contain: strict;
+    transform-origin: 0 0;
+    transform: scale(0.1);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.45s var(--ease-out),
+      visibility 0s linear 0.45s,
+      transform var(--ef-pan, 0.9s) var(--ease-out);
+  }
+
+  .ef-look[data-on] {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 0.45s var(--ease-out),
+      visibility 0s,
+      transform var(--ef-pan, 0.9s) var(--ease-out);
+  }
+
+  /* a placement without motion (a resize, a final picture) still lets the layer fade */
+  .ef-look[data-instant] {
+    --ef-pan: 0s;
+  }
+
+  :global([data-calm]) .ef-look {
+    transition: none;
+  }
+
+  .ef-tag,
+  .ef-replay {
+    position: absolute;
+    z-index: 1;
+    bottom: 0.6rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--bg) 82%, transparent);
+    font: 500 var(--fs-xs) / 1.6 var(--font-body);
+    color: var(--text-3);
+  }
+
+  .ef-tag {
+    right: 0.6rem;
+    padding: 0.1em 0.65em;
+    pointer-events: none;
+  }
+
+  .ef-replay {
+    left: 0.6rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.1em 0.75em 0.1em 0.6em;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .ef-replay[hidden] {
+    display: none;
+  }
+
+  .ef-replay:hover {
+    color: var(--text);
+    border-color: var(--text-3);
+  }
+
+  .ef-replay:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  :global([data-calm]) .ef-replay {
+    display: none;
+  }
+
+  /* the stage on top of the text (a phone, a narrow tablet): the stage's whole box; on a phone the script enlarges the
+     drawing and pans it */
+  @media (max-width: 1000px) {
+    .ef-frame {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+    }
+
+    .ef-tag,
+    .ef-replay {
+      bottom: 0.35rem;
+      font-size: 0.7rem;
+    }
+
+    .ef-tag {
+      right: 0.35rem;
+    }
+
+    .ef-replay {
+      left: 0.35rem;
+    }
+  }
+</style>

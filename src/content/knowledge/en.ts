@@ -5,7 +5,7 @@ export const knowledge: KnowledgeCopy = {
   meta: {
     title: 'Knowledge base | Simon Lab',
     description:
-      'Illustrated articles on the ideas behind Simon Lab: the bottom-up method and the project as code.',
+      'Illustrated articles on the ideas behind Simon Lab: the bottom-up method, the project as code and engineering factories.',
   },
   hero: {
     eyebrow: 'Knowledge base',
@@ -29,6 +29,11 @@ export const knowledge: KnowledgeCopy = {
       title: 'Bottom-up chemical engineering',
       standfirst:
         'A complete caustic soda preparation unit, built one layer at a time: specification, process, machines, control cabinets, 3D assembly, site and documents.',
+    },
+    'engineering-factories': {
+      title: 'Engineering factories',
+      standfirst:
+        'What an AI agent does not know about a design office, why made-to-measure design will go to the museum, and which two products the price of a design holds. With a film.',
     },
     'your-agent': {
       title: 'Your AI agent, our engineering practice',
