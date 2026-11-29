@@ -11,6 +11,7 @@ import cog from 'lucide-static/icons/cog.svg?raw';
 import copy from 'lucide-static/icons/copy.svg?raw';
 import cpu from 'lucide-static/icons/cpu.svg?raw';
 import database from 'lucide-static/icons/database.svg?raw';
+import externalLink from 'lucide-static/icons/external-link.svg?raw';
 import fileCheck from 'lucide-static/icons/file-check.svg?raw';
 import fileText from 'lucide-static/icons/file-text.svg?raw';
 import fileX from 'lucide-static/icons/file-x.svg?raw';
@@ -28,6 +29,7 @@ import lightbulb from 'lucide-static/icons/lightbulb.svg?raw';
 import logIn from 'lucide-static/icons/log-in.svg?raw';
 import mail from 'lucide-static/icons/mail.svg?raw';
 import network from 'lucide-static/icons/network.svg?raw';
+import rotate3d from 'lucide-static/icons/rotate-3d.svg?raw';
 import scrollText from 'lucide-static/icons/scroll-text.svg?raw';
 import server from 'lucide-static/icons/server.svg?raw';
 import shieldCheck from 'lucide-static/icons/shield-check.svg?raw';
@@ -47,6 +49,7 @@ export const ICONS = {
   copy,
   cpu,
   database,
+  'external-link': externalLink,
   'file-check': fileCheck,
   'file-text': fileText,
   'file-x': fileX,
@@ -64,6 +67,7 @@ export const ICONS = {
   'log-in': logIn,
   mail,
   network,
+  'rotate-3d': rotate3d,
   'scroll-text': scrollText,
   server,
   'shield-check': shieldCheck,

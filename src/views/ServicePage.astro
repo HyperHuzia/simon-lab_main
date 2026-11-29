@@ -1,0 +1,587 @@
+---
+// One product of the price list (/services/<product>/): its icon, group (a project stage with its mark), name and
+// description, the supervising engineer (the owner's fixed sentence) and the applications it is made in, where they are
+// published; beside them the "from" price in the language's currency and what it is for (or "quoted by scope"), the
+// lead time and "Write to us" with the product as the email's subject. The page describes the service and does not
+// explain how its price or lead time is built: the price list's rules are on the terms page. Then what it is and when
+// it helps (where the copy has it), what the client hands over, receives and what it does not include, the example
+// where there is one, in this order: an example document (its page as a tile, the PDF on the demo host), cases as
+// text, a film from the site's own film server, a model to rotate from the demo host, the batch replayed on the
+// homepage's drawing, the demonstration project's pictures; then the neighbouring products. Facts from
+// src/data/price-list.ts, words from src/content/services.
+import DemoViewer from '../components/DemoViewer.astro';
+import Figure from '../components/Figure.astro';
+import Icon from '../components/Icon.astro';
+import MailtoButton from '../components/MailtoButton.astro';
+import BatchReplay from '../components/services/BatchReplay.astro';
+import DocumentTile from '../components/services/DocumentTile.astro';
+import ServiceFilm from '../components/services/ServiceFilm.astro';
+import ServiceIcon from '../components/services/ServiceIcon.astro';
+import { appById } from '../data/apps';
+import { DEMOS } from '../data/demos';
+import { DOCUMENTS } from '../data/documents';
+import { FILMS } from '../data/films';
+import { media, ogImage, type Figure as FigureItem } from '../data/media';
+import { CURRENCY, amount, fillPrices, formatLead, formatMoney, listOf, stageOf } from '../data/price-list';
+import { catalogueFor, servicesFor } from '../data/services';
+import { path, type Lang } from '../i18n/config';
+import { t } from '../i18n/ui';
+import Base from '../layouts/Base.astro';
+import '../styles/home.css';
+
+interface Props {
+  lang: Lang;
+  product: string;
+}
+
+const { lang, product: id } = Astro.props;
+const ui = t(lang);
+const copy = servicesFor(lang);
+const catalogue = catalogueFor(lang);
+const index = catalogue.findIndex((p) => p.id === id);
+if (index < 0) throw new Error(`services: no product "${id}" in src/data/price-list.ts`);
+const p = catalogue[index];
+const c = p.copy;
+const group = copy.groups[p.group];
+const prev = catalogue[index - 1];
+const next = catalogue[index + 1];
+const site = import.meta.env.SITE ?? 'https://simon-lab.org';
+const route = `/services/${p.id}/`;
+const fill = (text: string) => fillPrices(text, lang);
+
+const unit = p.price ? fill(copy.units[p.price.unit]) : undefined;
+const lead = formatLead(p.lead, lang);
+const notIncluded = c.notIncluded ?? group.notIncluded ?? [];
+const stage = stageOf(p.id);
+
+// "Made in the X and Y applications": the names link the application pages, each with its layer's dot
+const apps = p.apps.map((a) => {
+  const app = appById(a);
+  if (!app) throw new Error(`services: no application "${a}" in src/data/apps.ts`);
+  return app;
+});
+const [madeBefore, madeAfter] = ui(apps.length > 1 ? 'services.madeIn.many' : 'services.madeIn.one').split('{apps}');
+const madeParts = listOf(
+  apps.map((a) => a.name),
+  lang,
+);
+
+// the example: a document whose thumbnail the export holds, a film once it is registered (with its poster exported),
+// a model to rotate once its poster is exported, the batch, the pictures the export already holds; a film alone is
+// headed by its own title
+const figures = (p.example?.media ?? []).map(media).filter((f): f is FigureItem => Boolean(f));
+const docKey = p.example?.doc;
+const doc = docKey && DOCUMENTS[docKey] && media(DOCUMENTS[docKey].thumb) ? docKey : undefined;
+const filmKey = p.example?.film;
+const film = filmKey && FILMS[filmKey] && media(FILMS[filmKey].poster) ? FILMS[filmKey] : undefined;
+const demo = p.example?.demo && media(DEMOS[p.example.demo].poster) ? { id: p.example.demo, label: copy.demos[p.example.demo] } : undefined;
+const batch = p.example?.batch === true;
+const exampleTitle = c.example?.title ?? film?.title[lang];
+const example = exampleTitle && (doc || film || demo || batch || figures.length > 0 || c.example?.items?.length) ? { title: exampleTitle, ...c.example } : undefined;
+
+// a "from" price: the offer's lowest price, no fixed one; a service quoted by its scope has no priced offer
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: c.name,
+  description: c.description,
+  url: new URL(path(route, lang), site).href,
+  category: group.name,
+  provider: { '@type': 'Organization', '@id': `${site}/#organization`, name: 'Simon Lab', url: site },
+  ...(p.price && {
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: CURRENCY[lang],
+      priceSpecification: { '@type': 'UnitPriceSpecification', minPrice: amount(p.price.from, lang), priceCurrency: CURRENCY[lang], valueAddedTaxIncluded: false, unitText: unit },
+    },
+  }),
+};
+const price = p.price ? ui('services.from').replace('{price}', formatMoney(p.price.from, lang)) : copy.priceList.byScope;
+const title = `${c.name} | Simon Lab`;
+const description = p.price ? `${c.description} ${ui('services.price')}: ${price} ${ui('services.net')} ${unit}.` : `${c.description} ${ui('services.price')}: ${price}.`;
+---
+
+<Base lang={lang} route={route} title={title} description={description} ogImage={ogImage('default')} jsonLd={jsonLd} markdown="/services.md">
+  <section class="hp-sec svc-hero" aria-labelledby="svc-title">
+    <div class="svc-hero-copy">
+      <a class="svc-back" href={path('/services/', lang)} data-keep-ref>← {ui('services.all')}</a>
+      <div class="svc-icon" data-scene-trigger><ServiceIcon id={p.id} /></div>
+      <p class="hp-eyebrow">
+        {group.name}
+        {stage && <span class="svc-stage">{copy.priceList.stage.replace('{n}', String(stage))}</span>}
+      </p>
+      <h1 class="hp-title" id="svc-title">{c.name}</h1>
+      <p class="hp-lede">{c.description}</p>
+      <p class="svc-supervisor">
+        <Icon name="shield-check" size={18} />
+        <span>{copy.card.supervisor}</span>
+      </p>
+      {
+        apps.length > 0 && (
+          <p class="svc-made">
+            {madeBefore}
+            {madeParts.map((part) => {
+              const app = part.type === 'element' ? apps.find((a) => a.name === part.value) : undefined;
+              // prettier-ignore
+              return app ? <a href={path(`/apps/${app.id}/`, lang)} style={`--layer:${app.color}`}>{app.name}</a> : part.value;
+            })}
+            {madeAfter}
+          </p>
+        )
+      }
+    </div>
+
+    <aside class="card svc-facts" aria-label={ui('services.price')}>
+      <dl>
+        <div>
+          <dt>{ui('services.price')}</dt>
+          <dd>
+            <span class:list={['svc-price', { 'svc-price--scope': !p.price }]}>{price}</span>
+            {unit && <span class="svc-unit">{`${ui('services.net')} ${unit}${p.travel ? `, ${ui('services.travel')}` : ''}`}</span>}
+          </dd>
+        </div>
+        <div>
+          <dt>{ui('services.lead')}</dt>
+          <dd>{lead ?? ui('services.quoted')}</dd>
+        </div>
+      </dl>
+      {c.footnote && <p class="svc-small">{fill(c.footnote)}</p>}
+      <MailtoButton label={copy.order.write} subject={c.subject} />
+      <p class="svc-small svc-terms-link">
+        <a href={path('/services/terms/', lang)} data-keep-ref>{ui('services.terms')}</a>
+      </p>
+    </aside>
+  </section>
+
+  {
+    c.about && (
+      <section class="hp-sec svc-about" aria-labelledby="svc-about-title">
+        <div class="svc-cols">
+          <h2 id="svc-about-title">{c.about.title}</h2>
+          <div class="svc-about-body">
+            {c.about.body.map((para) => (
+              <p>{para}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class:list={['hp-sec svc-scope', { 'svc-scope--after': c.about }]}>
+    <div class="svc-cols">
+      <h2>{ui('services.handOver')}</h2>
+      <ul class="svc-points">{c.handOver.map((item) => <li>{item}</li>)}</ul>
+    </div>
+    <div class="svc-cols">
+      <h2>
+        {ui('services.receive')}
+        {c.receiveScope && <span class="svc-scope-note">({c.receiveScope})</span>}
+      </h2>
+      <ul class="svc-points">{c.receive.map((item) => <li>{item}</li>)}</ul>
+    </div>
+    {
+      notIncluded.length > 0 && (
+        <div class="svc-cols">
+          <h2>{ui('services.notIncluded')}</h2>
+          <ul class="svc-points svc-points--out">
+            {notIncluded.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </section>
+
+  {
+    example && (
+      <section class="hp-sec svc-example" aria-labelledby="svc-example-title">
+        <header class="hp-head">
+          <p class="hp-eyebrow">{ui('services.example')}</p>
+          <h2 class="hp-title" id="svc-example-title">
+            {example.title}
+          </h2>
+          {example.body && <p class="hp-lede">{example.body}</p>}
+        </header>
+        {doc && (
+          <div class="svc-block svc-gallery">
+            <DocumentTile doc={doc} lang={lang} />
+          </div>
+        )}
+        {example.items && (
+          <ul class="svc-block svc-points svc-cases">
+            {example.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        )}
+        {film && (
+          <div class="svc-block">
+            {c.example && <h3>{film.title[lang]}</h3>}
+            <ServiceFilm film={filmKey!} lang={lang} title={film.title[lang]} />
+          </div>
+        )}
+        {demo && (
+          <div class="svc-block">
+            {film && example.models && <h3>{example.models}</h3>}
+            <DemoViewer lang={lang} model={demo} />
+          </div>
+        )}
+        {batch && (
+          <div class="svc-block">
+            <BatchReplay lang={lang} />
+          </div>
+        )}
+        {figures.length > 0 && (
+          <div class="svc-block">
+            {(demo || film) && example.pictures && <h3 class="svc-pictures">{example.pictures}</h3>}
+            <div class="svc-gallery">
+              {figures.map((f) => (
+                <Figure item={f} lang={lang} tile sizes="(min-width: 1024px) 40vw, 100vw" />
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
+    )
+  }
+
+  <nav class="hp-sec svc-steps" aria-label={ui('services.steps')}>
+    {
+      prev ? (
+        <a class="card svc-step" href={path(`/services/${prev.id}/`, lang)} data-keep-ref>
+          <span class="svc-step-label">← {ui('services.prev')}</span>
+          <strong>{prev.copy.name}</strong>
+          <span>{copy.groups[prev.group].name}</span>
+        </a>
+      ) : (
+        <span />
+      )
+    }
+    {
+      next && (
+        <a class="card svc-step svc-step--next" href={path(`/services/${next.id}/`, lang)} data-keep-ref>
+          <span class="svc-step-label">{ui('services.next')} →</span>
+          <strong>{next.copy.name}</strong>
+          <span>{copy.groups[next.group].name}</span>
+        </a>
+      )
+    }
+  </nav>
+</Base>
+
+<style>
+  /* the name and description on the left, the price and the button beside them */
+  .svc-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    align-items: start;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    padding-top: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+  }
+
+  /* the products' names are long (German ones in one word): a step smaller than the hub's slogan, hyphenated */
+  .svc-hero .hp-title {
+    font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3.25rem);
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  .svc-back {
+    display: inline-block;
+    margin-bottom: 1.6rem;
+    font-size: var(--fs-sm);
+    color: var(--text-3);
+    text-decoration: none;
+  }
+
+  /* the tile's icon, larger; it plays its scene when the visitor points at it */
+  .svc-icon {
+    width: clamp(7rem, 5.5rem + 5vw, 9.5rem);
+    margin: 0 0 1.25rem;
+  }
+
+  .svc-back:hover {
+    color: var(--text-2);
+  }
+
+  .svc-supervisor {
+    display: flex;
+    gap: 0.6rem;
+    max-width: 40rem;
+    margin: 1.5rem 0 0;
+    color: var(--text-2);
+    line-height: 1.55;
+  }
+
+  .svc-supervisor :global(svg) {
+    flex: none;
+    margin-top: 0.15em;
+    color: var(--text-3);
+  }
+
+  /* the applications: a dot in the layer's colour before each name */
+  .svc-made {
+    margin: 1rem 0 0;
+    font: 500 var(--fs-sm) / 1.6 var(--font-display);
+    color: var(--text-3);
+  }
+
+  .svc-made a {
+    color: var(--text-2);
+    white-space: nowrap;
+  }
+
+  .svc-made a::before {
+    content: '';
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.4em;
+    border-radius: 50%;
+    background: var(--layer);
+    vertical-align: 0.05em;
+  }
+
+  .svc-facts {
+    padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  }
+
+  .svc-facts dl {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+  }
+
+  .svc-facts dt {
+    font: 600 var(--fs-xs) / 1.4 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .svc-facts dd {
+    margin: 0.3rem 0 0;
+    color: var(--text-2);
+  }
+
+  .svc-price {
+    display: block;
+    font: 600 var(--fs-2xl) / 1.15 var(--font-display);
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+
+  /* a service quoted by its scope: the words in place of a price, a step smaller */
+  .svc-price--scope {
+    font-size: var(--fs-xl);
+    line-height: 1.3;
+  }
+
+  .svc-unit {
+    display: block;
+    margin-top: 0.25rem;
+  }
+
+  /* a project stage's mark beside the group's name */
+  .svc-stage {
+    display: inline-block;
+    margin-left: 0.75em;
+    padding: 0.15em 0.6em;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    letter-spacing: 0.06em;
+    text-transform: none;
+    color: var(--text-2);
+  }
+
+  /* what it is and when it helps: the heading on the left, the paragraphs on the right, as the lists below */
+  .svc-about {
+    padding-top: clamp(3rem, 2rem + 3vw, 5rem);
+  }
+
+  .svc-about-body {
+    max-width: 46rem;
+    font-size: var(--fs-lg);
+    line-height: 1.65;
+    color: var(--text-2);
+  }
+
+  .svc-about-body p {
+    margin: 0 0 1rem;
+  }
+
+  .svc-about-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .svc-scope.svc-scope--after {
+    padding-top: 0;
+  }
+
+  .svc-small {
+    margin: 0.9rem 0 0;
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+    color: var(--text-3);
+  }
+
+  .svc-facts :global(.write) {
+    margin-top: 1.4rem;
+  }
+
+  .svc-terms-link a {
+    color: var(--text-2);
+  }
+
+  /* the three lists: the heading on the left, one item per line on the right */
+  .svc-scope {
+    padding-top: clamp(3rem, 2rem + 3vw, 5rem);
+  }
+
+  .svc-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+    gap: 1rem 2rem;
+    padding: clamp(1.5rem, 1.2rem + 1vw, 2rem) 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .svc-cols h2 {
+    margin: 0;
+    font: 600 var(--fs-xs) / 1.6 var(--font-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .svc-scope-note {
+    display: block;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    font-weight: 500;
+  }
+
+  .svc-points {
+    display: grid;
+    gap: 0.55rem;
+    max-width: 46rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .svc-points li {
+    position: relative;
+    padding-left: 1.25rem;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+
+  .svc-points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.8em;
+    width: 0.5rem;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .svc-points--out li::before {
+    background: var(--text-4);
+  }
+
+  /* the example's blocks one under another: the document, the cases, the film, the model, the batch, the pictures */
+  .svc-block + .svc-block {
+    margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  }
+
+  .svc-block > h3 {
+    margin: 0 0 1rem;
+    font-size: var(--fs-xl);
+  }
+
+  /* the pictures' line under a model: a sentence rather than a heading */
+  .svc-block > h3.svc-pictures {
+    max-width: 46rem;
+    font: 500 var(--fs-lg) / 1.55 var(--font-body);
+    color: var(--text-2);
+  }
+
+  .hp-head + .svc-cases {
+    margin-top: -0.5rem;
+  }
+
+  /* the example's pictures: 16:9 tiles, two columns */
+  .svc-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 4vw, 4rem);
+    row-gap: 2rem;
+  }
+
+  .svc-steps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem;
+    padding-top: clamp(3rem, 2rem + 3vw, 5rem);
+  }
+
+  .svc-step {
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+    padding: 1.25rem 1.4rem;
+    text-decoration: none;
+  }
+
+  .svc-step:hover {
+    border-color: var(--line-strong);
+  }
+
+  .svc-step-label {
+    font: 600 var(--fs-xs) / 1.4 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .svc-step strong {
+    font: 600 var(--fs-lg) / 1.25 var(--font-display);
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  .svc-step span:last-child {
+    font-size: var(--fs-sm);
+    color: var(--text-3);
+  }
+
+  .svc-step--next {
+    text-align: right;
+  }
+
+  @media (max-width: 1023px) {
+    .svc-hero,
+    .svc-gallery {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .svc-cols {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    .svc-steps {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .svc-step--next {
+      text-align: left;
+    }
+  }
+</style>

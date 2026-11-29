@@ -1,0 +1,180 @@
+---
+// A model a visitor can rotate, from the demo host (src/data/demos.ts, src/scripts/demo-viewer.ts). What shows first is
+// the site's own poster in a 16:9 frame. When the block nears the view a health check asks the host whether it is up;
+// then the viewer loads by itself in an iframe under the poster, which gives way when the viewer reports it is ready
+// (no fade under reduced motion), and a small link opens the viewer in a new tab. Under Save-Data the viewer waits for
+// a click on "Rotate the 3D model". When the host is down the poster simply stays, with no message. Without JavaScript:
+// the poster only. A model whose poster the media export does not hold yet is not shown. The frame keeps its size
+// throughout, so nothing on the page moves when the viewer arrives.
+import { DEMO_HOST, DEMO_PING_TIMEOUT, DEMOS, demoUrl, type DemoId } from '../data/demos';
+import { media, words, type ImageItem } from '../data/media';
+import type { Lang } from '../i18n/config';
+import { t } from '../i18n/ui';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+  /** the model, with its name (the viewer's title) */
+  model: { id: DemoId; label: string };
+}
+
+const { lang, model } = Astro.props;
+const ui = t(lang);
+const srcset = (list: { w: number; src: string }[]) => list.map((s) => `${s.src} ${s.w}w`).join(', ');
+const sizes = '(min-width: 1240px) 1200px, 100vw';
+const posterId = DEMOS[model.id].poster;
+const item = media(posterId)?.item;
+const image: ImageItem | undefined = item ? (item.kind === 'image' ? item : item.poster) : undefined;
+const fallback = image ? (image.src ?? [...image.webp].sort((a, b) => a.w - b.w).find((s) => s.w >= 1280)?.src ?? image.webp.at(-1)?.src) : undefined;
+const url = demoUrl(model.id, lang);
+---
+
+{
+  image && (
+    <figure class="demo" data-demo data-host={DEMO_HOST} data-timeout={DEMO_PING_TIMEOUT}>
+      <div class="demo-stage" data-demo-stage style={image.bg ? `--ph:${image.bg}` : undefined}>
+        <div class="demo-poster" data-demo-poster={model.id} data-src={url} data-title={model.label}>
+          <picture>
+            {image.avif.length > 0 && <source type="image/avif" srcset={srcset(image.avif)} sizes={sizes} />}
+            {image.webp.length > 0 && <source type="image/webp" srcset={srcset(image.webp)} sizes={sizes} />}
+            <img src={fallback} alt={words(posterId, lang).alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+          </picture>
+        </div>
+        <button class="demo-open" type="button" data-demo-open data-loading={ui('demo.loading')} hidden>
+          <span class="demo-open-ico" aria-hidden="true">
+            <Icon name="rotate-3d" size={20} />
+          </span>
+          <span data-demo-label>{ui('demo.rotate')}</span>
+        </button>
+      </div>
+      <p class="demo-meta" data-demo-meta hidden>
+        <a href={url} target="_blank" rel="noopener">
+          {ui('demo.newTab')}
+          <Icon name="external-link" size={14} />
+        </a>
+      </p>
+    </figure>
+  )
+}
+
+<script>
+  import { initDemoViewers } from '../scripts/demo-viewer';
+
+  initDemoViewers();
+</script>
+
+<style>
+  .demo {
+    margin: 0;
+  }
+
+  /* the model's frame: a hairline, as the film's */
+  .demo-stage {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--ph, var(--bg-sunken));
+    box-shadow: 0 0 0 1px var(--line-strong);
+  }
+
+  .demo-poster,
+  .demo-stage :global(.demo-frame) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .demo-poster {
+    z-index: 1;
+    background: var(--ph, var(--bg-sunken));
+  }
+
+  .demo-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ready: the poster gives way to the viewer (a short fade, none under reduced motion) */
+  .demo[data-state='ready'] .demo-poster {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-calm])) .demo[data-state='ready'] .demo-poster {
+      transition:
+        opacity var(--dur) var(--ease-soft),
+        visibility 0s linear var(--dur);
+    }
+  }
+
+  /* only under Save-Data: the viewer waits for this button */
+  .demo-open {
+    position: absolute;
+    z-index: 2;
+    left: clamp(0.75rem, 2.5%, 1.75rem);
+    bottom: clamp(0.75rem, 3.5%, 1.75rem);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.5rem 1.1rem 0.5rem 0.5rem;
+    border: 1px solid rgb(238 241 246 / 0.22);
+    border-radius: 999px;
+    background: rgb(11 14 23 / 0.82);
+    color: var(--text);
+    font: 600 var(--fs-sm) / 1 var(--font-display);
+    cursor: pointer;
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .demo-open[hidden],
+  .demo[data-state='ready'] .demo-open {
+    display: none;
+  }
+
+  .demo-open:hover:not(:disabled) {
+    border-color: rgb(238 241 246 / 0.55);
+    background: rgb(11 14 23 / 0.92);
+  }
+
+  .demo-open:disabled {
+    cursor: progress;
+  }
+
+  .demo-open-ico {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .demo-meta {
+    margin: 0.7rem 0 0;
+    font-size: var(--fs-sm);
+  }
+
+  .demo-meta[hidden] {
+    display: none;
+  }
+
+  .demo-meta a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-3);
+  }
+
+  .demo-meta a:hover {
+    color: var(--text-2);
+  }
+</style>

@@ -53,8 +53,9 @@ export interface ProfilesShared {
     /** up to 20 */
     specialties: string[];
     /** the Services section: services picked from LinkedIn's list (up to 10), a description (up to 500 characters) and
-     * up to 8 samples of work: one exported picture per discipline of the services page, with a note where it is needed */
-    services: { items: string[]; description: string; media: { app: string; image: string; note?: string }[] };
+     * up to 8 samples of work: one exported picture per discipline (an application), its title and line, with a note
+     * where it is needed */
+    services: { items: string[]; description: string; media: { app: string; image: string; title: string; description: string; note?: string }[] };
   };
   /** the line on the YouTube banner and the LinkedIn cover */
   imageLine: string;

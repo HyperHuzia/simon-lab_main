@@ -3,6 +3,7 @@
 // underside in a dark tone of each layer's colour). The knowledge base's thumbnail (StackThumb) draws it, and so do the
 // profiles' images (scripts/social-assets.mjs). Its import carries .ts, so Node loads this module without a bundler.
 import { STACK } from './apps.ts';
+import { project } from './iso.ts';
 
 /** The six live layers, bottom-up, with their colours; MechGraph and IonGrid share level 3 as two halves. */
 export type LayerDef = { id: string; name: string; level: number; span: 'full' | 'left' | 'right'; color: string };
@@ -15,14 +16,7 @@ export const LAYERS: LayerDef[] = STACK.map((app) => ({
   color: app.color,
 }));
 
-// orthographic iso projection, as the big stack: rotateZ(-38°), then rotateX(58°)
-const RZ = (-38 * Math.PI) / 180;
-const RX = (58 * Math.PI) / 180;
-const project = (x: number, y: number, z: number): [number, number] => {
-  const xr = x * Math.cos(RZ) - y * Math.sin(RZ);
-  const yr = x * Math.sin(RZ) + y * Math.cos(RZ);
-  return [xr, yr * Math.cos(RX) - z * Math.sin(RX)];
-};
+// the projection is the site's one iso view (iso.ts), as the big stack: rotateZ(-38°), then rotateX(58°)
 const W = 30;
 const D = 18;
 const GAP = 5.2;

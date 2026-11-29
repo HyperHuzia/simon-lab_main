@@ -19,7 +19,7 @@ export const team: TeamCopy = {
       name: 'Szymon Wojciechowski',
       role: 'Head of Engineering',
       about: [
-        'Doktor w dziedzinie inżynierii chemicznej. Ponad piętnaście lat realizacji projektów R&D: od stołu laboratoryjnego przez instalację pilotażową po rozruch instalacji, zaczynając od greenfield. Platforma zamyka moje doświadczenia.',
+        'Doktor w dziedzinie inżynierii chemicznej. Ponad piętnaście lat realizacji projektów R&D: od stołu laboratoryjnego przez instalację pilotażową po rozruch instalacji, zaczynając od greenfield. Platforma zamyka zebrane przeze mnie doświadczenia w formie kodu programistycznego opisującego to, co uważam za dobrą praktykę projektową. Jedni piszą książki, ja piszę programy.',
       ],
       goal: [
         'Zbudować standard realizacji projektów inżynierii chemicznej oparty na podejściu AI-native, łącząc go z doświadczeniem inżynierów.',

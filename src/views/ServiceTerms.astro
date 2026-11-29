@@ -1,0 +1,52 @@
+---
+// "Price list and ordering terms. General terms of cooperation" (/services/terms/): the owner's full text of
+// 2026-11-28 (src/content/terms), linked under the price list, under the short terms of cooperation and from every
+// product page; at its end the link to the confidentiality terms and "Write to us". The price list's rules (the process
+// unit, the double rate, the project stages) live here, not on the product pages.
+import Icon from '../components/Icon.astro';
+import MailtoButton from '../components/MailtoButton.astro';
+import LegalDocument from '../components/services/LegalDocument.astro';
+import { ogImage } from '../data/media';
+import { servicesFor } from '../data/services';
+import { termsFor } from '../data/terms';
+import { path, type Lang } from '../i18n/config';
+import { t } from '../i18n/ui';
+import Base from '../layouts/Base.astro';
+import '../styles/home.css';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ui = t(lang);
+const copy = servicesFor(lang);
+const doc = termsFor(lang).terms;
+---
+
+<Base lang={lang} route="/services/terms/" title={doc.meta.title} description={doc.meta.description} ogImage={ogImage('default')} markdown="/services.md">
+  <section class="hp-sec terms">
+    <LegalDocument lang={lang} doc={doc}>
+      <p class="terms-more">
+        <a class="hp-more" href={path('/services/confidentiality/', lang)} data-keep-ref>
+          {ui('services.confidentiality')}
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </p>
+      <MailtoButton label={copy.order.write} subject={copy.hero.eyebrow} />
+    </LegalDocument>
+  </section>
+</Base>
+
+<style>
+  .terms {
+    padding-top: clamp(3rem, 2rem + 5vw, 6.5rem);
+    padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+
+  .terms-more {
+    margin: 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+</style>

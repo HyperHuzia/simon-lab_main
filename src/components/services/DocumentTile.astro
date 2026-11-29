@@ -1,0 +1,76 @@
+---
+// An example document of a service (src/data/documents.ts): the thumbnail of one page as a document tile (the same 16:9
+// frame as the pages' other document tiles, the page whole on white), its title and a small line under it. The whole
+// tile becomes the link to the PDF on the demo host, in a new tab, once the block nears the view and the host answers
+// the shared health check (src/scripts/service-doc.ts); without the host, or without JavaScript, the thumbnail and its
+// caption stay, with no link and no message.
+import { DEMO_HOST, DEMO_PING_TIMEOUT } from '../../data/demos';
+import { DOCUMENTS, documentUrl } from '../../data/documents';
+import { media } from '../../data/media';
+import type { Lang } from '../../i18n/config';
+import Figure from '../Figure.astro';
+
+interface Props {
+  /** a key of src/data/documents.ts */
+  doc: string;
+  lang: Lang;
+}
+
+const { doc: key, lang } = Astro.props;
+const doc = DOCUMENTS[key];
+const thumb = doc ? media(doc.thumb) : undefined;
+---
+
+{
+  doc && thumb && (
+    <a class="dtile" data-doc data-href={documentUrl(doc)} data-host={DEMO_HOST} data-timeout={DEMO_PING_TIMEOUT}>
+      <Figure item={thumb} lang={lang} tile bare sizes="(min-width: 1024px) 40vw, 100vw" />
+      <span class="dtile-title">{doc.title[lang]}</span>
+      <span class="dtile-note">{doc.note[lang]}</span>
+    </a>
+  )
+}
+
+<script>
+  import { initServiceDocs } from '../../scripts/service-doc';
+
+  initServiceDocs();
+</script>
+
+<style>
+  .dtile {
+    display: grid;
+    gap: 0.3rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .dtile :global(.figure) {
+    margin: 0 0 0.6rem;
+  }
+
+  .dtile-title {
+    font: 600 var(--fs-lg) / 1.35 var(--font-display);
+    color: var(--text);
+  }
+
+  .dtile-note {
+    font-size: var(--fs-sm);
+    color: var(--text-3);
+  }
+
+  /* a link once the host has answered */
+  .dtile[href] :global(.figure--tile) {
+    transition: box-shadow var(--dur-fast) var(--ease-out);
+  }
+
+  .dtile[href]:hover :global(.figure--tile) {
+    box-shadow: 0 0 0 1px var(--text-3);
+  }
+
+  .dtile[href]:hover .dtile-title {
+    text-decoration: underline;
+    text-decoration-color: var(--text-3);
+    text-underline-offset: 0.2em;
+  }
+</style>

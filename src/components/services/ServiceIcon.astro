@@ -1,0 +1,232 @@
+---
+// A service's icon: a flat line pictogram (src/data/service-icons.ts), inline SVG built at build time. Two weights, the
+// page's ink and the product's accent (--a), one faint accent tint where it helps; lines keep their width at any size.
+// It plays one short scene when the visitor points at its tile (or the element marked data-scene-trigger) or reaches it
+// with the keyboard: src/scripts/icon-scenes.ts adds `play` and takes it away when the scene ends. Every keyframe below
+// spans the whole scene, starts and ends in the rest pose, so nothing jumps: a part drawn again first fades out where
+// it is (the first 7 %, about 180 ms) and is reset only while it is invisible; a part that moves starts from where it
+// is. The shared ones are timed in slots (pop1–5, d1–4, e1–3, gx1–4, gy1–4) that the icons pick. No scene under
+// reduced motion or Save-Data (data-calm), where there is no hover (keyboard focus still plays it), or without
+// JavaScript. Decorative: the tile's or the page's text names the service.
+import type { ProductId } from '../../data/price-list';
+import { ICON_VIEWBOX, SCENE_MS, SERVICE_ICONS, type IconEl } from '../../data/service-icons';
+
+interface Props {
+  id: ProductId;
+  class?: string;
+}
+
+const { id, class: className } = Astro.props;
+const icon = SERVICE_ICONS[id];
+// an id of this drawing's own, for its clip paths (a counter, so a build gives the same ids every time)
+const g = globalThis as typeof globalThis & { __siCount?: number };
+g.__siCount = (g.__siCount ?? 0) + 1;
+const uid = `si-${id}-${g.__siCount}`;
+const esc = (v: string | number) => String(v).replaceAll('UID', uid).replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+const draw = (el: IconEl): string => {
+  const attrs = [...Object.entries(el.a ?? {}).map(([k, v]) => `${k}="${esc(v)}"`), el.c ? `class="${el.c}"` : '', el.s ? `style="${esc(el.s)}"` : ''].filter(Boolean).join(' ');
+  return el.k ? `<${el.e} ${attrs}>${el.k.map(draw).join('')}</${el.e}>` : `<${el.e} ${attrs}/>`;
+};
+const inner = icon.els.map(draw).join('');
+---
+
+<svg
+  class:list={['si', className]}
+  viewBox={ICON_VIEWBOX}
+  aria-hidden="true"
+  focusable="false"
+  data-scene={SCENE_MS}
+  style={`--a:${icon.a};--scene:${SCENE_MS}ms`}
+  set:html={inner}
+/>
+
+<script>
+  import { initIconScenes } from '../../scripts/icon-scenes';
+
+  initIconScenes();
+</script>
+
+<style>
+  .si {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    --ink: var(--text-2);
+    /* a line drawn in is revealed by a clip from --from to --full (a part may start from its lower left corner) */
+    --full: inset(-4px);
+    --from: inset(-4px calc(100% + 4px) -4px -4px);
+    /* the colour behind the icon, which a part in front (occ) takes to hide what it covers: the page, or a tile's card */
+    --behind: var(--bg);
+  }
+
+  :global(.sv-tile) .si {
+    --behind: color-mix(in srgb, var(--bg-raised) 88%, var(--bg));
+  }
+
+  .si :global(*) {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* two weights, two colours, one tint */
+  .si :global(.m) { stroke-width: 1.75; }
+  .si :global(.s) { stroke-width: 1.25; }
+  .si :global(.i) { stroke: var(--ink); }
+  .si :global(.a) { stroke: var(--a); }
+  .si :global(.t) { fill: var(--a); fill-opacity: 0.12; }
+  .si :global(.occ) { fill: var(--behind); }
+  .si :global(.dt) { stroke-dasharray: 0 4.5; }
+  .si :global(.dash) { stroke-dasharray: 3 4; }
+  .si :global(.v0),
+  .si :global(.pg) { opacity: 0; }
+
+  /* the parts that scale about themselves */
+  .si :global([class*='k-pop']),
+  .si :global(.pg),
+  .si :global(.k-press),
+  .si :global(.k-dimx),
+  .si :global(.k-dimy) {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .si :global([class*='k-gx']),
+  .si :global(.k-clip) {
+    transform-box: fill-box;
+    transform-origin: left center;
+  }
+
+  .si :global([class*='k-gy']) {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+  }
+
+  /* the inventory's sweep: hidden at rest by its clip */
+  .si :global(.k-clip) { transform: scaleX(0); }
+
+  /* the scene */
+  .si:global(.play) :global(.k) {
+    animation-duration: var(--scene);
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: both;
+  }
+
+  .si:global(.play) :global(.k-pop1) { animation-name: si-pop1; }
+  .si:global(.play) :global(.k-pop2) { animation-name: si-pop2; }
+  .si:global(.play) :global(.k-pop3) { animation-name: si-pop3; }
+  .si:global(.play) :global(.k-pop4) { animation-name: si-pop4; }
+  .si:global(.play) :global(.k-pop5) { animation-name: si-pop5; }
+  .si:global(.play) :global(.d1) { animation-name: si-d1; }
+  .si:global(.play) :global(.d2) { animation-name: si-d2; }
+  .si:global(.play) :global(.d3) { animation-name: si-d3; }
+  .si:global(.play) :global(.d4) { animation-name: si-d4; }
+  .si:global(.play) :global(.fl) { animation-name: si-flow; }
+  .si:global(.play) :global(.k-gx1) { animation-name: si-gx1; }
+  .si:global(.play) :global(.k-gx2) { animation-name: si-gx2; }
+  .si:global(.play) :global(.k-gx3) { animation-name: si-gx3; }
+  .si:global(.play) :global(.k-gx4) { animation-name: si-gx4; }
+  .si:global(.play) :global(.k-gy1) { animation-name: si-gy1; }
+  .si:global(.play) :global(.k-gy2) { animation-name: si-gy2; }
+  .si:global(.play) :global(.k-gy3) { animation-name: si-gy3; }
+  .si:global(.play) :global(.k-gy4) { animation-name: si-gy4; }
+  .si:global(.play) :global(.pg) { animation-name: si-ping; }
+  .si:global(.play) :global(.k-shift) { animation-name: si-shift; }
+  .si:global(.play) :global(.k-lvl) { animation-name: si-lvl; }
+  .si:global(.play) :global(.k-lvl-y) { animation-name: si-lvl-y; }
+  .si:global(.play) :global(.k-blade) { animation-name: si-blade; }
+  .si:global(.play) :global(.k-beam) { animation-name: si-beam; }
+  .si:global(.play) :global(.k-load) { animation-name: si-load; }
+  .si:global(.play) :global(.k-a1) { animation-name: si-a1; }
+  .si:global(.play) :global(.k-a2) { animation-name: si-a2; }
+  .si:global(.play) :global(.k-b) { animation-name: si-b; }
+  .si:global(.play) :global(.k-e1) { animation-name: si-e1; }
+  .si:global(.play) :global(.k-e2) { animation-name: si-e2; }
+  .si:global(.play) :global(.k-e3) { animation-name: si-e3; }
+  .si:global(.play) :global(.k-fill) { animation-name: si-fill; }
+  .si:global(.play) :global(.k-fill-y) { animation-name: si-fill-y; }
+  .si:global(.play) :global(.k-hoist) { animation-name: si-hoist; }
+  .si:global(.play) :global(.k-hoist-y) { animation-name: si-hoist-y; }
+  .si:global(.play) :global(.k-valve) { animation-name: si-valve; }
+  .si:global(.play) :global(.k-dimx) { animation-name: si-dimx; }
+  .si:global(.play) :global(.k-dimy) { animation-name: si-dimy; }
+  .si:global(.play) :global(.k-tick) { animation-name: si-tick; }
+  .si:global(.play) :global(.k-lamp) { animation-name: si-lamp; }
+  .si:global(.play) :global(.k-lit) { animation-name: si-lit; }
+  .si:global(.play) :global(.k-press) { animation-name: si-press; }
+  .si:global(.play) :global(.k-sweep) { animation-name: si-sweep; }
+  .si:global(.play) :global(.k-scan) { animation-name: si-scan; }
+  .si:global(.play) :global(.k-clip) { animation-name: si-clip; }
+  .si:global(.play) :global(.k-swept) { animation-name: si-swept; }
+  .si:global(.play) :global(.k-gate) { animation-name: si-gate; }
+  .si:global(.play) :global(.k-drive) { animation-name: si-drive-x, si-drive-o; }
+  .si:global(.play) :global(.k-leaf) { animation-name: si-leaf; }
+  .si:global(.play) :global(.k-coin) { animation-name: si-coin; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .si:global(.play) :global(.k) { animation: none; }
+  }
+
+  :global(html[data-calm]) .si:global(.play) :global(.k) { animation: none; }
+
+  /* Shared slots. A part that is drawn again first fades out where it is (0–7 %, about 180 ms), is reset while it is
+     invisible (7–8 %), and builds in its window; a part that only moves starts from where it is. Every keyframe ends in
+     the rest pose. */
+  @keyframes si-pop1 { 0% { opacity: 1; transform: scale(1); } 7% { opacity: 0; transform: scale(1); } 8%, 28% { opacity: 0; transform: scale(0.4); } 34% { opacity: 1; transform: scale(1.3); } 39%, 100% { opacity: 1; transform: scale(1); } }
+  @keyframes si-pop2 { 0% { opacity: 1; transform: scale(1); } 7% { opacity: 0; transform: scale(1); } 8%, 38% { opacity: 0; transform: scale(0.4); } 44% { opacity: 1; transform: scale(1.3); } 49%, 100% { opacity: 1; transform: scale(1); } }
+  @keyframes si-pop3 { 0% { opacity: 1; transform: scale(1); } 7% { opacity: 0; transform: scale(1); } 8%, 48% { opacity: 0; transform: scale(0.4); } 54% { opacity: 1; transform: scale(1.3); } 59%, 100% { opacity: 1; transform: scale(1); } }
+  @keyframes si-pop4 { 0% { opacity: 1; transform: scale(1); } 7% { opacity: 0; transform: scale(1); } 8%, 58% { opacity: 0; transform: scale(0.4); } 64% { opacity: 1; transform: scale(1.3); } 69%, 100% { opacity: 1; transform: scale(1); } }
+  @keyframes si-pop5 { 0% { opacity: 1; transform: scale(1); } 7% { opacity: 0; transform: scale(1); } 8%, 68% { opacity: 0; transform: scale(0.4); } 74% { opacity: 1; transform: scale(1.3); } 79%, 100% { opacity: 1; transform: scale(1); } }
+  @keyframes si-d1 { 0% { opacity: 1; clip-path: var(--full); } 7% { opacity: 0; clip-path: var(--full); } 7.5% { opacity: 0; clip-path: var(--from); } 8%, 12% { opacity: 1; clip-path: var(--from); } 50%, 100% { opacity: 1; clip-path: var(--full); } }
+  @keyframes si-d2 { 0% { opacity: 1; clip-path: var(--full); } 7% { opacity: 0; clip-path: var(--full); } 7.5% { opacity: 0; clip-path: var(--from); } 8%, 36% { opacity: 1; clip-path: var(--from); } 74%, 100% { opacity: 1; clip-path: var(--full); } }
+  @keyframes si-d3 { 0% { opacity: 1; clip-path: var(--full); } 7% { opacity: 0; clip-path: var(--full); } 7.5% { opacity: 0; clip-path: var(--from); } 8%, 56% { opacity: 1; clip-path: var(--from); } 90%, 100% { opacity: 1; clip-path: var(--full); } }
+  @keyframes si-d4 { 0% { opacity: 1; clip-path: var(--full); } 7% { opacity: 0; clip-path: var(--full); } 7.5% { opacity: 0; clip-path: var(--from); } 8%, 30% { opacity: 1; clip-path: var(--from); } 72%, 100% { opacity: 1; clip-path: var(--full); } }
+  @keyframes si-flow { 0% { stroke-dasharray: 200 0; stroke-dashoffset: 0; } 14% { stroke-dasharray: 7 5; } 82% { stroke-dasharray: 7 5; stroke-dashoffset: -48; } 100% { stroke-dasharray: 200 0; stroke-dashoffset: -48; } }
+  @keyframes si-gx1 { 0% { opacity: 1; transform: scaleX(1); } 7% { opacity: 0; transform: scaleX(1); } 7.5% { opacity: 0; transform: scaleX(0); } 8%, 16% { opacity: 1; transform: scaleX(0); } 34%, 100% { opacity: 1; transform: scaleX(1); } }
+  @keyframes si-gx2 { 0% { opacity: 1; transform: scaleX(1); } 7% { opacity: 0; transform: scaleX(1); } 7.5% { opacity: 0; transform: scaleX(0); } 8%, 28% { opacity: 1; transform: scaleX(0); } 46%, 100% { opacity: 1; transform: scaleX(1); } }
+  @keyframes si-gx3 { 0% { opacity: 1; transform: scaleX(1); } 7% { opacity: 0; transform: scaleX(1); } 7.5% { opacity: 0; transform: scaleX(0); } 8%, 40% { opacity: 1; transform: scaleX(0); } 58%, 100% { opacity: 1; transform: scaleX(1); } }
+  @keyframes si-gx4 { 0% { opacity: 1; transform: scaleX(1); } 7% { opacity: 0; transform: scaleX(1); } 7.5% { opacity: 0; transform: scaleX(0); } 8%, 52% { opacity: 1; transform: scaleX(0); } 70%, 100% { opacity: 1; transform: scaleX(1); } }
+  @keyframes si-gy1 { 0% { opacity: 1; transform: scaleY(1); } 7% { opacity: 0; transform: scaleY(1); } 7.5% { opacity: 0; transform: scaleY(0); } 8%, 14% { opacity: 1; transform: scaleY(0); } 32%, 100% { opacity: 1; transform: scaleY(1); } }
+  @keyframes si-gy2 { 0% { opacity: 1; transform: scaleY(1); } 7% { opacity: 0; transform: scaleY(1); } 7.5% { opacity: 0; transform: scaleY(0); } 8%, 24% { opacity: 1; transform: scaleY(0); } 42%, 100% { opacity: 1; transform: scaleY(1); } }
+  @keyframes si-gy3 { 0% { opacity: 1; transform: scaleY(1); } 7% { opacity: 0; transform: scaleY(1); } 7.5% { opacity: 0; transform: scaleY(0); } 8%, 34% { opacity: 1; transform: scaleY(0); } 52%, 100% { opacity: 1; transform: scaleY(1); } }
+  @keyframes si-gy4 { 0% { opacity: 1; transform: scaleY(1); } 7% { opacity: 0; transform: scaleY(1); } 7.5% { opacity: 0; transform: scaleY(0); } 8%, 44% { opacity: 1; transform: scaleY(0); } 62%, 100% { opacity: 1; transform: scaleY(1); } }
+  @keyframes si-ping { 0%, 74% { opacity: 0; transform: scale(1); } 78% { opacity: 1; transform: scale(1); } 96% { opacity: 0; transform: scale(2.4); } 100% { opacity: 0; transform: scale(1); } }
+  @keyframes si-shift { 0%, 12% { transform: translate(0, 0); } 36%, 62% { transform: translate(var(--dx, 0), var(--dy, 0)); } 86%, 100% { transform: translate(0, 0); } }
+  @keyframes si-lvl { 0% { transform: translate(0, 0); } 12%, 26% { transform: translate(0, var(--dy)); } 70%, 100% { transform: translate(0, 0); } }
+  @keyframes si-lvl-y { 0% { transform: scaleY(1); } 12%, 26% { transform: scaleY(var(--sy)); } 70%, 100% { transform: scaleY(1); } }
+
+  /* the icons' own parts */
+  @keyframes si-blade { 0%, 8% { transform: scaleX(1); } 16% { transform: scaleX(0.12); } 24% { transform: scaleX(1); } 32% { transform: scaleX(0.12); } 40% { transform: scaleX(1); } 48% { transform: scaleX(0.12); } 56% { transform: scaleX(1); } 64% { transform: scaleX(0.12); } 72%, 100% { transform: scaleX(1); } }
+  @keyframes si-beam { 0%, 12% { transform: rotate(0); } 40%, 64% { transform: rotate(4deg); } 86%, 100% { transform: rotate(0); } }
+  @keyframes si-load { 0%, 6% { transform: translate(0, 0); } 36%, 64% { transform: translate(0, 6px); } 86%, 100% { transform: translate(0, 0); } }
+  /* a line of legs drawn one after another (the pipe, the cable): each leg fades out, then is revealed from its own end */
+  @keyframes si-e1 { 0% { opacity: 1; clip-path: var(--full); } 7% { opacity: 0; clip-path: var(--full); } 7.5% { opacity: 0; clip-path: var(--from); } 8%, 12% { opacity: 1; clip-path: var(--from); } 28%, 100% { opacity: 1; clip-path: var(--full); } }
+  @keyframes si-e2 { 0% { opacity: 1; clip-path: var(--full); } 7% { opacity: 0; clip-path: var(--full); } 7.5% { opacity: 0; clip-path: var(--from); } 8%, 28% { opacity: 1; clip-path: var(--from); } 44%, 100% { opacity: 1; clip-path: var(--full); } }
+  @keyframes si-e3 { 0% { opacity: 1; clip-path: var(--full); } 7% { opacity: 0; clip-path: var(--full); } 7.5% { opacity: 0; clip-path: var(--from); } 8%, 44% { opacity: 1; clip-path: var(--from); } 56%, 100% { opacity: 1; clip-path: var(--full); } }
+  /* the concept's sketch: route A drawn leg by leg, then the variant B in its place for a while, then A again */
+  @keyframes si-a1 { 0% { opacity: 1; clip-path: var(--full); } 7% { opacity: 0; clip-path: var(--full); } 7.5% { opacity: 0; clip-path: var(--from); } 8%, 10% { opacity: 1; clip-path: var(--from); } 24%, 46% { opacity: 1; clip-path: var(--full); } 54%, 72% { opacity: 0; clip-path: var(--full); } 80%, 100% { opacity: 1; clip-path: var(--full); } }
+  @keyframes si-a2 { 0% { opacity: 1; clip-path: var(--full); } 7% { opacity: 0; clip-path: var(--full); } 7.5% { opacity: 0; clip-path: var(--from); } 8%, 24% { opacity: 1; clip-path: var(--from); } 38%, 46% { opacity: 1; clip-path: var(--full); } 54%, 72% { opacity: 0; clip-path: var(--full); } 80%, 100% { opacity: 1; clip-path: var(--full); } }
+  @keyframes si-b { 0%, 46% { opacity: 0; } 54%, 72% { opacity: 1; } 80%, 100% { opacity: 0; } }
+  @keyframes si-valve { 0%, 4% { transform: rotate(0); } 12%, 16% { transform: rotate(90deg); } 28%, 100% { transform: rotate(0); } }
+  @keyframes si-dimx { 0% { opacity: 1; transform: scaleX(1); } 7% { opacity: 0; transform: scaleX(1); } 7.5% { opacity: 0; transform: scaleX(0); } 8%, 16% { opacity: 1; transform: scaleX(0); } 44%, 100% { opacity: 1; transform: scaleX(1); } }
+  @keyframes si-dimy { 0% { opacity: 1; transform: scaleY(1); } 7% { opacity: 0; transform: scaleY(1); } 7.5% { opacity: 0; transform: scaleY(0); } 8%, 16% { opacity: 1; transform: scaleY(0); } 44%, 100% { opacity: 1; transform: scaleY(1); } }
+  @keyframes si-tick { 0% { opacity: 1; transform: translate(0, 0); } 7% { opacity: 0; transform: translate(0, 0); } 7.5%, 16% { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 0)); } 44%, 100% { opacity: 1; transform: translate(0, 0); } }
+  @keyframes si-lamp { 0%, 16% { opacity: 0; } 24%, 78% { opacity: 1; } 94%, 100% { opacity: 0; } }
+  @keyframes si-lit { 0%, 6% { opacity: 0; } 12%, 78% { opacity: 1; } 94%, 100% { opacity: 0; } }
+  @keyframes si-press { 0%, 6% { transform: scale(1); } 11% { transform: scale(0.88); } 17%, 100% { transform: scale(1); } }
+  @keyframes si-sweep { 0% { transform: rotate(0); } 10% { transform: rotate(-30deg); } 62% { transform: rotate(75deg); } 86%, 100% { transform: rotate(0); } }
+  @keyframes si-scan { 0% { opacity: 0; transform: translate(-38px, 0); } 10% { opacity: 1; transform: translate(-38px, 0); } 70% { opacity: 1; transform: translate(38px, 0); } 80%, 100% { opacity: 0; transform: translate(38px, 0); } }
+  @keyframes si-clip { 0%, 10% { transform: scaleX(0); } 70%, 100% { transform: scaleX(1); } }
+  @keyframes si-swept { 0%, 72% { opacity: 1; } 88%, 100% { opacity: 0; } }
+  @keyframes si-fill { 0%, 8% { transform: translate(0, 0); } 36%, 78% { transform: translate(0, var(--dy)); } 96%, 100% { transform: translate(0, 0); } }
+  @keyframes si-fill-y { 0%, 8% { transform: scaleY(1); } 36%, 78% { transform: scaleY(var(--sy)); } 96%, 100% { transform: scaleY(1); } }
+  @keyframes si-hoist { 0%, 8% { transform: translate(0, 0); } 30%, 40% { transform: translate(0, var(--dy)); } 72%, 100% { transform: translate(0, 0); } }
+  @keyframes si-hoist-y { 0%, 8% { transform: scaleY(1); } 30%, 40% { transform: scaleY(var(--sy)); } 72%, 100% { transform: scaleY(1); } }
+  @keyframes si-gate { 0%, 8% { transform: scaleY(1); } 28%, 76% { transform: scaleY(0.15); } 94%, 100% { transform: scaleY(1); } }
+  @keyframes si-drive-x { 0%, 7.5% { transform: translate(0, 0); } 8%, 14% { transform: translate(-34px, 0); } 52%, 100% { transform: translate(0, 0); } }
+  @keyframes si-drive-o { 0% { opacity: 1; } 7%, 14% { opacity: 0; } 22%, 100% { opacity: 1; } }
+  @keyframes si-leaf { 0% { opacity: 1; transform: scale(1); } 7% { opacity: 0; transform: scale(1); } 7.5% { opacity: 0; transform: scale(0); } 8%, 30% { opacity: 1; transform: scale(0); } 56% { opacity: 1; transform: scale(1.08); } 64%, 100% { opacity: 1; transform: scale(1); } }
+  @keyframes si-coin { 0% { opacity: 1; transform: translate(0, 0); } 7% { opacity: 0; transform: translate(0, 0); } 8%, 40% { opacity: 0; transform: translate(0, -30px); } 46% { opacity: 1; transform: translate(0, -30px); } 64% { transform: translate(0, 0); } 70% { transform: translate(0, -3px); } 76%, 100% { opacity: 1; transform: translate(0, 0); } }
+</style>

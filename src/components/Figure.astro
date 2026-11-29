@@ -113,7 +113,8 @@ const whole = tile && (item.id.startsWith('doc-') || item.id.endsWith('-sheet') 
     object-fit: cover;
   }
 
-  .figure--whole img,
+  /* as specific as the tile's own rule above, so a document sits whole instead of being cropped */
+  .figure--whole picture img,
   .figure--whole video {
     object-fit: contain;
   }

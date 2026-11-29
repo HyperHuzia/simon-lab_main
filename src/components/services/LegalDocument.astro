@@ -1,0 +1,141 @@
+---
+// A legal page of the services (src/content/terms): the back link and the group's eyebrow, the title, the version's
+// date and, on a translation, that the Polish version is binding; then the paragraphs ("§ 1. …") with their numbered
+// items (a paragraph of one item has no item number) and the lists under them. `**…**` in the copy is set in bold
+// (Rich); {company}, {city}, {date} and {viewerFee} are filled from the data (src/data/terms.ts). Whatever follows the
+// document (the signature block, the links) comes in the slot.
+import type { LegalDoc } from '../../content/terms/types';
+import { servicesFor } from '../../data/services';
+import { fillTerms, termsFor } from '../../data/terms';
+import { path, type Lang } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+import Rich from './Rich.astro';
+
+interface Props {
+  lang: Lang;
+  doc: LegalDoc;
+}
+
+const { lang, doc } = Astro.props;
+const ui = t(lang);
+const copy = termsFor(lang);
+const fill = (text: string) => fillTerms(text, lang);
+---
+
+<article class="legal">
+  <header class="hp-head legal-head">
+    <a class="legal-back" href={path('/services/', lang)} data-keep-ref>← {ui('services.all')}</a>
+    <p class="hp-eyebrow">{servicesFor(lang).hero.eyebrow}</p>
+    <h1 class="hp-title">{doc.title}</h1>
+    <p class="legal-version">{fill(copy.version)}</p>
+    {copy.binding && <p class="legal-binding">{copy.binding}</p>}
+  </header>
+  {
+    doc.sections.map((section, i) => (
+      <section class="legal-section">
+        <h2>{`§ ${i + 1}. ${section.title}`}</h2>
+        {section.items.length === 1 ? (
+          <p>
+            <Rich text={fill(typeof section.items[0] === 'string' ? section.items[0] : section.items[0].text)} />
+          </p>
+        ) : (
+          <ol>
+            {section.items.map((item) => (
+              <li>
+                <Rich text={fill(typeof item === 'string' ? item : item.text)} />
+                {typeof item !== 'string' && (
+                  <ul>
+                    {item.list.map((entry) => (
+                      <li>{fill(entry)}</li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+    ))
+  }
+  <slot />
+</article>
+
+<style>
+  .legal {
+    max-width: 48rem;
+  }
+
+  /* the long titles ("Auftragsbedingungen" is one word): hyphenated, broken as a last resort */
+  .legal-head .hp-title {
+    font-size: var(--fs-2xl);
+    line-height: 1.15;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  .legal-back {
+    display: inline-block;
+    margin-bottom: 1.6rem;
+    font-size: var(--fs-sm);
+    color: var(--text-3);
+    text-decoration: none;
+  }
+
+  .legal-back:hover {
+    color: var(--text-2);
+  }
+
+  .legal-version,
+  .legal-binding {
+    margin: 1rem 0 0;
+    font-size: var(--fs-sm);
+    color: var(--text-3);
+  }
+
+  .legal-binding {
+    margin-top: 0.3rem;
+    color: var(--text-2);
+  }
+
+  .legal-section {
+    padding: 1.4rem 0;
+    border-top: 1px solid var(--line);
+    line-height: 1.65;
+    color: var(--text-2);
+  }
+
+  .legal-section h2 {
+    margin: 0 0 0.8rem;
+    font-size: var(--fs-lg);
+    line-height: 1.35;
+    color: var(--text);
+  }
+
+  .legal-section p {
+    margin: 0;
+  }
+
+  .legal-section ol {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding-left: 1.6rem;
+  }
+
+  .legal-section ol > li::marker {
+    font: 600 var(--fs-sm) var(--font-mono);
+    color: var(--text-3);
+  }
+
+  .legal-section ul {
+    display: grid;
+    gap: 0.3rem;
+    margin: 0.5rem 0 0;
+    padding-left: 1.2rem;
+  }
+
+  .legal :global(strong) {
+    color: var(--text);
+    font-weight: 600;
+  }
+</style>

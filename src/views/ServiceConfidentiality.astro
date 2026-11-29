@@ -1,0 +1,192 @@
+---
+// "General terms of confidentiality" (/services/confidentiality/): the owner's text of 2026-11-28 (src/content/terms),
+// in force from the first handover of information without a signature; at its end the agreement to sign, for whoever
+// wants it on paper: a sentence adopting these terms, then two parties' fields (name, address, tax number, signatory,
+// date, signature), the first with Simon Lab's name filled in, as blank lines. No form, no input fields. Printed or
+// saved as PDF, the page gives a clean document: the terms and the signature block only, black on white, without the
+// site's header, footer or links.
+import Icon from '../components/Icon.astro';
+import LegalDocument from '../components/services/LegalDocument.astro';
+import { ogImage } from '../data/media';
+import { fillTerms, termsFor } from '../data/terms';
+import { path, type Lang } from '../i18n/config';
+import { t } from '../i18n/ui';
+import Base from '../layouts/Base.astro';
+import '../styles/home.css';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ui = t(lang);
+const doc = termsFor(lang).confidentiality;
+const sign = doc.signature;
+---
+
+<Base lang={lang} route="/services/confidentiality/" title={doc.meta.title} description={doc.meta.description} ogImage={ogImage('default')} markdown="/services.md">
+  <section class="hp-sec conf">
+    <LegalDocument lang={lang} doc={doc}>
+      <section class="sign" aria-labelledby="sign-title">
+        <h2 id="sign-title">{sign.title}</h2>
+        <p>{fillTerms(sign.text, lang)}</p>
+        {/* the two parties side by side, field by field, so their lines stay level */}
+        <div class="sign-parties">
+          {
+            sign.fields.map((field, i) =>
+              [fillTerms(sign.simonLab, lang), ''].map((name) => (
+                <p class="sign-field">
+                  <span class="sign-label">{field}</span>
+                  <span class="sign-line">{i === 0 && name ? name : ''}</span>
+                </p>
+              )),
+            )
+          }
+        </div>
+      </section>
+      <p class="conf-more">
+        <a class="hp-more" href={path('/services/terms/', lang)} data-keep-ref>
+          {ui('services.terms')}
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </p>
+    </LegalDocument>
+  </section>
+</Base>
+
+<style>
+  .conf {
+    padding-top: clamp(3rem, 2rem + 5vw, 6.5rem);
+    padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+
+  /* the agreement to sign: two parties side by side, each field a label over a blank line */
+  .sign {
+    margin-top: 0.5rem;
+    padding: 1.6rem 0;
+    border-top: 1px solid var(--line-strong);
+    line-height: 1.65;
+    color: var(--text-2);
+  }
+
+  .sign h2 {
+    margin: 0 0 0.8rem;
+    font-size: var(--fs-xl);
+    color: var(--text);
+  }
+
+  .sign > p {
+    margin: 0;
+  }
+
+  .sign-parties {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem 2rem;
+    margin-top: 1.6rem;
+  }
+
+  .sign-field {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    margin: 0;
+  }
+
+  .sign-label {
+    font: 600 var(--fs-xs) / 1.4 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .sign-line {
+    min-height: 2.2rem;
+    padding: 0.3rem 0 0.2rem;
+    border-bottom: 1px solid var(--line-strong);
+    color: var(--text);
+  }
+
+  /* the signature gets more room */
+  .sign-field:nth-last-child(-n + 2) .sign-line {
+    min-height: 3.8rem;
+  }
+
+  .conf-more {
+    margin: 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  /* a phone: still two columns, narrower; the labels may wrap */
+  @media (max-width: 30rem) {
+    .sign-parties {
+      gap: 1rem 1rem;
+    }
+  }
+
+  /* printed or saved as PDF: the terms and the signature block only, black on white */
+  @media print {
+    @page {
+      margin: 18mm 16mm;
+    }
+
+    /* the light scheme, so the page's margins are white too */
+    :global(html),
+    :global(body) {
+      color-scheme: light !important;
+      background: #fff !important;
+      color: #000 !important;
+    }
+
+    :global(body > :not(main)),
+    :global(.legal-back),
+    :global(.legal .hp-eyebrow),
+    .conf-more {
+      display: none !important;
+    }
+
+    .conf {
+      width: auto;
+      margin: 0;
+      padding: 0;
+    }
+
+    .conf :global(*),
+    .conf :global(li::marker) {
+      color: #000 !important;
+      border-color: #000 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    .conf :global(.legal) {
+      max-width: none;
+      font-size: 10.5pt;
+    }
+
+    .conf :global(.hp-title) {
+      font-size: 18pt;
+    }
+
+    .conf :global(.legal-section) {
+      padding: 0.6rem 0;
+      border-top: 0;
+      break-inside: avoid-page;
+    }
+
+    .conf :global(.legal-section h2),
+    .sign h2 {
+      font-size: 11.5pt;
+      margin-bottom: 0.3rem;
+    }
+
+    .sign {
+      break-inside: avoid;
+      border-top: 1px solid #000;
+    }
+
+    .sign-line {
+      border-bottom: 1px solid #000;
+    }
+  }
+</style>

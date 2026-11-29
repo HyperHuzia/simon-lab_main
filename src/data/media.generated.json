@@ -2410,6 +2410,280 @@
         }
       ],
       "bg": "#272727"
+    },
+    "demo-hala": {
+      "kind": "image",
+      "width": 1600,
+      "height": 900,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/demo-hala-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/demo-hala-1280.avif"
+        },
+        {
+          "w": 1600,
+          "src": "/media/services/demo-hala-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/demo-hala-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/demo-hala-1280.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/media/services/demo-hala-1600.webp"
+        }
+      ],
+      "bg": "#0b0e17"
+    },
+    "demo-h2so4-stalowa": {
+      "kind": "image",
+      "width": 1600,
+      "height": 900,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/demo-h2so4-stalowa-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/demo-h2so4-stalowa-1280.avif"
+        },
+        {
+          "w": 1600,
+          "src": "/media/services/demo-h2so4-stalowa-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/demo-h2so4-stalowa-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/demo-h2so4-stalowa-1280.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/media/services/demo-h2so4-stalowa-1600.webp"
+        }
+      ],
+      "bg": "#868365"
+    },
+    "demo-naoh-basic": {
+      "kind": "image",
+      "width": 1600,
+      "height": 900,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/demo-naoh-basic-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/demo-naoh-basic-1280.avif"
+        },
+        {
+          "w": 1600,
+          "src": "/media/services/demo-naoh-basic-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/demo-naoh-basic-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/demo-naoh-basic-1280.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/media/services/demo-naoh-basic-1600.webp"
+        }
+      ],
+      "bg": "#0b0e17"
+    },
+    "demo-naoh-wykonawczy": {
+      "kind": "image",
+      "width": 1600,
+      "height": 900,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/demo-naoh-wykonawczy-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/demo-naoh-wykonawczy-1280.avif"
+        },
+        {
+          "w": 1600,
+          "src": "/media/services/demo-naoh-wykonawczy-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/demo-naoh-wykonawczy-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/demo-naoh-wykonawczy-1280.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/media/services/demo-naoh-wykonawczy-1600.webp"
+        }
+      ],
+      "bg": "#0b0e17"
+    },
+    "demo-inliner": {
+      "kind": "image",
+      "width": 1600,
+      "height": 900,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/demo-inliner-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/demo-inliner-1280.avif"
+        },
+        {
+          "w": 1600,
+          "src": "/media/services/demo-inliner-1600.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/demo-inliner-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/demo-inliner-1280.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/media/services/demo-inliner-1600.webp"
+        }
+      ],
+      "bg": "#0b0e17"
+    },
+    "film-koncepcja-procesowa": {
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/film-koncepcja-procesowa-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-koncepcja-procesowa-1280.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/film-koncepcja-procesowa-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-koncepcja-procesowa-1280.webp"
+        }
+      ],
+      "bg": "#a9a687"
+    },
+    "film-skan-i-inwentaryzacja": {
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/film-skan-i-inwentaryzacja-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-skan-i-inwentaryzacja-1280.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/film-skan-i-inwentaryzacja-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-skan-i-inwentaryzacja-1280.webp"
+        }
+      ],
+      "bg": "#787659"
+    },
+    "film-rysunki-zlozeniowe": {
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/film-rysunki-zlozeniowe-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-rysunki-zlozeniowe-1280.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/film-rysunki-zlozeniowe-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-rysunki-zlozeniowe-1280.webp"
+        }
+      ],
+      "bg": "#090e14"
+    },
+    "doc-cfd-raport": {
+      "kind": "image",
+      "width": 960,
+      "height": 1357,
+      "avif": [
+        {
+          "w": 480,
+          "src": "/media/services/doc-cfd-raport-480.avif"
+        },
+        {
+          "w": 960,
+          "src": "/media/services/doc-cfd-raport-960.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/media/services/doc-cfd-raport-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/media/services/doc-cfd-raport-960.webp"
+        }
+      ],
+      "bg": "#ffffff"
     }
   },
   "films": {

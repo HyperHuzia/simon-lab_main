@@ -1,0 +1,11 @@
+---
+// A sentence of the services' copy with words in bold: `**…**` marks them (a point's lead, a phrase it stresses), so the
+// wording can change in src/content/services without the code. Only bold; everything else is text.
+interface Props {
+  text: string;
+}
+
+const parts = Astro.props.text.split('**').map((value, i) => ({ value, bold: i % 2 === 1 }));
+---
+
+{parts.map((p) => (p.bold ? <strong>{p.value}</strong> : p.value))}

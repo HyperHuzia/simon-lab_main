@@ -6,7 +6,7 @@ The problem it addresses is the broken chain. Process engineering still runs on 
 
 The answer is project as code: the project is defined once, as structured and versioned data, in one application per discipline. Documents are generated from that model, every change is a revision, and the model is checked against physics, limits and geometry whenever it changes. Engineers stay in charge of every decision; the platform keeps the project consistent, so iterations, scope changes and changes in regulations run through the whole project quickly.
 
-Simon Lab runs a private beta with trusted partners; open source is coming soon. It also takes on engineering orders for chemical plants, a whole project or one discipline, built as code on the platform, delivered fast and checked by experienced engineers.
+Simon Lab runs a private beta with trusted partners; open source is coming soon. It also offers engineering services for chemical plants with an open price list, from a CFD simulation of one apparatus to the detailed design of a process unit, the documents around an investment (architectural concept, environmental documentation, grant documentation, financial model, laboratory procedures) and the supervision of investment execution, at net "from" prices (in euro on the English and German pages, in złoty on the Polish ones), built as code on the platform and delivered fast; every project is led and checked by an engineer with experience in process plant design and in plant maintenance.
 
 ## Website
 - Canonical URL: https://simon-lab.org/
@@ -15,11 +15,15 @@ Simon Lab runs a private beta with trusted partners; open source is coming soon.
   - Project as code: https://simon-lab.org/knowledge/project-as-code/ (summary: https://simon-lab.org/project-as-code.md)
   - Bottom-up chemical engineering: https://simon-lab.org/knowledge/bottom-up/ (summary: https://simon-lab.org/bottom-up.md)
 - Applications: https://simon-lab.org/apps/
-- Engineering services: https://simon-lab.org/services/ (summary: https://simon-lab.org/services.md)
+- Engineering services and the price list: https://simon-lab.org/services/ (summary: https://simon-lab.org/services.md)
+  - A page per service: https://simon-lab.org/services/<service>/, for example https://simon-lab.org/services/basic-engineering/
+  - Price list and ordering terms, general terms of cooperation: https://simon-lab.org/services/terms/
+  - General terms of confidentiality, with an agreement to sign: https://simon-lab.org/services/confidentiality/
 - Roadmap: https://simon-lab.org/roadmap/ (summary: https://simon-lab.org/roadmap.md)
 - Team: https://simon-lab.org/team/
 - Join the beta: https://simon-lab.org/beta/
 - Contact: https://simon-lab.org/#contact
+- Privacy: no cookies, no analytics, no forms. The examples on the service pages come from Simon Lab's own server, https://demo.simon-lab.org/, after a short health check of that host when their block nears the view: 3D models load by themselves (on a click when the browser asks to save data), films play only when play is pressed, the CFD page's example report opens on a click; before that the pages show the site's own posters and thumbnail.
 
 ## The applications
 Each application covers one discipline and exchanges data with the others; in the bottom-up order each reads the one below.

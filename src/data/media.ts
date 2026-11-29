@@ -375,6 +375,52 @@ export const WORDS: Record<string, Localized> = {
     pl: { alt: 'Kąt piwnicy z kilkoma komputerami, routerem i laptopem na żółtym stalowym słupku, wszędzie kable.', caption: 'HomeLab Enterprises w trakcie reorganizacji' },
     de: { alt: 'Eine Kellerecke mit mehreren Rechnern, einem Router und einem Laptop auf einem gelben Stahlpfosten, überall Kabel.', caption: 'HomeLab Enterprises, mitten in der Umstrukturierung' },
   },
+  // the services pages: the posters of the models to rotate and of the films (demo host), the example report's page
+  'demo-hala': {
+    en: { alt: 'The hall after the survey as a 3D model: its steel structure, walls, roof and floor.' },
+    pl: { alt: 'Hala po inwentaryzacji jako model 3D: konstrukcja stalowa, ściany, dach i posadzka.' },
+    de: { alt: 'Die Halle nach der Bestandsaufnahme als 3D-Modell: Stahlkonstruktion, Wände, Dach und Boden.' },
+  },
+  'demo-h2so4-stalowa': {
+    en: { alt: 'The steel version of the sulfuric acid dilution plant inside the hall, as a 3D model.' },
+    pl: { alt: 'Wersja stalowa instalacji rozcieńczania kwasu siarkowego w hali, jako model 3D.' },
+    de: { alt: 'Die Stahlversion der Anlage zur Verdünnung von Schwefelsäure in der Halle, als 3D-Modell.' },
+  },
+  'demo-naoh-basic': {
+    en: { alt: 'The caustic soda preparation unit at the basic engineering stage as a 3D model: the stirred vessel, the dosing tower, the bag dump station and the pump.' },
+    pl: { alt: 'Węzeł przygotowania roztworu ługu sodowego na etapie basic engineeringu jako model 3D: zbiornik z mieszadłem, wieża dozowania, stacja zasypu worków i pompa.' },
+    de: { alt: 'Die Anlage zum Ansetzen von Natronlauge im Stadium des Basic Engineering als 3D-Modell: Rührbehälter, Dosierturm, Sackaufgabestation und Pumpe.' },
+  },
+  'demo-naoh-wykonawczy': {
+    en: { alt: 'The same unit as the detailed design, as a 3D model: steel structures, platforms with railings and stairs, a roof over the bag station, the control cabinet, pallets of bags and a forklift.' },
+    pl: { alt: 'Ten sam węzeł jako projekt wykonawczy, w modelu 3D: konstrukcje stalowe, podesty z barierkami i schodami, zadaszenie stacji zasypu, szafa sterownicza, palety worków i wózek widłowy.' },
+    de: { alt: 'Dieselbe Anlage als Ausführungsplanung im 3D-Modell: Stahlbau, Bühnen mit Geländern und Treppen, ein Dach über der Sackstation, der Schaltschrank, Paletten mit Säcken und ein Gabelstapler.' },
+  },
+  'demo-inliner': {
+    en: { alt: 'The 11 kW inline pump-mixer as a 3D model: the housing with its flanged inlet and outlet, the coupling guard and the motor on a base frame.' },
+    pl: { alt: 'Pompa-mieszacz inline 11 kW jako model 3D: korpus z kołnierzowym wlotem i wylotem, osłona sprzęgła i silnik na ramie.' },
+    de: { alt: 'Der Inline-Pumpmischer mit 11 kW als 3D-Modell: das Gehäuse mit Flanschein- und -auslass, der Kupplungsschutz und der Motor auf einem Grundrahmen.' },
+  },
+  'film-koncepcja-procesowa': {
+    en: { alt: 'A still from the film: the steel version of the sulfuric acid dilution plant in the hall, with its vessel, platform, containers, control cabinet and the marked traffic lanes.' },
+    pl: { alt: 'Kadr z filmu: wersja stalowa instalacji rozcieńczania kwasu siarkowego w hali, ze zbiornikiem, podestem, pojemnikami, szafą sterowniczą i wyznaczonymi drogami ruchu.' },
+    de: { alt: 'Ein Standbild aus dem Film: die Stahlversion der Anlage zur Verdünnung von Schwefelsäure in der Halle, mit Behälter, Bühne, Gebinden, Schaltschrank und markierten Fahrwegen.' },
+  },
+  'film-skan-i-inwentaryzacja': {
+    en: { alt: 'A still from the film: the wall of the hall as a model on the left and as the scan on the right.' },
+    pl: { alt: 'Kadr z filmu: ściana hali jako model po lewej i jako skan po prawej.' },
+    de: { alt: 'Ein Standbild aus dem Film: die Wand der Halle links als Modell und rechts als Scan.' },
+  },
+  'film-rysunki-zlozeniowe': {
+    en: { alt: 'A still from the film: the inline pump-mixer assembled, its housing with the flanged inlet and outlet, the coupling guard and the motor on the base frame.' },
+    pl: { alt: 'Kadr z filmu: złożona pompa-mieszacz inline, korpus z kołnierzowym wlotem i wylotem, osłona sprzęgła i silnik na ramie.' },
+    de: { alt: 'Ein Standbild aus dem Film: der zusammengebaute Inline-Pumpmischer, das Gehäuse mit Flanschein- und -auslass, der Kupplungsschutz und der Motor auf dem Grundrahmen.' },
+  },
+  'doc-cfd-raport': {
+    en: { alt: 'Page 12 of the example process report: the liquid velocity in two vertical sections and one horizontal section of the stirred tank, with the flow directions.' },
+    pl: { alt: 'Strona 12 przykładowego raportu procesowego: prędkość cieczy w dwóch przekrojach pionowych i jednym poziomym zbiornika z mieszadłem, z kierunkami przepływu.' },
+    de: { alt: 'Seite 12 des Beispiel-Prozessberichts: die Flüssigkeitsgeschwindigkeit in zwei senkrechten und einem waagerechten Schnitt des Rührbehälters, mit den Strömungsrichtungen.' },
+  },
 };
 
 /**

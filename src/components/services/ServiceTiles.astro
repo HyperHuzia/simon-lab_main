@@ -1,0 +1,163 @@
+---
+// The open price list as tiles: the groups as small headings, under each its services, every one a wide card that is
+// one link to its page, with its icon on the left (ServiceIcon, which plays its scene when the visitor points at the
+// tile or reaches it with the keyboard), then its name (a project stage with its small mark above it, "Etap 2"), its
+// description line and a small line with the "from" price and the lead time ("od 1000 zł · 24 godziny"; the price alone
+// where there is no lead time, the unit beside it where the price is per area, "quoted by scope" for a service without
+// a price). Two columns on a wide screen, one on a phone. Facts from src/data/price-list.ts, words from
+// src/content/services.
+import { fillPrices, formatLead, formatMoney, stageOf } from '../../data/price-list';
+import { groupsFor, servicesFor } from '../../data/services';
+import { path, type Lang } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+import ServiceIcon from './ServiceIcon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ui = t(lang);
+const copy = servicesFor(lang);
+const groups = groupsFor(lang).map((g) => ({
+  ...g,
+  items: g.items.map((p) => {
+    const price = p.price ? ui('services.from').replace('{price}', formatMoney(p.price.from, lang)) : copy.priceList.byScope;
+    const unit = p.price && p.unitOnTile ? ` ${fillPrices(copy.units[p.price.unit], lang)}` : '';
+    const lead = formatLead(p.lead, lang);
+    const stage = stageOf(p.id);
+    return { ...p, line: `${price}${unit}${lead ? ` · ${lead}` : ''}`, stage: stage ? copy.priceList.stage.replace('{n}', String(stage)) : undefined };
+  }),
+}));
+---
+
+{
+  groups.map((g) => (
+    <section class="sv-group" aria-labelledby={`sv-group-${g.id}`}>
+      <h3 class="hp-group" id={`sv-group-${g.id}`}>
+        <span>
+          {copy.groups[g.id].name}
+          {copy.groups[g.id].note && <span class="sv-group-note">({copy.groups[g.id].note})</span>}
+        </span>
+      </h3>
+      <ul class="sv-tiles">
+        {g.items.map((p) => (
+          <li>
+            <a class="card sv-tile" href={path(`/services/${p.id}/`, lang)} data-keep-ref data-scene-trigger>
+              <ServiceIcon id={p.id} class="sv-tile-icon" />
+              <span class="sv-tile-text">
+                {p.stage && <span class="sv-tile-stage">{p.stage}</span>}
+                <span class="sv-tile-name">{p.copy.name}</span>
+                <span class="sv-tile-desc">{p.copy.description}</span>
+                <span class="sv-tile-price">{p.line}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))
+}
+
+<style>
+  .sv-group + .sv-group {
+    margin-top: 2rem;
+  }
+
+  /* the note stays in one piece: on a phone it moves to its own line */
+  .sv-group-note {
+    display: inline-block;
+    white-space: nowrap;
+    margin-left: 0.6em;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: none;
+  }
+
+  .sv-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sv-tiles > li {
+    display: flex;
+  }
+
+  /* a wide card: the model on the left, the words beside it; the whole card is the link */
+  .sv-tile {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 6.75rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1.1rem;
+    padding: 1rem 1.25rem 1rem 0.9rem;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .sv-tile:hover {
+    border-color: var(--line-strong);
+  }
+
+  .sv-tile-text {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  /* a project stage's small mark above its name */
+  .sv-tile-stage {
+    justify-self: start;
+    padding: 0.2em 0.6em;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font: 600 var(--fs-xs) / 1.3 var(--font-display);
+    letter-spacing: 0.06em;
+    color: var(--text-2);
+  }
+
+  .sv-tile-name {
+    font: 600 var(--fs-lg) / 1.3 var(--font-display);
+    color: var(--text);
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  .sv-tile:hover .sv-tile-name {
+    text-decoration: underline;
+    text-decoration-color: var(--text-3);
+    text-underline-offset: 0.2em;
+  }
+
+  .sv-tile-desc {
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+    color: var(--text-2);
+  }
+
+  .sv-tile-price {
+    margin-top: 0.2rem;
+    font: 600 var(--fs-sm) / 1.4 var(--font-display);
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+
+  @media (max-width: 900px) {
+    .sv-tiles {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .sv-tile {
+      grid-template-columns: 4.75rem minmax(0, 1fr);
+      gap: 0.85rem;
+      padding: 0.9rem 1rem 0.9rem 0.7rem;
+    }
+  }
+</style>

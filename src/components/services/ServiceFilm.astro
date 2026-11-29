@@ -1,0 +1,111 @@
+---
+// A service's film (src/data/films.ts), the full width of the content column: the site's own poster in a 16:9 frame.
+// When the block nears the view and the film server (the demo host) answers its health check, src/scripts/service-film.ts
+// puts the player in its place: the browser's own controls, playsinline, preload none, so nothing of the film loads
+// before the visitor presses play; the subtitles are the site's own WebVTT files, the page's language on by default
+// where it differs from the narration's. When the server does not answer the poster stays, with no message; without
+// JavaScript, too. A film that is not registered, or whose poster the media export does not hold, renders nothing.
+import fs from 'node:fs';
+import path from 'node:path';
+import { DEMO_HOST, DEMO_PING_TIMEOUT } from '../../data/demos';
+import { FILMS, filmUrl } from '../../data/films';
+import { media, words, type ImageItem } from '../../data/media';
+import { LANG_LABEL, LANGS, type Lang } from '../../i18n/config';
+import { t, type UiKey } from '../../i18n/ui';
+
+interface Props {
+  /** a key of src/data/films.ts */
+  film: string;
+  lang: Lang;
+  /** the film's title, for the player */
+  title: string;
+}
+
+const { film: key, lang, title } = Astro.props;
+const ui = t(lang);
+const film = FILMS[key];
+const item = film ? media(film.poster)?.item : undefined;
+const image: ImageItem | undefined = item ? (item.kind === 'image' ? item : item.poster) : undefined;
+const srcset = (list: { w: number; src: string }[]) => list.map((s) => `${s.src} ${s.w}w`).join(', ');
+const sizes = '(min-width: 1240px) 1200px, 100vw';
+const fallback = image ? (image.src ?? [...image.webp].sort((a, b) => a.w - b.w).find((s) => s.w >= 1280)?.src ?? image.webp.at(-1)?.src) : undefined;
+// the subtitles are files of the site: a registered one that the export has not written is an error, not a silent gap
+const tracks = film
+  ? LANGS.flatMap((l) => {
+      const src = film.subtitles[l];
+      if (!src) return [];
+      if (!fs.existsSync(path.join(process.cwd(), 'public', src))) throw new Error(`films: "${key}" names subtitles ${src}, which public/ does not hold`);
+      return [{ lang: l, src, label: LANG_LABEL[l], on: l === lang && lang !== film.narration }];
+    })
+  : [];
+const duration = film ? `${Math.floor(film.duration / 60)}:${String(Math.round(film.duration % 60)).padStart(2, '0')}` : '';
+const narration = film && film.narration !== lang ? ui(`film.narration.${film.narration}` as UiKey) : undefined;
+---
+
+{
+  film && image && (
+    <figure class="sfilm" data-sfilm data-host={DEMO_HOST} data-timeout={DEMO_PING_TIMEOUT}>
+      <div class="sfilm-frame" data-sfilm-frame style={image.bg ? `--ph:${image.bg}` : undefined}>
+        <picture class="sfilm-poster">
+          {image.avif.length > 0 && <source type="image/avif" srcset={srcset(image.avif)} sizes={sizes} />}
+          {image.webp.length > 0 && <source type="image/webp" srcset={srcset(image.webp)} sizes={sizes} />}
+          <img src={fallback} alt={words(film.poster, lang).alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+        </picture>
+        <template data-sfilm-video>
+          <video controls playsinline preload="none" poster={fallback} title={title}>
+            <source src={filmUrl(film)} type="video/mp4" />
+            {tracks.map((tr) => (
+              <track kind="subtitles" srclang={tr.lang} label={tr.label} src={tr.src} default={tr.on} />
+            ))}
+          </video>
+        </template>
+      </div>
+      <figcaption>{[duration, narration].filter(Boolean).join(' · ')}</figcaption>
+    </figure>
+  )
+}
+
+<script>
+  import { initServiceFilms } from '../../scripts/service-film';
+
+  initServiceFilms();
+</script>
+
+<style>
+  .sfilm {
+    margin: 0;
+  }
+
+  /* the film's frame: the full width of the column, a hairline around it */
+  .sfilm-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--ph, var(--bg-sunken));
+    box-shadow: 0 0 0 1px var(--line-strong);
+  }
+
+  .sfilm-poster img,
+  .sfilm-frame :global(video) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .sfilm-poster img {
+    object-fit: cover;
+  }
+
+  .sfilm-frame :global(video) {
+    background: #000;
+  }
+
+  .sfilm figcaption {
+    margin-top: 0.7rem;
+    font-size: var(--fs-sm);
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

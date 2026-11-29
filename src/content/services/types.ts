@@ -1,22 +1,81 @@
+import type { DemoId } from '../../data/demos';
+import type { GroupId, ProductId, UnitId } from '../../data/price-list';
 import type { Lang } from '../../i18n/config';
 
-// The engineering services page (/services/): one file per language. Simon Lab takes on engineering orders for
-// chemical plants; the disciplines follow the applications bottom-up, and each is linked to its application, whose
-// name and role come from src/data/apps.ts. The slogan (hero.title) is the owner's, and the homepage's short section
-// on the services repeats it.
-export type DisciplineApp = 'processview' | 'mechgraph' | 'iongrid' | 'plantmesh' | 'architecture';
+// The services pages, one file per language: the catalogue with its open price list (/services/), a page per product
+// (/services/<product>/); the two legal pages (the terms, the confidentiality terms) have their own copy in
+// src/content/terms. The prices, units, lead times and the applications behind each product are data
+// (src/data/price-list.ts); this is their copy. The slogan (hero.title) is the owner's, and the homepage's short
+// section on the services repeats it. The placeholder {area} is filled from the data (fillPrices), so every language
+// names the same number.
+//
+// The owner's editorial rule for the product pages: they describe, they do not explain how a price or a lead time is
+// built (no factors, maxima, usual durations or surcharges beside a price). The price list's rules live in the terms.
+// In the short terms of cooperation `**…**` marks the words set in bold (a point's lead, a phrase it stresses), so the
+// wording can change without the code.
+
+export interface ProductCopy {
+  name: string;
+  /** the email's subject of "Write to us" */
+  subject: string;
+  /** one or two sentences under the name, also on its tile */
+  description: string;
+  /** a section under the introduction: what the service is and when it helps (the CFD page) */
+  about?: { title: string; body: string[] };
+  /** under the price on its page: a short description of the cases the price is for (the CFD page) */
+  footnote?: string;
+  handOver: string[];
+  /** what the list adds to: "on top of basic engineering" */
+  receiveScope?: string;
+  receive: string[];
+  /** its own list; a product without one shows its group's */
+  notIncluded?: string[];
+  /** the example: a title and a line, or cases as text; its document, film, model, batch and pictures come from the data;
+   * `models` heads the model to rotate when a film comes first, `pictures` the pictures when a model comes first. A
+   * product whose example is a film alone needs none: the film's title heads it */
+  example?: { title: string; body?: string; items?: string[]; models?: string; pictures?: string };
+}
+
+export interface GroupCopy {
+  name: string;
+  /** beside the group's name in the price list: "prices per process unit" */
+  note?: string;
+  /** the list "What it does not include" shared by the group's products */
+  notIncluded?: string[];
+}
 
 export interface ServicesCopy {
   lang: Lang;
   meta: { title: string; description: string };
-  hero: { eyebrow: string; title: string; lede: string };
-  disciplines: { eyebrow: string; title: string; items: { app: DisciplineApp; name: string; body: string }[] };
-  /** why an order is delivered fast; `more` links the article "Project as code" */
-  fast: { eyebrow: string; title: string; body: string[]; more: string };
-  /** who checks the work */
-  checked: { eyebrow: string; title: string; body: string[] };
-  /** what the client receives: the documents and the project as data */
-  delivery: { eyebrow: string; title: string; lede: string; points: string[] };
-  /** orders by email, no form (MailtoButton) */
+  /** the slogan; under it the supervising engineer (card.supervisor), beside it a question and "Write to us" */
+  hero: { eyebrow: string; title: string; contact: string };
+  /** the price list as tiles, grouped, each a link to its page; under them the notes and the terms' link */
+  priceList: {
+    eyebrow: string;
+    title: string;
+    /** the pricing note (the owner's) */
+    note: string;
+    /** the small mark above the name of a project stage's tile and page: "Stage {n}" */
+    stage: string;
+    /** in place of a price, for a service quoted by its scope */
+    byScope: string;
+  };
+  /** the terms of cooperation in brief (the owner's part C of 2026-11-28), under the price list: each point starts
+   * with its lead in bold; under them the links to both legal pages */
+  brief: { eyebrow: string; title: string; points: string[] };
+  /** orders by email, no form (MailtoButton): the invitation at the end of the services page */
   order: { eyebrow: string; title: string; body: string; write: string };
+  /** sentences every product page carries */
+  card: {
+    /** the supervising engineer (the owner's fixed sentence), also under the services page's slogan */
+    supervisor: string;
+    /** where the lead times count from (under the price list) */
+    leadFrom: string;
+  };
+  /** the models to rotate (src/data/demos.ts): each model's name, the viewer's title */
+  demos: Record<DemoId, string>;
+  groups: Record<GroupId, GroupCopy>;
+  /** what a price is for; {area} is the building scan's area */
+  units: Record<UnitId, string>;
+  products: Record<ProductId, ProductCopy>;
 }

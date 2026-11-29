@@ -1,29 +1,65 @@
 # Simon Lab engineering services (summary)
 
-Summary of https://simon-lab.org/services/ (Polish: https://simon-lab.org/pl/services/, German: https://simon-lab.org/de/services/).
+Summary of https://simon-lab.org/services/ (Polish: https://simon-lab.org/pl/services/, German: https://simon-lab.org/de/services/), its service pages, its terms (https://simon-lab.org/services/terms/) and its confidentiality terms (https://simon-lab.org/services/confidentiality/).
 
-Simon Lab takes on engineering orders for chemical plants: a whole project or one discipline of it. The work runs on the Simon Lab platform as project as code, so the documents come out of one model quickly, and experienced engineers check every deliverable before it goes to the client. The page's slogan: "Make your plant AI-native, fast."
+Simon Lab designs chemical plants and calculates their apparatus, from a single simulation to a complete set of detailed design documents, prepares the documents around an investment (environmental documentation, the technical part of grant applications, a financial model, laboratory procedures) and supervises the execution of an investment, at open prices. Every project is led and checked by an engineer with experience in process plant design and in plant maintenance. The page's slogan: "Make your plant AI-native, fast."
 
-## Disciplines
-| Discipline | What it covers | Application on the platform |
-|---|---|---|
-| Process engineering and process automation | P&ID, dynamic process simulation and control programs, tested on an emulated PLC before anything is bought | ProcessView (layer 1): https://simon-lab.org/apps/processview/ |
-| Mechanical design | Machines and vessels from dedicated calculations: mixing, shafts, strength calculations (FEM) and flow simulations (CFD), with drawings and reports from the same model | MechGraph (layer 2): https://simon-lab.org/apps/mechgraph/ |
-| Automation and power | Control cabinets and their power supply, built from manufacturers' catalogue components, with heat-loss data and engineering registers | IonGrid (layer 2): https://simon-lab.org/apps/iongrid/ |
-| 3D modeling | The unit assembled in 3D: piping isometrics, support structures, service access and clash detection | PlantMesh (layer 3): https://simon-lab.org/apps/plantmesh/ |
-| Architecture and BIM | The unit in its building and on its site: architectural arrangement and georeferenced OpenBIM models, up to the site plan | Architecture (layer 4): https://simon-lab.org/apps/architecture/ |
+## Price list
+The page shows every service as a tile in its group, each linking its own page. Prices are net "from" prices (VAT is added). The English and German pages show euro, the Polish pages złoty; the euro amounts are rounded to 10 € at the NBP mid rate of 27 November 2026 (4.4673 zł), and the invoice is issued in the currency of the price list. Lead times count from our email confirming that the data is complete; where none is given, it is stated in our reply. Every service has its own page, the same address in every language (for example https://simon-lab.org/pl/services/cfd/), with its price, lead time, what the client hands over, what the client receives and what it does not include. The process concept, basic engineering and detailed design are the project's stages 1, 2 and 3.
 
-## Why it is fast
-The project is defined once, as structured and versioned data. Drawings, lists and calculations are generated from that model, so a change reaches every document in the same revision. After every iteration the model is checked against physics, limits and geometry, the way software is tested; AI agents take over the coordination and the repetitive work between the documents. More: https://simon-lab.org/knowledge/project-as-code/
+| Group | Service | Net price from (EUR) | Net price from, Polish pages (PLN) | Per | Lead time | Page |
+|---|---|---|---|---|---|---|
+| Calculations and simulations | CFD simulation of an apparatus | €220 | 1000 zł | apparatus | 24 hours | https://simon-lab.org/services/cfd/ |
+| Calculations and simulations | Strength calculations (FEM) | €220 | 1000 zł | steel structure or machine part | 24 hours | https://simon-lab.org/services/strength-calculations/ |
+| Plant design | P&ID with process simulation | €560 | 2500 zł | process unit | from 1 week | https://simon-lab.org/services/pid-simulation/ |
+| Plant design | Process concept (stage 1) | €560 | 2500 zł | process unit | 48 hours | https://simon-lab.org/services/process-concept/ |
+| Plant design | Basic engineering (stage 2) | €1,120 | 5000 zł | process unit | 2 weeks | https://simon-lab.org/services/basic-engineering/ |
+| Plant design | Detailed design of the plant: process, mechanical, automation (stage 3) | €2,240 | 10 000 zł | process unit | 1 month | https://simon-lab.org/services/detailed-design/ |
+| Machines and automation | Assembly drawings of machines | €560 | 2500 zł | machine or apparatus | 1 week | https://simon-lab.org/services/assembly-drawings/ |
+| Machines and automation | Control software and HMI screens | €1,120 | 5000 zł | process unit | from 1 week | https://simon-lab.org/services/control-software/ |
+| As-built surveys | Building scan and BIM model | €220 plus travel | 1000 zł plus travel | each started 1,000 m² | stated in our reply | https://simon-lab.org/services/building-scan/ |
+| As-built surveys | As-built survey of an existing process plant | €560 plus travel | 2500 zł plus travel | process unit | stated in our reply | https://simon-lab.org/services/plant-inventory/ |
+| Facility and investment | Architectural concept for an industrial facility | €1,120 | 5000 zł | facility | stated in our reply | https://simon-lab.org/services/architecture-concept/ |
+| Facility and investment | Environmental documentation | €1,120 | 5000 zł | project | stated in our reply | https://simon-lab.org/services/environmental-documentation/ |
+| Facility and investment | Assistance with grant documentation | €1,120 | 5000 zł | application | stated in our reply | https://simon-lab.org/services/grant-documentation/ |
+| Facility and investment | Financial model | €1,120 | 5000 zł | investment | stated in our reply | https://simon-lab.org/services/financial-model/ |
+| Facility and investment | Laboratory procedures and quality control standards | €1,120 | 5000 zł | process | stated in our reply | https://simon-lab.org/services/lab-procedures/ |
+| Facility and investment | Supervision of investment execution | quoted by scope | quoted by scope | | stated in our reply | https://simon-lab.org/services/investment-supervision/ |
 
-## Who checks it
-Engineers make the decisions: the scope, the process, the selection of every machine and component. Every deliverable is checked by an experienced engineer before it goes to the client.
+The price list is preliminary price information for typical orders, not an offer within the meaning of the Polish Civil Code; Simon Lab reserves the right to consider specific cases individually. The scope, price and lead time confirmed by email are binding.
 
-## What the client receives
-- drawings and reports as PDF
-- models as IFC and 3D Tiles
-- lists and registers as XLSX and CSV
-- the project itself as structured data, ready for the next revision and for AI agents
+## The CFD simulation
+A CFD simulation (computational fluid dynamics) shows on a computer model how a liquid, a gas or a suspension behaves inside an apparatus: where it flows, where it stands still, how it mixes and how it gives off heat. It serves to select the impeller and the drive, to check that solids do not settle, to find dead zones, to assess cooling or heating and to calculate the pressure drop; it helps before an apparatus or a drive is ordered, when a process moves from the laboratory to production, when a raw material or a recipe changes, and when a running apparatus falls short of expectations. A standard case is, for example, one liquid with known properties in a pump or in a stirred tank. Complex cases are, for example, a dense suspension of solids, a pseudoplastic liquid, missing material data or the need to simulate the physics of the material itself; they are quoted in reply to an inquiry.
+
+## Terms of cooperation in brief
+- **Confidentiality.** The client's data is confidential from its first handover, without a signature. We work with AI models, but the client's data is not shared for training artificial intelligence.
+- **Deleting the data.** The client may ask at any time for all the project's data to be deleted. We delete it within 48 hours.
+- **Backups.** During the cooperation the project's data is backed up, unless the client decides otherwise. Simon Lab does not provide a backup storage service and does not guarantee one.
+- **Form of delivery.** We deliver the results electronically: a 3D model viewer, PDF documentation, simulation files, renderings. We do not deliver paper documentation.
+- **Acceptance.** The client has 7 working days to accept the delivered documentation or to report remarks. We correct defects reported before acceptance.
+
+## Price list and ordering terms. General terms of cooperation (https://simon-lab.org/services/terms/)
+The owner's terms of 28 November 2026, in ten paragraphs; the Polish version is binding, the English and German pages are translations. In short: the offer is for businesses and institutions only, not for consumers; an order is concluded by email (the client accepts the proposal, Simon Lab confirms); lead times count from Simon Lab's email confirming that the data is complete and are extended while it waits for the client; results are delivered only electronically, with access to the model viewer for 30 days after delivery (keeping a project on the server beyond that costs €10 net a month, 50 zł on the Polish pages), no paper documentation; the client has 7 working days to accept the documentation or to report remarks in one list, and no answer means acceptance; defects reported before acceptance are corrected at no charge; errors reported within 12 months of acceptance are corrected free of charge, or the fee is refunded; claims are limited to the net fee of the order (not for intentional damage or a breach of confidentiality); the client acquires the economic rights to the documentation of its project on full payment; the client's data is not shared for training artificial intelligence, it is processed by AI model providers, also outside the European Union, on terms that exclude training on it; it is deleted from the working systems within 48 hours on request and from the backups within 7 months at the latest, and kept for 24 months after acceptance otherwise; Polish law applies. The price list's rules in the terms:
+- **The process unit.** The plant design prices are for one process unit: one unit operation with its main apparatus, auxiliary equipment and automation. Sulfuric acid dilution in a hall (a batch tank with circulation and cooling, container unloading, a filling station) is one process unit; so is preparing a caustic soda solution (a mixer with a bag dump, a tank, a pump, dosing). A package bought complete on its skid (a chiller, a water treatment station) is auxiliary equipment of the unit it is connected to. A prototype apparatus designed from scratch is a separate item, assembly drawings of machines. Two unit operations in sequence, or a tank farm with tanker unloading next to the plant, are two process units.
+- **Higher-risk work: double rate.** Some work carries a risk, and then the rate is doubled. Examples: concentrated acids and lyes; explosive, carcinogenic or toxic media; high-pressure and vacuum processes. The base price covers, among others, paints and lacquers, acrylic dispersions, milk of lime, glycol systems and hydraulic oils. Simon Lab decides in its reply to an inquiry whether a job counts as higher-risk. It applies to the process concept, the P&ID, basic engineering, detailed design, control software, assembly drawings and strength calculations (high-risk elements); not to the building scan, the as-built survey or the services of the group "Facility and investment". Simon Lab quotes complex cases of a CFD simulation individually.
+- **Project stages.** The process concept, basic engineering and detailed design are separate orders; each builds on the one before, and the work can stop after any of them. An earlier stage done by another office is taken over after a quote for its transfer into the Simon Lab model. The P&ID with process simulation is part of basic engineering.
+- Travel and the items without a price in the price list are quoted individually.
+
+## General terms of confidentiality (https://simon-lab.org/services/confidentiality/)
+The owner's confidentiality terms of 28 November 2026, in nine paragraphs; the Polish version is binding. They apply between Simon Lab and a business or institution from the first handover of information, without a signature, and protect both sides alike: confidential information is used only for the inquiry and the order, is not disclosed to third parties and is not shared for training artificial intelligence; processing by AI model providers on terms that exclude training is not a disclosure. The obligation lasts 5 years from the handover, longer for information marked as a business secret, and continues after deletion. At the end of the page an agreement to sign (the parties adopt these terms as an agreement), which prints as a clean document.
+
+## Examples on the service pages
+- CFD simulation: the anonymized process report of a mixer with its CFD simulation (sample edition, 36 pages, PDF, 8.8 MB), shown as its page 12 (the velocity sections) and opened from https://demo.simon-lab.org/docs/ in a new tab; the other examples as text.
+- P&ID with process simulation: the course of a batch on the diagram, the homepage's drawing of a caustic soda mixer replaying the process simulation in a loop while in view (filling, dosing the solids and mixing with cooling come from the simulation, the emptying only closes the loop; about 20 s, then 2 s of rest).
+- Process concept: a half-minute film on the process concept, then the steel version of a sulfuric acid dilution plant, placed in a hall after its scan, as a 3D model to rotate.
+- Basic engineering: the caustic soda preparation unit of the demonstration project as a 3D model to rotate (apparatus and piping, the structures only indicated), then its P&ID, process report, 3D model and a piping isometric.
+- Detailed design: the same unit as the detailed design, a 3D model to rotate (structures, platforms, the control cabinet, cable trays and 41 cables), then the cabinet and the drawings.
+- Assembly drawings of machines: a film of a machine assembled part by part, then an 11 kW inline pump-mixer as a 3D model to rotate, with a button in the viewer that takes it apart and lays the parts out by subassembly.
+- Building scan: a half-minute film from the scan to the model, then the hall after the survey as a 3D model to rotate. As-built survey: the same film.
+- The films (narrated in Polish, subtitles in Polish, English and German from the site) and the models come from Simon Lab's own server, https://demo.simon-lab.org/: the page shows its own poster, asks the host whether it is up when the block nears the view, and then the viewer loads by itself (on a click when the browser asks to save data) and the film's player appears; nothing of a film loads before play is pressed.
+
+## Not included
+Each service page lists what it does not include. For the plant design services: building designs that need the signature of a licensed engineer, approvals of pressure equipment by the technical inspection authority (UDT in Poland), hazardous area classification, the PLC software and HMI screens (a separate item), supervision of the installation and commissioning.
 
 ## Orders
-By email, with no forms: the contact details are at https://simon-lab.org/#contact. A short description is enough to start: the plant or the part of it, the disciplines and the deadline.
+By email, with no forms: "Write to us" beside the slogan of the services page, at its end and on every service page opens a message (on a service page with the service as its subject); the contact details are at https://simon-lab.org/#contact. A short description is enough to start: the plant or the part of it, the disciplines and the deadline. We reply with a proposal for the scope and the timeline.

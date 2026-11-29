@@ -19,7 +19,7 @@ export const team: TeamCopy = {
       name: 'Szymon Wojciechowski',
       role: 'Head of Engineering',
       about: [
-        'PhD in Chemical Engineering. More than fifteen years of getting my hands dirty in R&D, moving projects from the lab bench through the pilot plant to commissioning on greenfield sites. The platform condenses my modest experience of the whole investment process in chemical engineering.',
+        'PhD in Chemical Engineering. More than fifteen years of getting my hands dirty in R&D, moving projects from the lab bench through the pilot plant to commissioning on greenfield sites. The platform holds the experience I have gathered, as program code that describes what I consider good design practice. Some write books; I write programs.',
       ],
       goal: [
         'To build an AI-native standard for delivering chemical engineering projects, combining it with the experience of engineers.',

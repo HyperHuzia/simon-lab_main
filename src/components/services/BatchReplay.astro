@@ -1,0 +1,20 @@
+---
+// The P&ID page's example: the homepage's batch drawing (home/HeroPlant, variant `batch`), the plant alone, replaying
+// the caustic soda mixer's batch from the process simulation in a loop while it is in view (src/scripts/pid-loop.ts).
+import type { Lang } from '../../i18n/config';
+import HeroPlant from '../home/HeroPlant.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<HeroPlant lang={lang} variant="batch" />
+
+<script>
+  import { initPidLoop } from '../../scripts/pid-loop';
+
+  initPidLoop();
+</script>

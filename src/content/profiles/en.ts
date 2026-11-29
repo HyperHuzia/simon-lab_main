@@ -1,7 +1,8 @@
 import type { ProfilesCopy, ProfilesShared } from './types';
 
 // English master copy of the profiles. The channel and the films follow the homepage and the Bottom-up article;
-// LinkedIn's About follows AGENTS.md "What the site says"; the services follow the services page (src/content/services).
+// LinkedIn's About follows AGENTS.md "What the site says"; LinkedIn's services follow the disciplines the services page
+// listed when they were published (the page lists products with prices since 2026-11-27, src/content/services).
 // As on the site: the location is the city only, no email or phone, no GitHub until the platform is open source.
 export const profiles: ProfilesCopy = {
   lang: 'en',
@@ -119,12 +120,39 @@ export const shared: ProfilesShared = {
       items: ['Engineering Design', '3D Design', 'Architecture'],
       description:
         'Engineering for chemical plants, a whole project or one discipline: process engineering and process automation, mechanical design with strength calculations (FEM) and flow simulations (CFD), automation and power, 3D modeling, architecture and BIM models. The project is built as code on the Simon Lab platform, so orders are delivered fast, and experienced engineers check every deliverable. Clients receive the documents and the project as data. {services}',
+      // one picture per discipline, titled as the services page named its disciplines when the samples were published
       media: [
-        { app: 'processview', image: '/media/processview/pv-sim-dosing-2400.webp' },
-        { app: 'mechgraph', image: '/media/mechgraph/mg-section-1920.webp' },
-        { app: 'iongrid', image: '/media/iongrid/ig-open-1920.webp' },
-        { app: 'plantmesh', image: '/media/plantmesh/pm-final-1920.webp' },
-        { app: 'architecture', image: '/media/architecture/ar-bim-2400.webp', note: 'A BIM model of another project.' },
+        {
+          app: 'processview',
+          image: '/media/processview/pv-sim-dosing-2400.webp',
+          title: 'Process engineering and process automation',
+          description: 'P&ID, dynamic process simulation and control programs, tested on an emulated PLC before anything is bought.',
+        },
+        {
+          app: 'mechgraph',
+          image: '/media/mechgraph/mg-section-1920.webp',
+          title: 'Mechanical design',
+          description: 'Machines and vessels from dedicated calculations: mixing, shafts, strength calculations (FEM) and flow simulations (CFD), with drawings and reports from the same model.',
+        },
+        {
+          app: 'iongrid',
+          image: '/media/iongrid/ig-open-1920.webp',
+          title: 'Automation and power',
+          description: 'Control cabinets and their power supply, built from manufacturers’ catalogue components, with heat-loss data and engineering registers.',
+        },
+        {
+          app: 'plantmesh',
+          image: '/media/plantmesh/pm-final-1920.webp',
+          title: '3D modeling',
+          description: 'The unit assembled in 3D: piping isometrics, support structures, service access and clash detection.',
+        },
+        {
+          app: 'architecture',
+          image: '/media/architecture/ar-bim-2400.webp',
+          title: 'Architecture and BIM',
+          description: 'The unit in its building and on its site: architectural arrangement and georeferenced OpenBIM models, up to the site plan.',
+          note: 'A BIM model of another project.',
+        },
       ],
     },
   },

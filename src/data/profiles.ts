@@ -10,7 +10,6 @@ import { profiles as de } from '../content/profiles/de.ts';
 import { profiles as en, shared } from '../content/profiles/en.ts';
 import { profiles as pl } from '../content/profiles/pl.ts';
 import type { FilmId, ProfilesCopy } from '../content/profiles/types.ts';
-import { services as enServices } from '../content/services/en.ts';
 import { path, type Lang } from '../i18n/config.ts';
 import { t } from '../i18n/ui.ts';
 import { STACK } from './apps.ts';
@@ -167,15 +166,16 @@ export function filmUpload(film: FilmId): string {
 }
 
 /**
- * The samples of work in LinkedIn's Services section: a picture per discipline, named as on the services page (its
- * file comes from `npm run social`), then the film in English, uploaded.
+ * The samples of work in LinkedIn's Services section: a picture per discipline with its title and line (src/content/
+ * profiles/en.ts; its file comes from `npm run social`), then the film in English, uploaded.
  */
 export function linkedinServicesMedia() {
-  const pictures = shared.linkedin.services.media.map((m) => {
-    const discipline = enServices.disciplines.items.find((d) => d.app === m.app);
-    if (!discipline) throw new Error(`profiles: the services page has no discipline "${m.app}"`);
-    return { file: `linkedin-service-${m.app}-1920.jpg`, image: m.image, title: discipline.name, description: [discipline.body, m.note].filter(Boolean).join(' ') };
-  });
+  const pictures = shared.linkedin.services.media.map((m) => ({
+    file: `linkedin-service-${m.app}-1920.jpg`,
+    image: m.image,
+    title: m.title,
+    description: [m.description, m.note].filter(Boolean).join(' '),
+  }));
   const copy = en.youtube.films.en!;
   return { pictures, film: { upload: filmUpload('en'), title: fill(copy.title, { lang: 'en' }), description: fill(copy.lede, { lang: 'en' }) } };
 }

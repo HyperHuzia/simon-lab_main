@@ -15,17 +15,26 @@
 //
 // One SVG with a fixed viewBox, so its height is known before anything loads; below 640px the frame crops it to the
 // plant (code text would be too small to read).
+//
+// The variant `batch` (the P&ID page's example, src/scripts/pid-loop.ts) draws the plant only, without the code, the
+// documents, the slides and the film, plus the solids funnel on R-101 with its weighing (WI) and the dosing stream; it
+// carries the numbers of the process simulation for its loop. The homepage's `hero` renders exactly as before.
 import { film, media } from '../../data/media';
+import { simModel } from '../../data/sim';
 import type { HomeCopy } from '../../content/home/types';
 import { path, type Lang } from '../../i18n/config';
 import { ICONS } from '../icons';
 
 interface Props {
   lang: Lang;
-  copy: HomeCopy['hero'];
+  /** the homepage hero's copy (the slides' captions, the film's button); the batch variant needs none */
+  copy?: HomeCopy['hero'];
+  /** `hero` (the homepage, the default) or `batch` (the P&ID page's looping batch) */
+  variant?: 'hero' | 'batch';
 }
 
-const { lang, copy } = Astro.props;
+const { lang, copy, variant = 'hero' } = Astro.props;
+const hero = variant === 'hero';
 
 /** code lines (y of the baseline) and the equipment each describes: the leader's landing point and its colour */
 const ITEMS = [
@@ -62,21 +71,31 @@ const clip = (id: string) => {
   const item = media(id)?.item;
   return item?.kind === 'video' && item.alpha ? { sources: item.sources.filter((s) => s.type.startsWith('video/webm')) } : undefined;
 };
-const slides = [
-  { caption: copy.slides[0], video: clip('pm-orbit'), images: [webp('pm-final')] },
-  { caption: copy.slides[1], images: [webp('mg-contour')] },
-  { caption: copy.slides[2], images: [webp('ig-kit'), webp('ig-open')] },
-  { caption: copy.slides[3], pages: ['doc-03', 'doc-06', 'doc-09', 'doc-12', 'doc-pzt'].map(webp) },
-];
+const slides =
+  hero && copy
+    ? [
+        { caption: copy.slides[0], video: clip('pm-orbit'), images: [webp('pm-final')] },
+        { caption: copy.slides[1], images: [webp('mg-contour')] },
+        { caption: copy.slides[2], images: [webp('ig-kit'), webp('ig-open')] },
+        { caption: copy.slides[3], pages: ['doc-03', 'doc-06', 'doc-09', 'doc-12', 'doc-pzt'].map(webp) },
+      ]
+    : [];
 // the film: EN for EN and DE pages, PL for PL; without JavaScript the button leads to the article's film
 const f = film(lang === 'pl' ? 'film-pl' : 'film-en');
 const duration = f?.duration ? `${Math.floor(f.duration / 60)}:${String(Math.round(f.duration % 60)).padStart(2, '0')}` : '';
 const filmHref = `${path('/knowledge/bottom-up/', lang)}#film`;
+// the batch variant: the simulation's numbers (the level after the water, the final level, the highest and the final
+// temperature, the dosed mass) for its loop
+const model = hero ? undefined : simModel();
+const fillLevel = model ? model.series.level[model.series.step.findIndex((s) => s >= 6)] / 10 : 67.5;
+const sim = model ? { fill: fillLevel, level: model.final.level, tmax: model.final.tempMax, tend: model.final.tempC, mass: model.final.massKg } : undefined;
+// (the root keeps the homepage's attributes as written, so its markup stays the same; the batch adds its own)
+const batch = hero ? {} : { 'data-pid-batch': '', 'data-sim': JSON.stringify(sim) };
 ---
 
-<div class="hp-plant" data-hero-plant data-slides={JSON.stringify(slides)}>
+<div class="hp-plant" data-hero-plant data-slides={JSON.stringify(slides)} {...batch}>
   <div class="hp-frame">
-    <svg class="hp-svg" viewBox="0 0 1200 345" aria-hidden="true">
+    <svg class="hp-svg" viewBox={hero ? '0 0 1200 345' : '10 60 780 285'} aria-hidden="true">
       <defs>
         <symbol id="hp-doc" viewBox="0 0 24 24" set:html={doc} />
         <clipPath id="hp-c-t101"><path d={T101} /></clipPath>
@@ -94,7 +113,7 @@ const filmHref = `${path('/knowledge/bottom-up/', lang)}#film`;
         </g>
       </g>
       <g class="proc" clip-path="url(#hp-c-r101)">
-        <path class="stream" data-stream="r101" d="M318 146V286" />
+        <path class="stream" data-stream="r101" d="M318 146V286" />{!hero && <path class="stream" data-stream="dose" d="M382 146V286" />}
         <g class="liquid" data-level="r101" style="transform:scaleY(0)">
           <rect x="300" y="150" width="100" height="136" />
           <rect class="warm" data-warm x="300" y="150" width="100" height="136" />
@@ -144,7 +163,17 @@ const filmHref = `${path('/knowledge/bottom-up/', lang)}#film`;
         <rect class="eq thin" x="330" y="244" width="12" height="8" />
         <rect class="eq thin" x="358" y="244" width="12" height="8" />
       </g>
-      <text class="tag" x="368" y="122">R-101</text>
+      <text class="tag" x={hero ? 368 : 372} y={hero ? 122 : 106}>R-101</text>{
+        !hero && (
+          <>
+            <path class="eq" d="M372 120H392L385 131V143H379V131Z" />
+            <path class="signal" d="M392 126H417" />
+            <circle class="bubble" cx="430" cy="126" r="13" />
+            <text class="bubble-t" x="430" y="129.5">WI</text>
+            <text class="read read-l" data-read="wi" x="447" y="130">0 kg</text>
+          </>
+        )
+      }
       <path class="signal" d="M400 196H417" />
       <circle class="bubble" cx="430" cy="196" r="13" />
       <text class="bubble-t" x="430" y="199.5">TT</text>
@@ -187,7 +216,7 @@ const filmHref = `${path('/knowledge/bottom-up/', lang)}#film`;
       {WATER.map((d) => <path class="flow water" data-flow="water" d={d} />)}
 
       {/* leaders: from each line of code, along the top, down onto the equipment */}
-      <g class="wide">
+      {hero && (<g class="wide">
         {
           ITEMS.map((item, i) => {
             const y = LINE_Y(i) - 5;
@@ -230,10 +259,10 @@ const filmHref = `${path('/knowledge/bottom-up/', lang)}#film`;
             </g>
           ))
         }
-      </g>
+      </g>)}
     </svg>
 
-    <canvas class="hp-slides" data-slides-canvas aria-hidden="true"></canvas>
+    {hero && copy && (<><canvas class="hp-slides" data-slides-canvas aria-hidden="true"></canvas>
     <p class="hp-caption" data-slide-caption aria-hidden="true"></p>
 
     {/* the end state: the whole drawing opens the film */}
@@ -245,15 +274,15 @@ const filmHref = `${path('/knowledge/bottom-up/', lang)}#film`;
         <span>{copy.film}</span>
         {duration && <span class="hp-film-time">{duration}</span>}
       </span>
-    </a>
+    </a></>)}
   </div>
 </div>
-<p class="hp-film-link">
+{hero && copy && (<p class="hp-film-link">
   <a href={filmHref} data-film-open>
     <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"></path></svg>
     {copy.filmLink}
   </a>
-</p>
+</p>)}
 
 <style>
   @property --flow {
@@ -713,6 +742,15 @@ const filmHref = `${path('/knowledge/bottom-up/', lang)}#film`;
     animation: none !important;
   }
 
+  /* the P&ID page's batch: the plant alone on the same sheet; out of view its flows stand still with it */
+  .hp-plant[data-pid-batch] {
+    margin-top: 0;
+  }
+
+  .hp-plant[data-paused] :is(.flow, .stream, .rotor, .impeller) {
+    animation-play-state: paused;
+  }
+
   /* phones: the plant only, cropped to the region of the drawing (x 10–790, y 60–345) */
   @media (max-width: 640px) {
     .hp-frame {
@@ -755,6 +793,17 @@ const filmHref = `${path('/knowledge/bottom-up/', lang)}#film`;
       max-width: 82%;
       padding: 0.2em 0.5em;
       font-size: 0.68rem;
+    }
+
+    /* the batch is already the plant alone */
+    .hp-plant[data-pid-batch] .hp-frame {
+      aspect-ratio: auto;
+      overflow: visible;
+    }
+
+    .hp-plant[data-pid-batch] .hp-svg {
+      width: 100%;
+      margin: 0;
     }
   }
 </style>

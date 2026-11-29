@@ -1,0 +1,12 @@
+---
+import ServicePage from '../../../views/ServicePage.astro';
+import { PRODUCTS } from '../../../data/price-list';
+
+export function getStaticPaths() {
+  return PRODUCTS.map((p) => ({ params: { product: p.id } }));
+}
+
+const { product } = Astro.params;
+---
+
+<ServicePage lang="pl" product={product} />

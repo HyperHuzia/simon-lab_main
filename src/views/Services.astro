@@ -1,16 +1,21 @@
 ---
-// The engineering services page (/services/), where "Services" in the header leads: Simon Lab takes on engineering
-// orders for chemical plants. The owner's slogan, the disciplines (one per application, bottom-up, a dot in the
-// layer's colour and a link to the application's page), why an order is fast and who checks it, what the client
-// receives, and orders by email (no form). Copy from src/content/services (per language); the applications' names and
-// roles from src/data/apps.ts.
+// The engineering services page (/services/), where "Services" in the header leads, in four parts and nothing more:
+// the owner's slogan with the supervising engineer under it and a contact block beside it (under it on a phone); the
+// open price list as tiles in their groups (each tile links its page and shows its "from" price), with the notes and the
+// terms' link under them; the terms of cooperation in brief, with the links to the terms and to the confidentiality
+// terms; the invitation to write, with one "Write to us" (no form).
+// The price list's rules (the process unit, the double rate, the project stages) are on the terms page. Copy from
+// src/content/services (per language), prices from src/data/price-list.ts.
 import Icon from '../components/Icon.astro';
 import MailtoButton from '../components/MailtoButton.astro';
+import Rich from '../components/services/Rich.astro';
+import ServiceTiles from '../components/services/ServiceTiles.astro';
 import Slogan from '../components/Slogan.astro';
-import { appById } from '../data/apps';
 import { ogImage } from '../data/media';
-import { servicesFor } from '../data/services';
+import { CURRENCY, amount, fillPrices } from '../data/price-list';
+import { catalogueFor, servicesFor } from '../data/services';
 import { path, type Lang } from '../i18n/config';
+import { t } from '../i18n/ui';
 import Base from '../layouts/Base.astro';
 import '../styles/home.css';
 
@@ -19,25 +24,38 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const ui = t(lang);
 const copy = servicesFor(lang);
 const site = import.meta.env.SITE ?? 'https://simon-lab.org';
-const disciplines = copy.disciplines.items.map((d) => {
-  const app = appById(d.app);
-  if (!app) throw new Error(`services: no application "${d.app}" in src/data/apps.ts`);
-  return { ...d, app };
-});
-// the services and their disciplines, offered by the organization the homepage describes
+const url = (route: string) => new URL(path(route, lang), site).href;
+// the services offered by the organization the homepage describes: one Offer per product, in this page's currency,
+// net, its "from" price as the lowest price; a service quoted by its scope has an Offer without a price
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: copy.hero.eyebrow,
   description: copy.meta.description,
-  url: new URL(path('/services/', lang), site).href,
+  url: url('/services/'),
   provider: { '@type': 'Organization', '@id': `${site}/#organization`, name: 'Simon Lab', url: site },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: copy.disciplines.title,
-    itemListElement: disciplines.map((d) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: d.name, description: d.body } })),
+    name: copy.priceList.title,
+    itemListElement: catalogueFor(lang).map((p) => ({
+      '@type': 'Offer',
+      url: url(`/services/${p.id}/`),
+      category: copy.groups[p.group].name,
+      ...(p.price && {
+        priceCurrency: CURRENCY[lang],
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          minPrice: amount(p.price.from, lang),
+          priceCurrency: CURRENCY[lang],
+          valueAddedTaxIncluded: false,
+          unitText: fillPrices(copy.units[p.price.unit], lang),
+        },
+      }),
+      itemOffered: { '@type': 'Service', name: p.copy.name, description: p.copy.description, url: url(`/services/${p.id}/`) },
+    })),
   },
 };
 ---
@@ -47,64 +65,57 @@ const jsonLd = {
     <header class="hp-head">
       <p class="hp-eyebrow">{copy.hero.eyebrow}</p>
       <h1 class="hp-title" id="sv-title"><Slogan text={copy.hero.title} /></h1>
-      <p class="hp-lede">{copy.hero.lede}</p>
+      <p class="hp-lede">{copy.card.supervisor}</p>
     </header>
+    <aside class="card sv-contact" aria-label={copy.order.write}>
+      <p>{copy.hero.contact}</p>
+      <MailtoButton label={copy.order.write} subject={copy.hero.eyebrow} />
+    </aside>
   </section>
 
-  <section class="hp-sec" aria-labelledby="sv-disciplines-title">
+  <section class="hp-sec sv-prices" id="prices" aria-labelledby="sv-prices-title">
     <header class="hp-head">
-      <p class="hp-eyebrow">{copy.disciplines.eyebrow}</p>
-      <h2 class="hp-title" id="sv-disciplines-title">{copy.disciplines.title}</h2>
+      <p class="hp-eyebrow">{copy.priceList.eyebrow}</p>
+      <h2 class="hp-title" id="sv-prices-title">{copy.priceList.title}</h2>
     </header>
-    <ul class="sv-list">
+    <ServiceTiles lang={lang} />
+    <div class="sv-notes">
+      <p>{copy.card.leadFrom}</p>
+      <p>{copy.priceList.note}</p>
+      <p>
+        <a class="hp-more" href={path('/services/terms/', lang)} data-keep-ref>
+          {ui('services.terms')}
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </p>
+    </div>
+  </section>
+
+  {/* the terms of cooperation in brief: each point starts with its lead in bold */}
+  <section class="hp-sec" aria-labelledby="sv-brief-title">
+    <header class="hp-head">
+      <p class="hp-eyebrow">{copy.brief.eyebrow}</p>
+      <h2 class="hp-title" id="sv-brief-title">{copy.brief.title}</h2>
+    </header>
+    <ul class="sv-brief">
       {
-        disciplines.map((d) => (
-          <li class="sv-row" style={`--layer:${d.app.color}`}>
-            <h3 class="sv-name">{d.name}</h3>
-            <div class="sv-body">
-              <p>{d.body}</p>
-              <a class="hp-more" href={path(`/apps/${d.app.id}/`, lang)}>
-                {d.app.name}: {d.app.copy[lang].role}
-                <Icon name="arrow-right" size={15} />
-              </a>
-            </div>
+        copy.brief.points.map((point) => (
+          <li>
+            <Rich text={point} />
           </li>
         ))
       }
     </ul>
-  </section>
-
-  {/* why it is fast and who checks it, side by side */}
-  <section class="hp-sec">
-    <div class="sv-pair">
-      <section aria-labelledby="sv-fast-title">
-        <p class="hp-eyebrow">{copy.fast.eyebrow}</p>
-        <h2 class="hp-title" id="sv-fast-title">{copy.fast.title}</h2>
-        {copy.fast.body.map((p) => <p>{p}</p>)}
-        <a class="hp-more" href={path('/knowledge/project-as-code/', lang)}>
-          {copy.fast.more}
-          <Icon name="arrow-right" size={15} />
-        </a>
-      </section>
-      <section aria-labelledby="sv-checked-title">
-        <p class="hp-eyebrow">{copy.checked.eyebrow}</p>
-        <h2 class="hp-title" id="sv-checked-title">{copy.checked.title}</h2>
-        {copy.checked.body.map((p) => <p>{p}</p>)}
-      </section>
-    </div>
-  </section>
-
-  <section class="hp-sec" aria-labelledby="sv-delivery-title">
-    <div class="sv-split">
-      <header>
-        <p class="hp-eyebrow">{copy.delivery.eyebrow}</p>
-        <h2 class="hp-title" id="sv-delivery-title">{copy.delivery.title}</h2>
-      </header>
-      <div class="sv-split-body">
-        <p>{copy.delivery.lede}</p>
-        <ul>{copy.delivery.points.map((point) => <li>{point}</li>)}</ul>
-      </div>
-    </div>
+    <p class="sv-terms">
+      <a class="hp-more" href={path('/services/terms/', lang)} data-keep-ref>
+        {ui('services.terms')}
+        <Icon name="arrow-right" size={15} />
+      </a>
+      <a class="hp-more" href={path('/services/confidentiality/', lang)} data-keep-ref>
+        {ui('services.confidentiality')}
+        <Icon name="arrow-right" size={15} />
+      </a>
+    </p>
   </section>
 
   <section class="hp-sec sv-order" aria-labelledby="sv-order-title">
@@ -118,111 +129,95 @@ const jsonLd = {
 </Base>
 
 <style>
+  /* the slogan on the left, the contact block beside it; on a phone the block comes under it */
   .sv-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    align-items: end;
+    gap: 2rem clamp(2rem, 5vw, 5rem);
     padding-top: clamp(3rem, 2rem + 5vw, 6.5rem);
+  }
+
+  .sv-hero .hp-head {
+    margin-bottom: 0;
   }
 
   .sv-hero .hp-title {
     font-size: var(--fs-3xl);
   }
 
-  /* the disciplines: the name on the left, what it covers and its application on the right, a line between */
-  .sv-list {
+  .sv-contact {
+    padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  }
+
+  .sv-contact > p {
+    margin: 0;
+    font: 600 var(--fs-lg) / 1.4 var(--font-display);
+    color: var(--text);
+  }
+
+  .sv-contact :global(.write) {
+    margin-top: 1.25rem;
+  }
+
+  .sv-notes {
+    max-width: 46rem;
+    margin-top: 1.5rem;
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+    color: var(--text-3);
+  }
+
+  .sv-notes p {
+    margin: 0 0 0.6rem;
+  }
+
+  .sv-notes .hp-more {
+    margin-top: 0.6rem;
+  }
+
+  /* the short terms: one point per line, a line between, the lead in bold */
+  .sv-brief {
+    max-width: 52rem;
     margin: 0;
     padding: 0;
     list-style: none;
     border-top: 1px solid var(--line);
   }
 
-  .sv-row {
-    display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: 0.75rem clamp(1.5rem, 5vw, 5rem);
-    padding: clamp(1.25rem, 1rem + 1vw, 1.75rem) 0;
+  .sv-brief li {
+    padding: 1rem 0;
     border-bottom: 1px solid var(--line);
-  }
-
-  .sv-name {
-    position: relative;
-    margin: 0;
-    padding-left: 1.4rem;
-    font-size: var(--fs-xl);
-    line-height: 1.3;
-  }
-
-  /* the layer's colour as a dot */
-  .sv-name::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.5em;
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 50%;
-    background: var(--layer);
-  }
-
-  .sv-body {
-    max-width: 40rem;
-  }
-
-  .sv-body p {
-    margin: 0 0 0.9rem;
     font-size: var(--fs-lg);
     line-height: 1.6;
     color: var(--text-2);
   }
 
-  /* two short sections side by side */
-  .sv-pair {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(1.5rem, 5vw, 5rem);
+  .sv-brief :global(strong) {
+    color: var(--text);
+    font-weight: 600;
   }
 
-  .sv-pair > section {
-    padding-top: clamp(2rem, 1.5rem + 2vw, 3rem);
-    border-top: 1px solid var(--line);
-  }
-
-  .sv-pair p:not(.hp-eyebrow),
-  .sv-split-body {
-    font-size: var(--fs-lg);
-    line-height: 1.65;
-    color: var(--text-2);
-  }
-
-  /* heading on the left, the text on the right */
-  .sv-split {
-    display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: clamp(1.5rem, 5vw, 5rem);
-    padding-top: clamp(2rem, 1.5rem + 2vw, 3rem);
-    border-top: 1px solid var(--line);
-  }
-
-  .sv-split-body {
-    max-width: 40rem;
-  }
-
-  .sv-split-body ul {
-    margin: 0;
-    padding-left: 1.2rem;
-  }
-
-  .sv-split-body li {
-    margin-bottom: 0.4rem;
+  /* the two legal pages, side by side, one under the other on a phone */
+  .sv-terms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+    margin: 1.75rem 0 0;
   }
 
   .sv-order {
     padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
   }
 
-  @media (max-width: 760px) {
-    .sv-row,
-    .sv-pair,
-    .sv-split {
-      grid-template-columns: 1fr;
+  @media (max-width: 1023px) {
+    .sv-hero {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .sv-contact {
+      max-width: 32rem;
     }
   }
 </style>
