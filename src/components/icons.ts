@@ -30,6 +30,8 @@ import lightbulb from 'lucide-static/icons/lightbulb.svg?raw';
 import logIn from 'lucide-static/icons/log-in.svg?raw';
 import mail from 'lucide-static/icons/mail.svg?raw';
 import network from 'lucide-static/icons/network.svg?raw';
+import pause from 'lucide-static/icons/pause.svg?raw';
+import play from 'lucide-static/icons/play.svg?raw';
 import scrollText from 'lucide-static/icons/scroll-text.svg?raw';
 import server from 'lucide-static/icons/server.svg?raw';
 import shieldCheck from 'lucide-static/icons/shield-check.svg?raw';
@@ -68,6 +70,8 @@ export const ICONS = {
   'log-in': logIn,
   mail,
   network,
+  pause,
+  play,
   'scroll-text': scrollText,
   server,
   'shield-check': shieldCheck,

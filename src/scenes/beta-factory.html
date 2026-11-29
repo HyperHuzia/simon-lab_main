@@ -1,0 +1,623 @@
+<!-- Scena na stronę /beta/: fabryka inżynierii w budowie (1920×1080, linia gruntu y=900, pętla kroków 0…12).
+     Bez terminala i bez promptów: jedyne napisy w rysunku to tablica BETA i logo hali.
+     Krok 12 daje obraz identyczny z krokiem 0, więc odtwarzacz może przeskoczyć z 12 na 0 bez cięcia.
+     Krok 6 to obraz statyczny (bez JS, reduced motion, Save-Data): dwa roboty zamiatają stertę dokumentów.
+     Kolejność rysowania (od tła do pierwszego planu): hala, żuraw, rusztowanie -> wszystko, co przechodzi przez plac
+     (skrzynie, dokumenty, roboty, spychacz) -> pierwszy plan (tablica BETA, stos części, biurko, ludzie). -->
+<section class="slide" id="s-beta-budowa" data-steps="12">
+  <svg class="art" viewBox="0 0 1920 1080">
+    <!-- ===== tło placu: hala w przekroju (baza ze slajdu 24, krok 0) ===== -->
+    <g data-part="factory-hall" data-x="960" data-y="900" data-k="1"></g>
+    <rect class="f-100" x="656" y="656" width="608" height="244"/>
+    <rect class="f-g200" x="656" y="876" width="608" height="24"/>
+    <path class="ln-d" d="M656 900V656H1264V900M656 876H1264"/>
+    <path class="ln-d s-g400" d="M640 676L656 660M1264 676L1280 660M640 690L656 674M1264 690L1280 674M640 704L656 688M1264 704L1280 688M640 718L656 702M1264 718L1280 702M640 732L656 716M1264 732L1280 716M640 746L656 730M1264 746L1280 730M640 760L656 744M1264 760L1280 744M640 774L656 758M1264 774L1280 758M640 788L656 772M1264 788L1280 772M640 802L656 786M1264 802L1280 786M640 816L656 800M1264 816L1280 800M640 830L656 814M1264 830L1280 814M640 844L656 828M1264 844L1280 828M640 858L656 842M1264 858L1280 842M640 872L656 856M1264 872L1280 856M640 886L656 870M1264 886L1280 870M640 900L656 884M1264 900L1280 884M644 656L660 640M658 656L674 640M672 656L688 640M686 656L702 640M700 656L716 640M714 656L730 640M728 656L744 640M742 656L758 640M756 656L772 640M770 656L786 640M784 656L800 640M798 656L814 640M812 656L828 640M826 656L842 640M840 656L856 640M854 656L870 640M868 656L884 640M882 656L898 640M896 656L912 640M910 656L926 640M924 656L940 640M938 656L954 640M952 656L968 640M966 656L982 640M980 656L996 640M994 656L1010 640M1008 656L1024 640M1022 656L1038 640M1036 656L1052 640M1050 656L1066 640M1064 656L1080 640M1078 656L1094 640M1092 656L1108 640M1106 656L1122 640M1120 656L1136 640M1134 656L1150 640M1148 656L1164 640M1162 656L1178 640M1176 656L1192 640M1190 656L1206 640M1204 656L1220 640M1218 656L1234 640M1232 656L1248 640M1246 656L1262 640M1260 656L1276 640"/>
+    <!-- lampy pod stropem. Hala nie ma logo Simon Lab (decyzja właściciela z 2026-11-29): to fabryka partnera, nie nasza -->
+    <path class="ln-d" d="M800 656V680M1150 656V680"/>
+    <path class="sh f-200" d="M784 694L792 680H808L816 694ZM1134 694L1142 680H1158L1166 694Z"/>
+
+    <!-- niezbudowany ząb dachu i odcinek ściany (zawsze przerywane) -->
+    <path class="f-50" d="M634 644V636L804 551V644Z"/>
+    <path class="ln" d="M747 640H802"/>
+    <path class="ln dash" d="M640 640L800 560V640M640 640H749"/>
+    <path class="f-50" d="M633 907V643H749V907Z"/>
+    <path class="f-100" d="M749 642V670H733V700H749V730H733V760H749V790H733V820H749V850H733V880H749V900H751V642Z"/>
+    <path class="ln" d="M749 640V670H733V700H749V730H733V760H749V790H733V820H749V850H733V880H749V900"/>
+    <path class="ln dash" d="M640 900V643"/>
+
+    <!-- linia gruntu (w obrębie szerokiego kadru x=140..1810) -->
+    <path class="ln" d="M145 900H1805"/>
+
+    <!-- ===== żuraw wieżowy (wieża i wysięgnik stałe, wózek i hak ruchome) ===== -->
+    <g>
+      <rect class="sh f-g400" x="450" y="888" width="72" height="12" rx="3"/>
+      <path class="ln-d s-g600" d="M470 888L502 858L470 828L502 798L470 768L502 738L470 708L502 678L470 648L502 618L470 588L502 558L470 528L502 498L470 468L502 438L470 408L502 378L470 348"/>
+      <path class="ln-d s-g600" d="M502 346L532 326L562 346L592 326L622 346L652 326L682 346L712 326L742 346L772 326L802 346L832 326L862 346L892 326L922 346L952 326L982 346L1012 326L1042 346L1072 326L1102 346L1132 326L1162 346L1192 326L1222 346L1252 326L1282 346L1312 326L1330 346M390 346L417 326L444 346L470 326"/>
+      <path class="ln" d="M470 888V326L486 276L502 326V888M390 326H1330M390 346H1330"/>
+      <path class="ln-d" d="M486 276L1060 326M486 276L396 326"/>
+      <rect class="sh f-g400" x="394" y="346" width="46" height="36" rx="3"/>
+      <rect class="sh f-200" x="504" y="348" width="40" height="32" rx="4"/>
+    </g>
+
+    <!-- ruchomy wózek, lina (skalowana w Y) i hak -->
+    <g transform="translate(760 346)">
+      <g class="crane-trolley">
+        <rect class="sh f-g400" x="-14" y="0" width="28" height="10" rx="2"/>
+        <g transform="translate(0 10)">
+          <g class="crane-pendulum">
+            <line class="ln-d crane-cable" x1="0" y1="0" x2="0" y2="100" vector-effect="non-scaling-stroke"/>
+            <g class="crane-hook">
+              <circle class="sh f-g400" cx="0" cy="0" r="6"/>
+              <path class="ln" d="M0 6V16A8 8 0 1 1 -8 24"/>
+              <g class="crane-slings">
+                <path class="ln-d" d="M0 14L-44 34M0 14L44 34"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- ===== rusztowanie ===== -->
+    <g>
+      <path class="ln s-g600" d="M600 900V536M690 900V536M780 900V536M594 840H786M594 680H786"/>
+      <path class="ln-d s-g600" d="M600 900L690 840M690 900L780 840M600 840L690 772M690 840L780 772M600 680L690 600M690 680L780 600"/>
+      <rect class="sh f-g200" x="590" y="772" width="200" height="10" rx="2"/>
+      <rect class="sh f-g200" x="590" y="560" width="200" height="10" rx="2"/>
+      <path class="ln s-g600" d="M590 536H790"/>
+      <rect class="sh f-g400" x="588" y="892" width="24" height="8" rx="2"/>
+      <rect class="sh f-g400" x="678" y="892" width="24" height="8" rx="2"/>
+      <rect class="sh f-g400" x="768" y="892" width="24" height="8" rx="2"/>
+    </g>
+
+    <!-- ===== plan środkowy: wszystko, co przechodzi przez plac (za pierwszym planem) ===== -->
+
+    <!-- pierwsza skrzynia (oś wahadła w (870,356) jak hak w kroku 3) -->
+    <g transform="translate(870 356)" data-until="9">
+      <g class="crate-a-swing">
+        <g class="crate-a-pos">
+          <g class="crate-a-tilt">
+            <rect class="sh f-g200" x="-48" y="-26" width="96" height="62" rx="3"/>
+            <path class="ln-d" d="M-48 -6H48M-48 14H48"/>
+            <path class="ln-d s-g600" d="M-36 36L36 -26"/>
+            <rect class="sh f-g100" x="-48" y="-26" width="12" height="62" rx="2"/>
+            <rect class="sh f-g100" x="36" y="-26" width="12" height="62" rx="2"/>
+            <path class="sh f-paper" d="M-12 -11H6L13 -4V21H-12Z"/>
+            <path class="ln-d" d="M6 -11V-4H13M-7 1H7M-7 8H7M-7 15H3"/>
+            <g transform="translate(-48 -26)">
+              <g class="crate-lid">
+                <rect class="sh f-g100" x="-2" y="-10" width="100" height="10" rx="2"/>
+                <circle class="sh f-g400" cx="2" cy="-2" r="3"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- nowa skrzynia (wnoszona przez N1 i N2 w kroku 11, identyczna ze skrzynią A) -->
+    <g class="crate-b" data-step="11">
+      <g class="crate-b-x">
+        <g class="crate-b-y">
+          <g class="crate-b-bob">
+            <rect class="sh f-g200" x="-48" y="-26" width="96" height="62" rx="3"/>
+            <path class="ln-d" d="M-48 -6H48M-48 14H48"/>
+            <path class="ln-d s-g600" d="M-36 36L36 -26"/>
+            <rect class="sh f-g100" x="-48" y="-26" width="12" height="62" rx="2"/>
+            <rect class="sh f-g100" x="36" y="-26" width="12" height="62" rx="2"/>
+            <path class="sh f-paper" d="M-12 -11H6L13 -4V21H-12Z"/>
+            <path class="ln-d" d="M6 -11V-4H13M-7 1H7M-7 8H7M-7 15H3"/>
+            <g transform="translate(-48 -26)">
+              <rect class="sh f-g100" x="-2" y="-10" width="100" height="10" rx="2"/>
+              <circle class="sh f-g400" cx="2" cy="-2" r="3"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- jedenaście dokumentów ze skrzyni (d1: ląduje na rusztowaniu i zsuwa się w kroku 5; d2 opiera się o mur; d5 o skrzynię; d12 osobno na tablicy BETA) -->
+    <g class="docs-group" data-until="9">
+      <g transform="translate(965 860)">
+        <g class="doc-wrap doc-scaff" style="--di:0;--sx:-329px;--sy:-104px;--sr:-66deg;--px:-23px;--py:24px;--pr:-58deg;--sd:.14s;--peak:-190px"><g class="doc-arc"><g data-part="doc" data-x="0" data-y="0" data-k=".75" class="f-paper"></g></g></g>
+        <g class="doc-wrap" style="--di:1;--sx:-201px;--sy:14px;--sr:-18deg;--px:3px;--py:26px;--pr:34deg;--sd:.26s;--peak:-140px"><g class="doc-arc"><g data-part="doc" data-x="0" data-y="0" data-k=".75" class="f-100"></g></g></g>
+        <g class="doc-wrap" style="--di:2;--sx:-173px;--sy:28px;--sr:68deg;--px:31px;--py:27px;--pr:-24deg;--sd:.38s;--peak:-115px"><g class="doc-arc"><g data-part="doc" data-x="0" data-y="0" data-k=".75" class="f-paper"></g></g></g>
+        <g class="doc-wrap" style="--di:3;--sx:-109px;--sy:26px;--sr:-54deg;--px:59px;--py:24px;--pr:62deg;--sd:.54s;--peak:-165px"><g class="doc-arc"><g data-part="doc" data-x="0" data-y="0" data-k=".75" class="f-200"></g></g></g>
+        <g class="doc-wrap" style="--di:4;--sx:53px;--sy:12px;--sr:22deg;--px:-11px;--py:4px;--pr:46deg;--sd:.78s;--peak:-130px"><g class="doc-arc"><g data-part="doc" data-x="0" data-y="0" data-k=".75" class="f-paper"></g></g></g>
+        <g class="doc-wrap" style="--di:5;--sx:-33px;--sy:28px;--sr:73deg;--px:15px;--py:6px;--pr:-68deg;--sd:.70s;--peak:-150px"><g class="doc-arc"><g data-part="doc" data-x="0" data-y="0" data-k=".75" class="f-100"></g></g></g>
+        <g class="doc-wrap" style="--di:6;--sx:9px;--sy:22px;--sr:-36deg;--px:43px;--py:4px;--pr:21deg;--sd:.84s;--peak:-175px"><g class="doc-arc"><g data-part="doc" data-x="0" data-y="0" data-k=".75" class="f-paper"></g></g></g>
+        <g class="doc-wrap" style="--di:7;--sx:97px;--sy:29px;--sr:-71deg;--px:65px;--py:10px;--pr:-44deg;--sd:.62s;--peak:-125px"><g class="doc-arc"><g data-part="doc" data-x="0" data-y="0" data-k=".75" class="f-200"></g></g></g>
+        <g class="doc-wrap" style="--di:8;--sx:131px;--sy:18px;--sr:44deg;--px:3px;--py:-15px;--pr:-19deg;--sd:.50s;--peak:-160px"><g class="doc-arc"><g data-part="doc" data-x="0" data-y="0" data-k=".75" class="f-paper"></g></g></g>
+        <g class="doc-wrap" style="--di:9;--sx:243px;--sy:28px;--sr:-62deg;--px:33px;--py:-16px;--pr:52deg;--sd:.28s;--peak:-145px"><g class="doc-arc"><g data-part="doc" data-x="0" data-y="0" data-k=".75" class="f-100"></g></g></g>
+        <g class="doc-wrap" style="--di:10;--sx:303px;--sy:22px;--sr:51deg;--px:19px;--py:-34px;--pr:-12deg;--sd:.16s;--peak:-170px"><g class="doc-arc"><g data-part="doc" data-x="0" data-y="0" data-k=".75" class="f-paper"></g></g></g>
+      </g>
+    </g>
+
+    <!-- pierwsza ekipa robotów: W1 (rusztowanie -> lewa miotła) i W2 (hala -> prawa miotła) -->
+    <g class="w1-pos" data-until="9">
+      <g class="w1-tilt">
+        <g class="w1-bob">
+          <g data-part="robot-stand" data-x="0" data-y="0" data-k=".5" class="rb-w1" data-states="mood-content|4:mood-discontent|5:mood-neutral|8:mood-discontent"></g>
+          <g class="w1-wrench" data-until="5">
+            <g data-part="ic-wrench" data-x="38" data-y="-72" data-k=".35"></g>
+          </g>
+          <g class="w1-broom" data-step="5">
+            <g transform="translate(24 -68)">
+              <g class="broom-wag-r">
+                <line class="ln" x1="-10" y1="-34" x2="18" y2="48"/>
+                <path class="sh f-g400" d="M6 46L28 38L32 46L10 54Z"/>
+                <path class="sh f-200" d="M8 52L30 44L42 66L4 70Z"/>
+                <path class="ln-d" d="M14 53L16 69M22 50L27 68M29 47L36 66"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <g class="w2-pos" data-until="9">
+      <g class="w2-tilt">
+        <g class="w2-bob">
+          <g data-part="robot-stand" data-x="0" data-y="0" data-k=".5" class="rb-w2" data-states="pose-carry mood-content|4:pose-carry mood-discontent|5:mood-neutral|8:mood-discontent"></g>
+          <g class="w2-doc" data-until="5">
+            <g data-part="doc" data-x="0" data-y="-93" data-k=".35" class="f-paper"></g>
+          </g>
+          <g class="w2-broom" data-step="5">
+            <g transform="translate(-24 -68) scale(-1 1)">
+              <g class="broom-wag-l">
+                <line class="ln" x1="-10" y1="-34" x2="18" y2="48"/>
+                <path class="sh f-g400" d="M6 46L28 38L32 46L10 54Z"/>
+                <path class="sh f-200" d="M8 52L30 44L42 66L4 70Z"/>
+                <path class="ln-d" d="M14 53L16 69M22 50L27 68M29 47L36 66"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- następna ekipa robotów: N1 i N2 (wchodzą w kroku 11 za pierwszym planem, zajmują miejsca W1 i W2 w kroku 12) -->
+    <g class="n1-pos" data-step="11">
+      <g class="n1-tilt">
+        <g class="n1-bob">
+          <g data-part="robot-stand" data-x="0" data-y="0" data-k=".5" class="rb-n1" data-states="pose-carry mood-content|12:mood-content"></g>
+          <g class="n1-wrench" data-step="12">
+            <g data-part="ic-wrench" data-x="38" data-y="-72" data-k=".35"></g>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <g class="n2-pos" data-step="11">
+      <g class="n2-tilt">
+        <g class="n2-bob">
+          <g data-part="robot-stand" data-x="0" data-y="0" data-k=".5" class="rb-n2 pose-carry mood-content"></g>
+          <g class="n2-doc" data-step="12">
+            <g data-part="doc" data-x="0" data-y="-93" data-k=".35" class="f-paper"></g>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- mały spychacz z robotem w kabinie (krok 8: przejazd od prawej do lewej za pierwszym planem) -->
+    <g class="dozer-pos" data-step="8" data-until="9">
+      <g class="dozer-chug">
+        <path class="sh f-g400" d="M-84 -32L-14 -24V-12L-84 -20Z"/>
+        <path class="sh f-300" d="M-86 -72C-108 -56 -112 -24 -112 -2H-92C-90 -24 -86 -48 -72 -66Z"/>
+        <path class="ln-d" d="M-98 -44L-82 -42M-102 -20L-86 -18"/>
+        <path class="sh f-g600" d="M-48 -86V-114L-38 -122L-34 -116L-40 -111V-86Z"/>
+        <path class="sh f-400" d="M-66 -32V-78Q-66 -86 -58 -86H-6V-32Z"/>
+        <path class="ln-d" d="M-54 -72H-20M-54 -62H-20M-54 -52H-20"/>
+        <rect class="f-100" x="-2" y="-136" width="66" height="56" rx="4"/>
+        <rect class="sh f-300" x="-6" y="-82" width="76" height="50" rx="6"/>
+        <g transform="translate(30 -84) scale(.5)">
+          <rect class="sh f-300" x="-28" y="-14" width="56" height="22" rx="8"/>
+          <path class="ln" d="M0 -64V-80"/>
+          <circle class="sh f-400" cx="0" cy="-85" r="5"/>
+          <circle class="sh f-400" cx="-35" cy="-34" r="8"/>
+          <circle class="sh f-400" cx="35" cy="-34" r="8"/>
+          <rect class="sh f-200" x="-34" y="-64" width="68" height="60" rx="14"/>
+          <rect class="sh f-700" x="-26" y="-51" width="52" height="34" rx="10"/>
+          <path class="f-paper" d="M-20 -35C-19 -45 -7 -45 -6 -35C-8 -40 -18 -40 -20 -35Z"/>
+          <path class="f-paper" d="M6 -35C8 -45 19 -45 20 -35C18 -40 8 -40 6 -35Z"/>
+          <path class="ln s-paper" d="M-10 -29C-5 -21 5 -21 10 -29"/>
+        </g>
+        <path class="ln" d="M-6 -82V-138H66V-82"/>
+        <rect class="sh f-500" x="-14" y="-146" width="88" height="10" rx="4"/>
+        <rect class="sh f-g600" x="-64" y="-36" width="136" height="36" rx="18"/>
+        <rect class="sh f-g200" x="-52" y="-28" width="112" height="20" rx="10"/>
+        <g transform="translate(-40 -18)"><g class="dz-wheel"><circle class="sh f-g400" r="8"/><path class="ln-d" d="M-5 0H5M0 -5V5"/></g></g>
+        <g transform="translate(-12 -18)"><g class="dz-wheel"><circle class="sh f-g400" r="8"/><path class="ln-d" d="M-5 0H5M0 -5V5"/></g></g>
+        <g transform="translate(16 -18)"><g class="dz-wheel"><circle class="sh f-g400" r="8"/><path class="ln-d" d="M-5 0H5M0 -5V5"/></g></g>
+        <g transform="translate(44 -18)"><g class="dz-wheel"><circle class="sh f-g400" r="8"/><path class="ln-d" d="M-5 0H5M0 -5V5"/></g></g>
+        <path class="ln-d s-paper" d="M-42 -36V-32M-20 -36V-32M2 -36V-32M24 -36V-32M46 -36V-32M-42 -4V0M-20 -4V0M2 -4V0M24 -4V0M46 -4V0"/>
+      </g>
+    </g>
+
+    <!-- ===== pierwszy plan (bliżej widza: wszystko, co jedzie i idzie przez plac, przechodzi ZA nim) ===== -->
+
+    <!-- tablica budowy BETA na pierwszym planie z lewej (x=172..366: w szerokim kadrze x=140..1810, poza wąskim x=380..1810) -->
+    <g transform="translate(196 910)">
+      <g class="beta-sign">
+        <path class="ln" d="M0 -64V0M146 -64V0"/>
+        <rect class="sh f-paper" x="-24" y="-132" width="194" height="68" rx="6"/>
+        <text class="lbl-l lbl-b ta-m" x="73" y="-86">BETA</text>
+      </g>
+    </g>
+
+    <!-- dwunasty dokument: ląduje na górnej krawędzi tablicy BETA, spychacz zabiera go razem z tablicą -->
+    <g class="doc-sign-group" data-until="9">
+      <g transform="translate(965 860)">
+        <g class="doc-wrap doc-sign" style="--di:11;--sx:-650px;--sy:-100px;--sr:58deg;--peak:-250px">
+          <g class="doc-arc">
+            <g data-part="doc" data-x="0" data-y="0" data-k=".75" class="f-200"></g>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- stos części na ziemi z prawej (bliżej widza: spychacz i nowa ekipa przechodzą za nimi) -->
+    <g>
+      <circle class="sh f-g200" cx="1364" cy="897" r="16"/>
+      <circle class="sh f-g200" cx="1398" cy="897" r="16"/>
+      <circle class="sh f-g200" cx="1381" cy="868" r="16"/>
+      <circle class="sh f-paper" cx="1364" cy="897" r="6"/>
+      <circle class="sh f-paper" cx="1398" cy="897" r="6"/>
+      <circle class="sh f-paper" cx="1381" cy="868" r="6"/>
+      <g transform="translate(1456 914) rotate(-10)">
+        <rect class="sh f-200" x="-26" y="-88" width="52" height="86"/>
+        <path class="ln-d" d="M0 -88V-2M-26 -45H26"/>
+      </g>
+    </g>
+
+    <!-- biurko i obie osoby na pierwszym planie z prawej (oś pochylenia siedzącej osoby na linii blatu) -->
+    <g transform="translate(1580 860)">
+      <g class="seated-lean">
+        <g data-part="human-sit" data-x="0" data-y="62" data-k=".5" class="tint-1 seated-eng" data-states="pose-type mood-content|4:pose-shrug mood-discontent|5:pose-type mood-neutral|9:pose-think mood-discontent|10:pose-type mood-neutral|12:pose-type mood-content"></g>
+      </g>
+    </g>
+    <g data-part="desk" data-x="1580" data-y="922" data-k=".5"></g>
+    <g data-part="human-stand" data-x="1730" data-y="922" data-k=".5" class="hair-b acc-helmet tint-2" data-states="pose-idle mood-content|4:pose-think mood-neutral|5:pose-idle mood-neutral|9:pose-shrug mood-discontent|10:pose-idle mood-neutral|12:pose-idle mood-content"></g>
+  </svg>
+
+  <style>
+    @keyframes beta-swing {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(16deg); }
+      75% { transform: rotate(-16deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes beta-doc-hop {
+      0% { transform: translateY(0px); }
+      42% { transform: translateY(var(--peak, -140px)); }
+      100% { transform: translateY(0px); }
+    }
+    @keyframes beta-sweep-r {
+      0% { transform: rotate(-16deg); }
+      100% { transform: rotate(16deg); }
+    }
+    @keyframes beta-sweep-l {
+      0% { transform: rotate(16deg); }
+      100% { transform: rotate(-16deg); }
+    }
+    @keyframes beta-walk-bob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes beta-stride-l {
+      0%, 100% { transform: rotate(1deg); }
+      25% { transform: rotate(18deg); }
+      75% { transform: rotate(-14deg); }
+    }
+    @keyframes beta-stride-r {
+      0%, 100% { transform: rotate(-1deg); }
+      25% { transform: rotate(-14deg); }
+      75% { transform: rotate(18deg); }
+    }
+    @keyframes beta-knee-l {
+      0%, 100% { transform: translate(0px, 54px) rotate(0deg); }
+      25% { transform: translate(0px, 54px) rotate(-6deg); }
+      75% { transform: translate(0px, 54px) rotate(22deg); }
+    }
+    @keyframes beta-knee-r {
+      0%, 100% { transform: translate(0px, 54px) rotate(0deg); }
+      25% { transform: translate(0px, 54px) rotate(22deg); }
+      75% { transform: translate(0px, 54px) rotate(-6deg); }
+    }
+    @keyframes beta-arm-l {
+      0%, 100% { transform: rotate(4deg); }
+      25% { transform: rotate(-16deg); }
+      75% { transform: rotate(18deg); }
+    }
+    @keyframes beta-arm-r {
+      0%, 100% { transform: rotate(-4deg); }
+      25% { transform: rotate(18deg); }
+      75% { transform: rotate(-16deg); }
+    }
+    @keyframes beta-lean-type {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      15%, 84% { transform: translate(-5px, -1px) rotate(-6.5deg); }
+    }
+    @keyframes beta-head-type {
+      0%, 100% { transform: rotate(-4deg); }
+      16%, 82% { transform: rotate(-11deg); }
+    }
+    @keyframes beta-type-sl {
+      0%, 100% { transform: rotate(-4.5deg); }
+      45% { transform: rotate(6deg); }
+    }
+    @keyframes beta-type-sr {
+      0%, 100% { transform: rotate(12.9deg); }
+      55% { transform: rotate(2deg); }
+    }
+    @keyframes beta-type-el {
+      0%, 100% { transform: translate(0px, 34px) rotate(-22deg); }
+      45% { transform: translate(0px, 34px) rotate(-68deg); }
+    }
+    @keyframes beta-type-er {
+      0%, 100% { transform: translate(0px, 34px) rotate(34deg); }
+      55% { transform: translate(0px, 34px) rotate(80deg); }
+    }
+    @keyframes beta-wheel {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(-360deg); }
+    }
+    @keyframes beta-chug {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
+    }
+    @keyframes beta-n1-route {
+      0% { transform: translate(945px, 900px); }
+      38% { transform: translate(395px, 900px); }
+      48% { transform: translate(395px, 900px); }
+      78% { transform: translate(690px, 900px); }
+      100% { transform: translate(690px, 772px); }
+    }
+
+    /* pauza zatrzymuje animacje w locie */
+    :scope.paused * { animation-play-state: paused !important; }
+
+    /* ===== pisanie na klawiaturze przed każdą nową akcją (ok. 0,8 s: pochylenie, przedramiona, dłonie) ===== */
+    /* krok 0: zaczyna pisać po krótkiej pauzie (0,75 s), przed ruchem żurawia w kroku 1 */
+    :scope.playing:not(.st-1) .seated-lean { animation: beta-lean-type 800ms ease-in-out 750ms 1 both; }
+    :scope.playing:not(.st-1) .seated-eng.pose-type .j-hd { animation: beta-head-type 800ms ease-in-out 750ms 1 both; }
+    :scope.playing:not(.st-1) .seated-eng.pose-type .j-sl { animation: beta-type-sl 160ms ease-in-out 750ms 5 both; }
+    :scope.playing:not(.st-1) .seated-eng.pose-type .j-sr { animation: beta-type-sr 160ms ease-in-out 830ms 5 both; }
+    :scope.playing:not(.st-1) .seated-eng.pose-type .j-el { animation: beta-type-el 160ms ease-in-out 750ms 5 both; }
+    :scope.playing:not(.st-1) .seated-eng.pose-type .j-er { animation: beta-type-er 160ms ease-in-out 830ms 5 both; }
+
+    /* kroki 3, 5, 7, 10: pisze od razu przez ok. 0,8 s przed kolejną akcją */
+    :scope.playing:is(.st-3:not(.st-4), .st-5:not(.st-6), .st-7:not(.st-8), .st-10:not(.st-11)) .seated-lean {
+      animation: beta-lean-type 800ms ease-in-out 1 both;
+    }
+    :scope.playing:is(.st-3:not(.st-4), .st-5:not(.st-6), .st-7:not(.st-8), .st-10:not(.st-11)) .seated-eng.pose-type .j-hd {
+      animation: beta-head-type 800ms ease-in-out 1 both;
+    }
+    :scope.playing:is(.st-3:not(.st-4), .st-5:not(.st-6), .st-7:not(.st-8), .st-10:not(.st-11)) .seated-eng.pose-type .j-sl {
+      animation: beta-type-sl 160ms ease-in-out 5 both;
+    }
+    :scope.playing:is(.st-3:not(.st-4), .st-5:not(.st-6), .st-7:not(.st-8), .st-10:not(.st-11)) .seated-eng.pose-type .j-sr {
+      animation: beta-type-sr 160ms ease-in-out 80ms 5 both;
+    }
+    :scope.playing:is(.st-3:not(.st-4), .st-5:not(.st-6), .st-7:not(.st-8), .st-10:not(.st-11)) .seated-eng.pose-type .j-el {
+      animation: beta-type-el 160ms ease-in-out 5 both;
+    }
+    :scope.playing:is(.st-3:not(.st-4), .st-5:not(.st-6), .st-7:not(.st-8), .st-10:not(.st-11)) .seated-eng.pose-type .j-er {
+      animation: beta-type-er 160ms ease-in-out 80ms 5 both;
+    }
+
+    /* ===== żuraw: wózek, lina, hak, zawiesia, wahadło ===== */
+    .crane-trolley { transform: translateX(0px); transition: transform 1.2s var(--ease); }
+    .crane-cable { transform: scaleY(.9); transition: transform 1.2s var(--ease); }
+    .crane-hook { transform: translateY(90px); transition: transform 1.2s var(--ease); }
+    .crane-slings { opacity: 0; transition: opacity 220ms var(--ease); }
+    .crane-pendulum { transform: rotate(0deg); transition: transform 350ms var(--ease); }
+
+    :scope.st-1 .crane-trolley { transform: translateX(250px); transition: transform 1.2s var(--ease); }
+    :scope.st-1 .crane-cable { transform: scaleY(4.38); transition: transform 1.2s var(--ease); }
+    :scope.st-1 .crane-hook { transform: translateY(438px); transition: transform 1.2s var(--ease); }
+    :scope.st-1 .crane-slings { opacity: 1; transition: opacity 220ms var(--ease) 920ms; }
+
+    :scope.st-2 .crane-trolley { transform: translateX(110px); transition: transform 2s var(--ease); }
+    :scope.st-2 .crane-cable { transform: scaleY(.44); transition: transform 2s var(--ease); }
+    :scope.st-2 .crane-hook { transform: translateY(44px); transition: transform 2s var(--ease); }
+
+    :scope.playing.st-3:not(.st-4) .crane-pendulum { animation: beta-swing 680ms ease-in-out infinite; }
+
+    :scope.st-4 .crane-slings { opacity: 0; transition: opacity 100ms linear; }
+
+    :scope.st-12 .crane-trolley { transform: translateX(0px); transition: transform 1.6s var(--ease); }
+    :scope.st-12 .crane-cable { transform: scaleY(.9); transition: transform 1.6s var(--ease); }
+    :scope.st-12 .crane-hook { transform: translateY(90px); transition: transform 1.6s var(--ease); }
+
+    /* ===== skrzynia A ===== */
+    .crate-a-swing { transform: rotate(0deg); transition: transform 350ms var(--ease); }
+    .crate-a-pos { transform: translate(140px, 508px); transition: transform 2s var(--ease); }
+    .crate-a-tilt { transform: rotate(0deg); transition: transform 220ms var(--ease); }
+    .crate-lid { transform: rotate(0deg); transition: transform 260ms var(--ease); }
+
+    :scope.st-2 .crate-a-pos { transform: translate(0px, 114px); transition: transform 2s var(--ease); }
+    :scope.playing.st-3:not(.st-4) .crate-a-swing { animation: beta-swing 680ms ease-in-out infinite; }
+
+    :scope.st-4 .crate-a-pos {
+      transform: translate(95px, 500px);
+      transition: transform 450ms cubic-bezier(.55, 0, 1, .6);
+    }
+    :scope.st-4 .crate-a-tilt { transform: rotate(-7deg); transition: transform 150ms var(--ease) 410ms; }
+    :scope.st-4 .crate-lid { transform: rotate(-126deg); transition: transform 260ms cubic-bezier(.2, 1.3, .4, 1) 430ms; }
+
+    :scope.st-8 .crate-a-pos {
+      transform: translate(-1297px, 500px);
+      transition: transform 2.04s linear 1.36s;
+    }
+    :scope.st-8 .crate-a-tilt { transform: rotate(-32deg); transition: transform 240ms var(--ease) 1.36s; }
+
+    /* ===== skrzynia B (krok 11 -> 12) ===== */
+    .crate-b { transition: opacity 100ms linear; }
+    .crate-b-x { transform: translateX(2060px); transition: transform 1.95s ease-out; }
+    .crate-b-y { transform: translateY(822px); transition: transform 400ms var(--ease) 1.95s; }
+    :scope.st-11 .crate-b-x { transform: translateX(1010px); }
+    :scope.st-11 .crate-b-y { transform: translateY(864px); }
+    :scope.playing.st-11:not(.st-12) .crate-b-bob { animation: beta-walk-bob 325ms ease-in-out 6 both; }
+
+    /* ===== 12 dokumentów (11 na placu + 1 na tablicy BETA) ===== */
+    .docs-group { transform: translateX(0px); transition: opacity 100ms linear; }
+    .doc-sign-group { transform: translate(0px, 0px); transition: opacity 100ms linear; }
+    .doc-wrap {
+      opacity: 0;
+      transform: translate(0px, 0px) rotate(0deg) scale(.35);
+      transition: opacity 120ms linear, transform 560ms cubic-bezier(.22, .85, .36, 1);
+    }
+    :scope.st-4 .doc-wrap {
+      opacity: 1;
+      transform: translate(var(--sx), var(--sy)) rotate(var(--sr)) scale(1);
+      transition:
+        opacity 100ms linear calc(420ms + var(--di) * 26ms),
+        transform 580ms cubic-bezier(.22, .85, .36, 1) calc(420ms + var(--di) * 26ms);
+    }
+    :scope.st-4 .doc-sign {
+      transition:
+        opacity 100ms linear 500ms,
+        transform 660ms cubic-bezier(.22, .85, .36, 1) 500ms;
+    }
+    :scope.playing.st-4:not(.st-5) .doc-arc {
+      animation: beta-doc-hop 580ms cubic-bezier(.25, .6, .45, 1) calc(420ms + var(--di) * 26ms) 1 both;
+    }
+    :scope.playing.st-4:not(.st-5) .doc-sign .doc-arc {
+      animation: beta-doc-hop 660ms cubic-bezier(.25, .6, .45, 1) 500ms 1 both;
+    }
+
+    /* dokument na rusztowaniu zsuwa się na ziemię, gdy W1 schodzi (krok 5) */
+    :scope.st-5 .doc-scaff {
+      opacity: 1;
+      transform: translate(-217px, 24px) rotate(48deg) scale(1);
+      transition: transform 600ms cubic-bezier(.55, 0, 1, .6) 350ms;
+    }
+
+    /* zamiatanie w stertę (11 dokumentów na ziemi; d12 zostaje na tablicy BETA aż do spychacza) */
+    :scope.st-6 .docs-group .doc-wrap {
+      opacity: 1;
+      transform: translate(var(--px), var(--py)) rotate(var(--pr)) scale(1);
+      transition: transform 1.15s ease-out var(--sd);
+    }
+
+    /* spychacz wywozi stertę i zrzuca dokument z tablicy BETA */
+    :scope.st-8 .docs-group {
+      transform: translateX(-1419px);
+      transition: transform 2.08s linear 1.32s;
+    }
+    :scope.st-8 .doc-sign-group {
+      transform: translate(-760px, 115px);
+      transition: transform 1.10s linear 2.30s;
+    }
+    :scope.st-8 .doc-sign {
+      transform: translate(-650px, -100px) rotate(-140deg) scale(1);
+      transition: transform 420ms ease-in 2.30s;
+    }
+
+    /* ===== tablica BETA ===== */
+    .beta-sign { transform: none; transition: transform 300ms var(--ease); }
+    :scope.st-8 .beta-sign {
+      transform: skewX(36deg) scaleY(.24);
+      transition: transform 300ms cubic-bezier(.55, 0, 1, .6) 2.30s;
+    }
+    :scope.st-12 .beta-sign {
+      transform: none;
+      transition: transform 280ms cubic-bezier(.2, 1.25, .4, 1) 720ms;
+    }
+
+    /* ===== roboty W1 i W2 ===== */
+    .w1-pos { transform: translate(690px, 772px); transition: transform 1.5s var(--ease), opacity 100ms linear; }
+    .w1-tilt { transform: rotate(0deg); transition: transform 220ms var(--ease); }
+    .w1-wrench { transition: opacity 250ms var(--ease); }
+    .w1-broom { transition: opacity 250ms var(--ease) 300ms; }
+
+    :scope.st-5 .w1-pos { transform: translate(720px, 900px); transition: transform 1.5s var(--ease); }
+    :scope.st-6 .w1-pos { transform: translate(870px, 900px); transition: transform 2s ease-in-out; }
+    :scope.st-8 .w1-pos { transform: translate(-454px, 900px); transition: transform 1.94s linear 1.46s; }
+    :scope.st-8 .w1-tilt { transform: rotate(-26deg); transition: transform 220ms var(--ease) 1.46s; }
+
+    :scope.playing.st-5:not(.st-6) .w1-bob { animation: beta-walk-bob 375ms ease-in-out 4 both; }
+    :scope.playing.st-5:not(.st-6) .rb-w1 .j-hl { animation: beta-stride-l 750ms ease-in-out 2 both; }
+    :scope.playing.st-5:not(.st-6) .rb-w1 .j-hr { animation: beta-stride-r 750ms ease-in-out 2 both; }
+    :scope.playing.st-5:not(.st-6) .rb-w1 .j-kl { animation: beta-knee-l 750ms ease-in-out 2 both; }
+    :scope.playing.st-5:not(.st-6) .rb-w1 .j-kr { animation: beta-knee-r 750ms ease-in-out 2 both; }
+
+    :scope.playing.st-6:not(.st-7) .w1-bob { animation: beta-walk-bob 333ms ease-in-out 6 both; }
+    :scope.playing.st-6:not(.st-7) .rb-w1 .j-hl { animation: beta-stride-l 666ms ease-in-out 3 both; }
+    :scope.playing.st-6:not(.st-7) .rb-w1 .j-hr { animation: beta-stride-r 666ms ease-in-out 3 both; }
+    :scope.playing.st-6:not(.st-7) .rb-w1 .j-kl { animation: beta-knee-l 666ms ease-in-out 3 both; }
+    :scope.playing.st-6:not(.st-7) .rb-w1 .j-kr { animation: beta-knee-r 666ms ease-in-out 3 both; }
+    :scope.playing.st-6:not(.st-7) .broom-wag-r { animation: beta-sweep-r 360ms ease-in-out 6 alternate both; }
+
+    .w2-pos { transform: translate(1165px, 888px); transition: transform 1.5s var(--ease), opacity 100ms linear; }
+    .w2-tilt { transform: rotate(0deg); transition: transform 220ms var(--ease); }
+    .w2-doc { transition: opacity 250ms var(--ease); }
+    .w2-broom { transition: opacity 250ms var(--ease) 300ms; }
+
+    :scope.st-5 .w2-pos { transform: translate(1320px, 900px); transition: transform 1.5s var(--ease); }
+    :scope.st-6 .w2-pos { transform: translate(1105px, 900px); transition: transform 2s ease-in-out; }
+    :scope.st-8 .w2-pos { transform: translate(-403px, 900px); transition: transform 2.21s linear 1.19s; }
+    :scope.st-8 .w2-tilt { transform: rotate(-20deg); transition: transform 220ms var(--ease) 1.19s; }
+
+    :scope.playing.st-5:not(.st-6) .w2-bob { animation: beta-walk-bob 375ms ease-in-out 4 both; }
+    :scope.playing.st-5:not(.st-6) .rb-w2 .j-hl { animation: beta-stride-l 750ms ease-in-out 2 both; }
+    :scope.playing.st-5:not(.st-6) .rb-w2 .j-hr { animation: beta-stride-r 750ms ease-in-out 2 both; }
+    :scope.playing.st-5:not(.st-6) .rb-w2 .j-kl { animation: beta-knee-l 750ms ease-in-out 2 both; }
+    :scope.playing.st-5:not(.st-6) .rb-w2 .j-kr { animation: beta-knee-r 750ms ease-in-out 2 both; }
+
+    :scope.playing.st-6:not(.st-7) .w2-bob { animation: beta-walk-bob 333ms ease-in-out 6 both; }
+    :scope.playing.st-6:not(.st-7) .rb-w2 .j-hl { animation: beta-stride-l 666ms ease-in-out 3 both; }
+    :scope.playing.st-6:not(.st-7) .rb-w2 .j-hr { animation: beta-stride-r 666ms ease-in-out 3 both; }
+    :scope.playing.st-6:not(.st-7) .rb-w2 .j-kl { animation: beta-knee-l 666ms ease-in-out 3 both; }
+    :scope.playing.st-6:not(.st-7) .rb-w2 .j-kr { animation: beta-knee-r 666ms ease-in-out 3 both; }
+    :scope.playing.st-6:not(.st-7) .broom-wag-l { animation: beta-sweep-l 360ms ease-in-out 6 alternate both; }
+
+    /* ===== nowa ekipa N1 i N2 (krok 11: idą równo w krok ze skrzynią B; krok 12: idą na miejsca i stają) ===== */
+    .n1-pos { transform: translate(1995px, 900px); transition: transform 1.95s ease-out, opacity 100ms linear; }
+    .n1-tilt { transform: rotate(0deg); }
+    .n1-wrench { transition: opacity 220ms var(--ease) 1.5s; }
+    :scope.st-11 .n1-pos { transform: translate(945px, 900px); transition: transform 1.95s ease-out, opacity 100ms linear; }
+    :scope.playing.st-11:not(.st-12) .n1-bob { animation: beta-walk-bob 325ms ease-in-out 6 both; }
+    :scope.playing.st-11:not(.st-12) .rb-n1 .j-hl { animation: beta-stride-l 650ms ease-in-out 3 both; }
+    :scope.playing.st-11:not(.st-12) .rb-n1 .j-hr { animation: beta-stride-r 650ms ease-in-out 3 both; }
+    :scope.playing.st-11:not(.st-12) .rb-n1 .j-kl { animation: beta-knee-l 650ms ease-in-out 3 both; }
+    :scope.playing.st-11:not(.st-12) .rb-n1 .j-kr { animation: beta-knee-r 650ms ease-in-out 3 both; }
+
+    :scope.st-12 .n1-pos { transform: translate(690px, 772px); transition: none; }
+    :scope.playing.st-12 .n1-pos { animation: beta-n1-route 1.8s ease-in-out 1 both; }
+    :scope.playing.st-12 .n1-bob { animation: beta-walk-bob 300ms ease-in-out 6 both; }
+    :scope.playing.st-12 .rb-n1 .j-hl { animation: beta-stride-l 600ms ease-in-out 3 both; }
+    :scope.playing.st-12 .rb-n1 .j-hr { animation: beta-stride-r 600ms ease-in-out 3 both; }
+    :scope.playing.st-12 .rb-n1 .j-kl { animation: beta-knee-l 600ms ease-in-out 3 both; }
+    :scope.playing.st-12 .rb-n1 .j-kr { animation: beta-knee-r 600ms ease-in-out 3 both; }
+    :scope.playing.st-12 .rb-n1 .j-sl { animation: beta-arm-l 600ms ease-in-out 3 both; }
+    :scope.playing.st-12 .rb-n1 .j-sr { animation: beta-arm-r 600ms ease-in-out 3 both; }
+
+    .n2-pos { transform: translate(2125px, 900px); transition: transform 1.95s ease-out, opacity 100ms linear; }
+    .n2-tilt { transform: rotate(0deg); }
+    .n2-doc { transition: opacity 320ms var(--ease) 800ms; }
+    :scope.st-11 .n2-pos { transform: translate(1075px, 900px); transition: transform 1.95s ease-out, opacity 100ms linear; }
+    :scope.playing.st-11:not(.st-12) .n2-bob { animation: beta-walk-bob 325ms ease-in-out 6 both; }
+    :scope.playing.st-11:not(.st-12) .rb-n2 .j-hl { animation: beta-stride-l 650ms ease-in-out 3 both; }
+    :scope.playing.st-11:not(.st-12) .rb-n2 .j-hr { animation: beta-stride-r 650ms ease-in-out 3 both; }
+    :scope.playing.st-11:not(.st-12) .rb-n2 .j-kl { animation: beta-knee-l 650ms ease-in-out 3 both; }
+    :scope.playing.st-11:not(.st-12) .rb-n2 .j-kr { animation: beta-knee-r 650ms ease-in-out 3 both; }
+
+    :scope.st-12 .n2-pos { transform: translate(1165px, 888px); transition: transform 1.4s ease-out; }
+    :scope.playing.st-12 .n2-bob { animation: beta-walk-bob 350ms ease-in-out 4 both; }
+    :scope.playing.st-12 .rb-n2 .j-hl { animation: beta-stride-l 700ms ease-in-out 2 both; }
+    :scope.playing.st-12 .rb-n2 .j-hr { animation: beta-stride-r 700ms ease-in-out 2 both; }
+    :scope.playing.st-12 .rb-n2 .j-kl { animation: beta-knee-l 700ms ease-in-out 2 both; }
+    :scope.playing.st-12 .rb-n2 .j-kr { animation: beta-knee-r 700ms ease-in-out 2 both; }
+
+    /* ===== spychacz (krok 8) ===== */
+    .dozer-pos { transform: translate(2060px, 900px); transition: opacity 50ms linear; }
+    :scope.st-8 .dozer-pos {
+      transform: translate(-260px, 900px);
+      transition: transform 3.4s linear, opacity 50ms linear;
+    }
+    :scope.playing.st-8:not(.st-9) .dz-wheel { animation: beta-wheel 420ms linear infinite; }
+    :scope.playing.st-8:not(.st-9) .dozer-chug { animation: beta-chug 180ms ease-in-out infinite; }
+  </style>
+</section>

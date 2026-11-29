@@ -1,0 +1,140 @@
+---
+// The looping "engineering factory under construction" scene for /beta/.
+// Rendered as declarative shadow DOM inside a host with class .ef-host (taking the dark colour
+// tokens from src/styles/scenes.css and the shared drawing stylesheet /scenes/engineering-factories.css),
+// directly on the page background (no border or panel).
+//   · wide layout (>= 900px): crops to x = 140..1810, y = 250..950 (1670 / 700)
+//   · one column (< 900px): crops to x = 380..1810, y = 250..950 (1430 / 700; BETA sign outside)
+// The build-time HTML is already at STILL_STEP (step 6: sweeping the pile) with no running CSS
+// animations, so readers without JavaScript, with prefers-reduced-motion, or with Save-Data get a
+// calm still picture directly in the same two views.
+import { SCENES_CSS } from '../../data/factories';
+import scene from '../../data/beta/scene.json';
+import type { Lang } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+import '../../styles/scenes.css';
+import Icon from '../Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ui = t(lang);
+
+const WIDE = { x: 140, y: 250, w: 1670, h: 700 } as const;
+const NARROW = { x: 380, y: 250, w: 1430, h: 700 } as const;
+
+const HOST_CSS = [
+  ':host{display:block}',
+  '.slide{background:transparent}',
+  'text{text-rendering:geometricPrecision}',
+  `:host(.ef-host){position:relative;container-type:inline-size;aspect-ratio:${NARROW.w}/${NARROW.h};overflow:hidden}`,
+  `:host(.ef-host) .slide{transform-origin:0 0;transform:scale(tan(atan2(100cqw,${NARROW.w}px))) translate(-${NARROW.x}px,-${NARROW.y}px)}`,
+  `@media(min-width:900px){:host(.ef-host){aspect-ratio:${WIDE.w}/${WIDE.h}}:host(.ef-host) .slide{transform:scale(tan(atan2(100cqw,${WIDE.w}px))) translate(-${WIDE.x}px,-${WIDE.y}px)}}`,
+].join('');
+
+const template = `<template shadowrootmode="open"><link rel="stylesheet" href="${SCENES_CSS}"><style data-host>${HOST_CSS}</style><style data-scene>${scene.css}</style>${scene.html}</template>`;
+---
+
+<figure class="fb" data-fb>
+  <div
+    class="ef-host fb-stage"
+    data-fb-stage
+    role="img"
+    aria-label={ui('beta.buildFigure')}
+    set:html={template}
+  />
+  <div class="fb-bar">
+    <button
+      type="button"
+      class="fb-toggle"
+      data-fb-toggle
+      aria-label={ui('beta.pause')}
+      aria-pressed="false"
+      data-label-pause={ui('beta.pause')}
+      data-label-play={ui('beta.play')}
+    >
+      <span class="fb-ico fb-ico--pause"><Icon name="pause" size={16} /></span>
+      <span class="fb-ico fb-ico--play"><Icon name="play" size={16} /></span>
+    </button>
+  </div>
+</figure>
+
+<script>
+  import { initBetaFactory } from '../../scripts/beta-factory';
+  initBetaFactory();
+</script>
+
+<style>
+  .fb {
+    margin: 0;
+    width: 100%;
+  }
+
+  .fb-stage {
+    width: 100%;
+    aspect-ratio: 1430 / 700;
+  }
+
+  .fb-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: 0.5rem;
+  }
+
+  .fb-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-raised);
+    color: var(--text-2);
+    cursor: pointer;
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      background var(--dur-fast) var(--ease-out);
+  }
+
+  .fb-toggle:hover {
+    border-color: var(--text-3);
+    color: var(--text);
+  }
+
+  .fb-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .fb-ico--play {
+    display: none;
+  }
+
+  .fb-toggle[aria-pressed='true'] .fb-ico--pause {
+    display: none;
+  }
+
+  .fb-toggle[aria-pressed='true'] .fb-ico--play {
+    display: inline-flex;
+  }
+
+  /* Without JavaScript or under reduced motion / Save-Data the drawing is a still picture: no loop control. */
+  :global(html:not(.js)) .fb-bar,
+  :global(html[data-calm]) .fb-bar {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .fb-stage {
+      aspect-ratio: 1670 / 700;
+    }
+  }
+</style>
