@@ -290,7 +290,12 @@ function check(lang, id, html, css) {
 
 // ── the shared CSS: registered custom properties go to the page as well (an @property rule counts only in the
 // document, not in a shadow root), so they are listed apart
-const css = read('scenes.css');
+// The deck lays overlapping pieces of the ring over each other with `multiply`, which darkens the overlap on its light
+// paper; on the site's dark page that turns the overlap black. The blend becomes a token the page sets
+// (src/styles/scenes.css: --ef-blend), with the deck's own value as the fallback.
+const deckCss = read('scenes.css');
+if (!/mix-blend-mode:\s*multiply/.test(deckCss)) fail('scenes.css: no "mix-blend-mode: multiply" to turn into the --ef-blend token');
+const css = deckCss.replace(/mix-blend-mode:\s*multiply/g, 'mix-blend-mode: var(--ef-blend, multiply)');
 const properties = [...css.matchAll(/@property\s+--[\w-]+\s*\{[^}]*\}/g)].map((m) => m[0].replace(/\s+/g, ' ')).join('\n');
 const steps = read('scene-steps.js');
 if (!/export\s+(function|const|let)\s+applyStep\b/.test(steps) || !/export\s+(function|const|let)\s+stepCount\b/.test(steps)) fail('scene-steps.js exports no applyStep or no stepCount');

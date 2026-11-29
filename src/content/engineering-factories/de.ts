@@ -173,21 +173,10 @@ export const article: Article = {
     },
   ],
   closing: {
-    eyebrow: 'Film',
-    title: 'Dieselbe Geschichte in zwei Minuten',
-    body: ['Für alle, die lieber zuschauen als scrollen.'],
     filmTitle: 'Engineering-Fabriken',
     filmCaption: 'Die Geschichte als kurzer Film, mit Sprecher und Untertiteln.',
     play: 'Film abspielen',
     cta: { beta: 'Zur Beta anmelden', apps: 'Anwendungen entdecken' },
   },
-  notes: [
-    'Der Artikel ist aus einem Vortrag für verfahrenstechnische Planungsbüros entstanden. Er ist die Sicht des Autors darauf, wohin sich die Planungsarbeit entwickelt.',
-    'Die Zeichnungen sind Illustrationen.',
-    '1913: das bewegliche Fließband in Fords Werk in Highland Park, an dem die Montage eines Fahrgestells von 12,5 Stunden auf 93 Minuten sank (Womack, Jones und Roos 1990).',
-  ],
-  labels: {
-    'ef.figure': 'Illustration',
-    'ef.replay': 'Noch einmal abspielen',
-  },
+  labels: {},
 };

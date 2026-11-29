@@ -22,6 +22,9 @@ const posterSrc = f?.poster ? [...f.poster.webp].sort((a, b) => a.w - b.w).find(
 const duration = f?.duration ? `${Math.floor(f.duration / 60)}:${String(Math.round(f.duration % 60)).padStart(2, '0')}` : undefined;
 const narration = (f?.lang ?? (filmId.endsWith('-pl') ? 'pl' : 'en')).toUpperCase();
 const captionLangs = f?.tracks.map((t) => t.lang.toUpperCase()).join(' · ');
+// a closing without its heading and text (the film needs no introduction) keeps only the calls to action, close under
+// the film
+const copy = Boolean(closing.eyebrow || closing.title || closing.body?.length);
 ---
 
 <section class="closing" id="film" data-chapter="film">
@@ -57,10 +60,10 @@ const captionLangs = f?.tracks.map((t) => t.lang.toUpperCase()).join(' · ');
     </div>
   </div>
 
-  <div class="closing-copy">
-    <p class="closing-eyebrow">{closing.eyebrow}</p>
-    <h2 class="closing-title">{closing.title}</h2>
-    {closing.body.map((p) => <p class="closing-body" set:html={p} />)}
+  <div class:list={['closing-copy', { 'closing-copy--ctas': !copy }]}>
+    {closing.eyebrow && <p class="closing-eyebrow">{closing.eyebrow}</p>}
+    {closing.title && <h2 class="closing-title">{closing.title}</h2>}
+    {closing.body?.map((p) => <p class="closing-body" set:html={p} />)}
     <div class="closing-ctas">
       <a class="btn btn-solid" href={path('/beta/', lang)}>{closing.cta.beta}</a>
       <a class="btn btn-primary" href={path('/apps/', lang)}>{closing.cta.apps}</a>
@@ -211,6 +214,15 @@ const captionLangs = f?.tracks.map((t) => t.lang.toUpperCase()).join(' · ');
 
   .closing-copy > * {
     max-width: 44rem;
+  }
+
+  /* only the calls to action: a short step below the film's caption line */
+  .closing-copy--ctas {
+    padding-top: clamp(1.75rem, 1.25rem + 1.5vh, 2.5rem);
+  }
+
+  .closing-copy--ctas .closing-ctas {
+    margin-top: 0;
   }
 
   .closing-title {

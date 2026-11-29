@@ -36,8 +36,9 @@ const route = `/knowledge/${id}/`;
 const bottomUp = id === 'bottom-up';
 const filmBase = FILMS[id];
 const filmId = filmBase ? filmFor(filmBase, lang) : undefined;
-// the closing of an article whose film is not exported yet: its text only when it is not the film's introduction
-const closingText = !article.closing.filmTitle;
+// the closing of an article whose film is not exported yet: its text only when it has one and it is not the film's
+// introduction; an article without notes ends without their block
+const closingText = !article.closing.filmTitle && Boolean(article.closing.title);
 // the Engineering factories scenes animate two registered custom properties: @property counts only in the page's styles
 const scenes = article.chapters.some((c) => c.steps.some((s) => s.stage.startsWith('ef-')));
 const site = import.meta.env.SITE ?? 'https://simon-lab.org';
@@ -121,9 +122,9 @@ const first = article.chapters[0]?.id ?? '';
         <section class="art-close" aria-labelledby={closingText ? 'art-close-title' : undefined}>
           {closingText && (
             <>
-              <p class="art-eyebrow">{article.closing.eyebrow}</p>
+              {article.closing.eyebrow && <p class="art-eyebrow">{article.closing.eyebrow}</p>}
               <h2 id="art-close-title">{article.closing.title}</h2>
-              {article.closing.body.map((p) => <p set:html={p} />)}
+              {article.closing.body?.map((p) => <p set:html={p} />)}
             </>
           )}
           <div class="art-ctas">
@@ -133,7 +134,7 @@ const first = article.chapters[0]?.id ?? '';
         </section>
       )
     }
-    <Notes notes={article.notes} />
+    {article.notes?.length ? <Notes notes={article.notes} /> : null}
   </article>
   {/* the hero's "Watch the film" opens the film in a window instead of jumping to the end of the article */}
   {filmId && <FilmDialog lang={lang} title={kb.entries[id].title} film={filmId} />}

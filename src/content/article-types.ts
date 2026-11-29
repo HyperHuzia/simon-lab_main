@@ -43,17 +43,20 @@ export type Article = {
   hero: { eyebrow: string; title: string; standfirst: string; read: string; watch?: string; scrollHint?: string };
   chapters: Chapter[];
   closing: {
-    eyebrow: string;
-    title: string;
-    body: string[];
-    /** the film block (Bottom-up only); an article without a film closes with its text and the CTAs */
+    /** the closing's heading and text, between the film and the calls to action (or above the calls to action without
+     *  a film); an article whose film needs no introduction leaves all three out and ends on the film and the CTAs */
+    eyebrow?: string;
+    title?: string;
+    body?: string[];
+    /** the film block, for an article with a film (FILMS in src/data/article.ts); an article without one closes with
+     *  its text and the CTAs */
     filmTitle?: string;
     filmCaption?: string;
     play?: string;
     cta: { beta: string; apps: string };
   };
-  /** small print at the very end: what is a demo, what is generic, what is research */
-  notes: string[];
+  /** small print at the very end: what is a demo, what is generic, what is research; none, no block */
+  notes?: string[];
   /** labels used by the stage visuals (HUD, diagrams), per language */
   labels: Record<string, string>;
 };

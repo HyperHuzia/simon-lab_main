@@ -6,20 +6,20 @@
 //     plays its internal steps once, about a second apart (quicker for scenes with many steps); a step scrolled past
 //     finishes four times faster, and a scene the reader has already passed before its turn (a quick scroll, a jump to
 //     a chapter) is not played at all; back up, out of view, a first measurement inside the steps or calm (reduced
-//     motion, Save-Data) show the final picture at once;
+//     motion, Save-Data) show the final picture at once. A scene is never replayed on request (the owner's choice);
 //   · the scenes are not in the stage's markup: the active one and its neighbours are built in shadow roots from the
 //     steps' <noscript> figures (text while scripts run), the others are dropped, and a stage further than half a
 //     screen from the view keeps none. A neighbour still ahead waits at its first picture, one behind shows its last;
-//   · a desktop fits what a scene draws over all its internal steps into the frame, centred (measured in the browser
-//     once per scene), up to DESK_ZOOM times larger than the slide's whole width would be; the drawing does not move
-//     while the scene plays;
+//   · a desktop fits what a scene draws over all its internal steps into the whole stage, centred (measured in the
+//     browser once per scene), up to DESK_ZOOM times larger than the slide's whole width would be; the drawing does not
+//     move while the scene plays;
 //   · a phone (a frame narrower than NARROW) enlarges the scene until its labels are about MIN_LABEL px and pans, with a
 //     transform, to the part the current internal step reveals (measured in the browser: what a step turns on; when
 //     that is wider than the screen, the window that shows most of its labels whole). At the last step it settles on
 //     the whole story when that fits, else on the last part, or on the scene's END choice.
 // Only transform and opacity move in this file; the scenes' own transitions are the deck's.
 import { prefs } from '../scrolly';
-import { playSteps, timeline, type Timeline } from '../timeline';
+import { playSteps, timeline } from '../timeline';
 import { applyStep, stepCount } from './scene-steps.js';
 
 const W = 1920;
@@ -38,8 +38,6 @@ const HOLD = 1000;
  *  may be enlarged over fitting that whole width */
 const DESK_PAD = 28;
 const DESK_ZOOM = 1.4;
-/** a desktop: the band under the drawing (px) where the corner tag and "Play again" sit, so they never cover it */
-const DESK_FOOT = 40;
 /** what a scene draws: its visible shapes and texts (no definitions), and the HTML blocks beside the SVG */
 const DRAWN = 'svg.art :is(path, rect, circle, ellipse, line, polyline, polygon, text, image, use), :scope > :not(svg)';
 const UNDRAWN = 'defs, clipPath, mask, marker, pattern, symbol';
@@ -100,7 +98,6 @@ function setup(box: HTMLElement, base: CSSStyleSheet) {
   const stage = box.closest<HTMLElement>('[data-stage]');
   const section = stage?.closest<HTMLElement>('[data-scrolly]');
   const frame = box.querySelector<HTMLElement>('[data-ef-frame]');
-  const replayButton = box.querySelector<HTMLButtonElement>('[data-ef-replay]');
   if (!stage || !section || !frame) return;
   const steps = [...section.querySelectorAll<HTMLElement>('[data-step]')];
   const order = steps.map((s) => s.dataset.state ?? '');
@@ -313,9 +310,8 @@ function setup(box: HTMLElement, base: CSSStyleSheet) {
     if (!narrow()) {
       let b = drawn.get(s.i);
       if (!b) drawn.set(s.i, (b = extent(s)));
-      const room = fh - DESK_FOOT;
-      const k = Math.min(fw / (b.w + 2 * DESK_PAD), room / (b.h + 2 * DESK_PAD), k0 * DESK_ZOOM);
-      return { k, x: fw / 2 - (b.x + b.w / 2) * k, y: room / 2 - (b.y + b.h / 2) * k };
+      const k = Math.min(fw / (b.w + 2 * DESK_PAD), fh / (b.h + 2 * DESK_PAD), k0 * DESK_ZOOM);
+      return { k, x: fw / 2 - (b.x + b.w / 2) * k, y: fh / 2 - (b.y + b.h / 2) * k };
     }
     if (!s.focus) measure(s);
     const zoom = (s.zoom ??= clamp(MIN_LABEL / ((s.label ?? 22) * k0), ZOOM_MIN, ZOOM_MAX));
@@ -363,35 +359,26 @@ function setup(box: HTMLElement, base: CSSStyleSheet) {
     if (narrow()) s.look.dataset.label = ((s.label ?? 22) * k).toFixed(1);
   };
 
-  // ── the internal steps of a scene, played on a clock (the step player's, or the replay's own)
-  let busy = false;
-  const button = (i: number) => {
-    if (!replayButton) return;
-    const s = live.get(i);
-    replayButton.hidden = busy || prefs.calm || !s || s.steps === 0 || current() === '';
-  };
-  const play = async (i: number, t: Timeline) => {
+  // ── the internal steps of a scene, played once on the step player's clock
+  const tl = timeline();
+  const play = async (i: number) => {
     const s = ensure(i);
     if (!s) return;
-    busy = true;
-    button(i);
     set(s, 0, true);
     place(s, 0, true);
     if (s.steps) {
       const gap = s.steps >= 5 ? GAP_MANY : GAP;
-      await t.clock.wait(LEAD);
+      await tl.clock.wait(LEAD);
       for (let k = 1; k <= s.steps; k++) {
         set(s, k, false);
         place(s, k, false);
-        await t.clock.wait(k < s.steps ? gap : HOLD);
+        await tl.clock.wait(k < s.steps ? gap : HOLD);
       }
-    } else await t.clock.wait(HOLD);
+    } else await tl.clock.wait(HOLD);
     if (narrow() && END[s.id]) {
       place(s, 'end', false);
-      await t.clock.wait(HOLD);
+      await tl.clock.wait(HOLD);
     }
-    busy = false;
-    button(i);
   };
 
   const current = () => (stage.dataset.index === undefined || stage.dataset.index === '-1' ? '' : (stage.dataset.state ?? ''));
@@ -405,10 +392,7 @@ function setup(box: HTMLElement, base: CSSStyleSheet) {
   /** the final picture of a state at once ('' = before the first step: the first scene, not yet played); a state the
    *  reader has already left has nothing on the stage (the player calls this after each step it played) */
   const show = (state: string) => {
-    if (state !== current()) return;
-    replays.stop();
-    busy = false;
-    if (!near) return;
+    if (state !== current() || !near) return;
     const i = indexOf(state);
     const s = ensure(i);
     keep(i);
@@ -416,33 +400,21 @@ function setup(box: HTMLElement, base: CSSStyleSheet) {
     const k = state ? s.steps : 0;
     if (s.at !== k) set(s, k, true);
     place(s, state ? 'end' : 0, true);
-    button(i);
   };
 
-  const tl = timeline();
-  const replays = timeline();
   const STEPS = Object.fromEntries(
     order.map((state, i) => [
       state,
       async () => {
-        replays.stop();
         // a step the reader passed before its turn (a quick scroll, a jump to a chapter) is not played: its scene was
         // never on the stage, and the reader's own step comes next
         if (!near || state !== current()) return;
         keep(i);
-        await play(i, tl);
+        await play(i);
       },
     ]),
   );
   playSteps(stage, tl, { order, steps: STEPS, show });
-
-  replayButton?.addEventListener('click', () => {
-    const state = current();
-    if (!state || prefs.calm) return;
-    replays.stop();
-    replays.rate(1);
-    void play(indexOf(state), replays);
-  });
 
   // a stage further than half a screen from the view keeps no scene (the engine, which measures within a tenth of a
   // screen, cannot ask it for one there); coming near again it shows the picture of its state, once measured
@@ -452,7 +424,6 @@ function setup(box: HTMLElement, base: CSSStyleSheet) {
       if (near) {
         if (stage.dataset.index !== undefined) show(current());
       } else {
-        replays.stop();
         [...live.keys()].forEach(drop);
       }
     },

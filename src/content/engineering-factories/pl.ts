@@ -172,21 +172,10 @@ export const article: Article = {
     },
   ],
   closing: {
-    eyebrow: 'Film',
-    title: 'Ta sama opowieść w dwie minuty',
-    body: ['Dla tych, którzy wolą obejrzeć, niż przewijać.'],
     filmTitle: 'Fabryki inżynierii',
     filmCaption: 'Opowieść jako krótki film, z lektorem i napisami.',
     play: 'Odtwórz film',
     cta: { beta: 'Dołącz do bety', apps: 'Zobacz aplikacje' },
   },
-  notes: [
-    'Artykuł powstał z wykładu dla biur projektowych inżynierii chemicznej. To pogląd autora na to, dokąd zmierza praca projektowa.',
-    'Rysunki są ilustracjami.',
-    'Rok 1913: ruchoma linia montażowa w zakładach Forda w Highland Park, na której montaż podwozia skrócił się z 12,5 godziny do 93 minut (Womack, Jones i Roos 1990).',
-  ],
-  labels: {
-    'ef.figure': 'Ilustracja',
-    'ef.replay': 'Odtwórz jeszcze raz',
-  },
+  labels: {},
 };

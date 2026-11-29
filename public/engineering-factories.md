@@ -2,7 +2,7 @@
 
 Summary of the illustrated article at https://simon-lab.org/knowledge/engineering-factories/ (Polish: https://simon-lab.org/pl/knowledge/engineering-factories/, German: https://simon-lab.org/de/knowledge/engineering-factories/). The article is one story, told beside the drawings that change as it is read; the same story is a two-minute film at its end.
 
-**Thesis:** every design office has an unwritten culture that ties the documents of all its disciplines into one project. An AI agent can already prepare the documents of every discipline, but it does not know that culture. Simon Lab is a form that ties it into a whole. Made-to-measure design will go to the museum, as hand-built cars did, and the price of a design will be left holding two products: the design itself, which gets cheaper, and the insurance that someone checked it and answers for it, which stays. The article grew out of a talk for chemical engineering design offices and is the author's view of where design work is heading.
+**Thesis:** every design office has an unwritten culture that ties the documents of all its disciplines into one project. An AI agent can already prepare the documents of every discipline, but it does not know that culture. Simon Lab is a form that ties it into a whole. Made-to-measure design will go to the museum, as hand-built cars did, and the price of a design will be left holding two products: the design itself, which gets cheaper, and the insurance that someone checked it and answers for it, which stays.
 
 ## 1. Between the lines (the culture of the office)
 - In an ordinary multi-discipline project the process, mechanical, electrical and automation engineers each work on their own part, and still their documents fit together and close into one ring. Only that closed ring is the project for the client.
@@ -25,5 +25,3 @@ Summary of the illustrated article at https://simon-lab.org/knowledge/engineerin
 ## 5. Two products in the price of a design (responsibility)
 - Responsibility does not change: the engineer answers for what leaves their factory, as a car maker answers for the quality and safety of its cars. Whether a human or an AI agent prepared the design makes no difference.
 - The price of a design holds two products, mixed in one amount today: the design itself (models, calculations, drawings), which will get cheaper almost down to zero, and the insurance that someone checked the design, signed it and answers for it, which will never shrink. The design office becomes an insurer of chemical investments: only its engineers can assess process risk properly, and their competence is what the price of the stamp pays for.
-
-The drawings are illustrations. 1913: the moving assembly line at Ford's Highland Park plant, where assembling a chassis went from 12.5 hours to 93 minutes (Womack, Jones and Roos 1990).

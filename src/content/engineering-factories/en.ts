@@ -175,21 +175,10 @@ export const article: Article = {
     },
   ],
   closing: {
-    eyebrow: 'Film',
-    title: 'The same story in two minutes',
-    body: ['For those who would rather watch than scroll.'],
     filmTitle: 'Engineering factories',
     filmCaption: 'The story as a short film, with narration and captions.',
     play: 'Play the film',
     cta: { beta: 'Join the beta', apps: 'Explore the applications' },
   },
-  notes: [
-    'The article grew out of a talk for chemical engineering design offices. It is the author’s view of where design work is heading.',
-    'The drawings are illustrations.',
-    '1913: the moving assembly line at Ford’s Highland Park plant, where assembling a chassis went from 12.5 hours to 93 minutes (Womack, Jones and Roos 1990).',
-  ],
-  labels: {
-    'ef.figure': 'Illustration',
-    'ef.replay': 'Play again',
-  },
+  labels: {},
 };

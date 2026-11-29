@@ -32,8 +32,7 @@ interface Props {
 const { step, labels, lang, open } = Astro.props;
 const kind = stageKind(step.stage);
 const m = STAGE_MEDIA[step.stage];
-const figure = labels['ef.figure'] ?? 'Illustration';
-// a scene's accessible name: "Illustration: <what it shows>" (the step's figure, else its title)
+// a scene's accessible name: what it shows (the step's figure, else its title)
 const named = step.figure ?? step.title;
 ---
 
@@ -82,7 +81,7 @@ const named = step.figure ?? step.title;
   }
   {
     kind === 'ef' && (
-      <div class="ef-host" role="img" aria-label={named ? `${figure}: ${named}` : figure} set:html={sceneTemplate(lang, step.stage.slice(3))} />
+      <div class="ef-host" role={named ? 'img' : undefined} aria-label={named} set:html={sceneTemplate(lang, step.stage.slice(3))} />
     )
   }
   {step.stage === 'pv-sim' && <SimChart labels={labels} lang={lang} final />}

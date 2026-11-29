@@ -129,7 +129,7 @@
   transition-delay: calc(var(--i, 0) * var(--stagger));
 }
 .part.ring.misfit { --m: 1; }
-.part.ring.misfit .pcb { mix-blend-mode: multiply; }      
+.part.ring.misfit .pcb { mix-blend-mode: var(--ef-blend, multiply); }      
 .part.ring.locked { --m: 0; }
 .part.ring.locked .pc { transition-delay: calc(var(--t) + var(--i, 0) * 60ms); }   
 .part.ring.locked .pcb { stroke: var(--b-500); }
