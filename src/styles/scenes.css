@@ -1,0 +1,41 @@
+/* The scenes of "Engineering factories" (src/data/factories.ts): the deck's colour and type tokens, re-coloured to the
+   site's calm dark look, set on the scenes' hosts and inherited into their shadow roots. The deck draws on light paper;
+   a plain inversion left its fills almost as dark as the page, so shapes read only by their outlines. Here every fill
+   stands a clear step above the page: neutral surfaces (faces, pages, panels, desks) in slate, the ring and the other
+   blue shapes in mid blues, lines and labels in a light grey, the brightest blue for the deck's strongest fills.
+   Overlapping pieces of the ring lighten each other (--ef-blend) instead of darkening to black. The one red mark of the
+   talk stays red. */
+.ef-look,
+.ef-host {
+  --paper: #252e42;
+  --b-50: #0b0e17;
+  --b-100: #1a2e4c;
+  --b-200: #25456f;
+  --b-300: #33639d;
+  --b-400: #4583c9;
+  --b-500: #62aae8;
+  --b-700: #7db7ec;
+  --ink: #cfd6e3;
+  --g-100: #1d2434;
+  --g-200: #3b465d;
+  --g-400: #6f7a93;
+  --g-600: #a3adbf;
+  --red: #e5484d;
+  --bg: #0b0e17;
+  --ef-blend: screen;
+  --f-say: var(--font-display);
+  --f-lbl: var(--font-body);
+}
+
+/* a static figure (no JavaScript) scales its drawing to its width (HOST_CSS); on a phone it keeps a readable size and
+   the figure scrolls sideways, like a code block */
+.ef-host {
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+  .sfig--ef .ef-host {
+    width: 50rem;
+    max-width: none;
+  }
+}

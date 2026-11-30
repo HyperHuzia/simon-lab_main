@@ -1,8 +1,11 @@
 ---
 // The figure of one step for readers without JavaScript (rendered inside <noscript>, so it costs nothing when the
-// sticky stage runs): the stage drawn in that step's final state, or the step's film material.
+// sticky stage runs): the stage drawn in that step's final state, or the step's film material. An Engineering factories
+// scene is declarative shadow DOM here, and the stage script reads this same copy as text (src/data/factories.ts).
 import type { Step } from '../../content/bottom-up/types';
+import { sceneTemplate } from '../../data/factories';
 import { STAGE_MEDIA, stageKind } from '../../data/stages';
+import '../../styles/scenes.css';
 import type { Lang } from '../../i18n/config';
 import CabinetStage from './CabinetStage.astro';
 import DocsStage from './DocsStage.astro';
@@ -29,6 +32,8 @@ interface Props {
 const { step, labels, lang, open } = Astro.props;
 const kind = stageKind(step.stage);
 const m = STAGE_MEDIA[step.stage];
+// a scene's accessible name: what it shows (the step's figure, else its title)
+const named = step.figure ?? step.title;
 ---
 
 <figure class:list={['sfig', `sfig--${kind}`]}>
@@ -72,6 +77,11 @@ const m = STAGE_MEDIA[step.stage];
       <div class="sfig-pac" data-state={step.stage}>
         <PacStage states={[step.stage]} labels={labels} lang={lang} fixed={step.stage} />
       </div>
+    )
+  }
+  {
+    kind === 'ef' && (
+      <div class="ef-host" role={named ? 'img' : undefined} aria-label={named} set:html={sceneTemplate(lang, step.stage.slice(3))} />
     )
   }
   {step.stage === 'pv-sim' && <SimChart labels={labels} lang={lang} final />}

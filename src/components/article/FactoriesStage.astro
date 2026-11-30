@@ -1,0 +1,84 @@
+---
+// The stage of "Engineering factories" (states ef-<scene id>): the talk's drawings, one scene per step, exported from
+// its slide deck (src/data/factories.ts). It is the one sticky stage of the story (Story.astro). The markup is only the
+// frame and one empty layer per step ([data-look]: the scroll engine marks the step's layer data-on and CSS cross-fades
+// it), named by the step's `figure`; src/scripts/article/factories.ts builds the active scene and its neighbours in
+// shadow roots from the steps' <noscript> figures, so each scene is shipped once, and plays its internal steps once when
+// the step's text arrives. Nothing else sits on the stage: no tag, no replay (the owner's choice).
+//   · a desktop fits what a scene draws (over all its internal steps) into the whole stage, centred (a scene that draws
+//     less than the slide's width up to DESK_ZOOM times its slide-width fit);
+//   · a phone shows it about two and a half times larger and pans to the part each internal step reveals.
+import type { Step } from '../../content/article-types';
+import { CROP, SCENES_CSS } from '../../data/factories';
+import '../../styles/scenes.css';
+
+interface Props {
+  steps: Step[];
+}
+
+const { steps } = Astro.props;
+---
+
+<div class="ef" data-ef data-css={SCENES_CSS} data-crop={`${CROP.top} ${CROP.bottom}`}>
+  <div class="ef-frame" data-ef-frame>
+    {
+      steps.map((step) => {
+        const name = step.figure ?? step.title;
+        return <div class="ef-look" data-look={step.stage} role={name ? 'img' : undefined} aria-label={name} aria-hidden={name ? undefined : 'true'} />;
+      })
+    }
+  </div>
+</div>
+
+<style>
+  .ef {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* the drawing's window: the whole stage; the script fits and centres each scene in it */
+  .ef-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  /* one layer per step, 1920 × 1080 like the deck's stage, scaled and placed by the script; the step's layer fades
+     in over the last one. Only opacity and transform move. */
+  .ef-look {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    contain: strict;
+    transform-origin: 0 0;
+    transform: scale(0.1);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.45s var(--ease-out),
+      visibility 0s linear 0.45s,
+      transform var(--ef-pan, 0.9s) var(--ease-out);
+  }
+
+  .ef-look[data-on] {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 0.45s var(--ease-out),
+      visibility 0s,
+      transform var(--ef-pan, 0.9s) var(--ease-out);
+  }
+
+  /* a placement without motion (a resize, a final picture) still lets the layer fade */
+  .ef-look[data-instant] {
+    --ef-pan: 0s;
+  }
+
+  :global([data-calm]) .ef-look {
+    transition: none;
+  }
+</style>

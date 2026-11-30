@@ -4,6 +4,7 @@
 // next to it says what the article is about.
 //   pac        a block of project code and the documents generated from it (PDF, XLSX, IFC)
 //   bottom-up  the stack of the applications as on the applications index, its layers named (StackThumb)
+//   factories  the ring of documents from the talk: seven pieces in place, the eighth sliding into its dashed pocket
 //   agent      a terminal (the agent of your choice) plugged into a checklist (the engineering practice)
 //   hardware   a server rack and three meters: compute, storage, backups
 import type { KnowledgeArtKind } from '../data/knowledge';
@@ -18,6 +19,28 @@ const { kind } = Astro.props;
 const icon = (name: IconName) => ICONS[name].replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
 /** a document with a folded corner, 30 × 36, at x, y */
 const docAt = (x: number, y: number) => `M${x} ${y}h20l10 10v26h-30z M${x + 20} ${y}v10h10`;
+// the ring: eight pieces round a centre, one of them (upper right) still on its way in
+const RING = { cx: 110, cy: 69, r0: 25, r1: 49, gap: 2, n: 8, moving: 1, out: 17 };
+const polar = (r: number, deg: number, dx = 0, dy = 0) => {
+  const a = ((deg - 90) * Math.PI) / 180;
+  return `${(RING.cx + dx + r * Math.cos(a)).toFixed(2)} ${(RING.cy + dy + r * Math.sin(a)).toFixed(2)}`;
+};
+const piece = (i: number, dx = 0, dy = 0) => {
+  const step = 360 / RING.n;
+  const a0 = i * step - step / 2 + RING.gap;
+  const a1 = i * step + step / 2 - RING.gap;
+  const { r0, r1 } = RING;
+  return `M${polar(r1, a0, dx, dy)}A${r1} ${r1} 0 0 1 ${polar(r1, a1, dx, dy)}L${polar(r0, a1, dx, dy)}A${r0} ${r0} 0 0 0 ${polar(r0, a0, dx, dy)}Z`;
+};
+/** the text lines of a piece: two arcs across it */
+const lines = (i: number, dx = 0, dy = 0) => {
+  const step = 360 / RING.n;
+  const a0 = i * step - step / 2 + RING.gap + 6;
+  const a1 = i * step + step / 2 - RING.gap - 6;
+  return [RING.r0 + 8, RING.r1 - 8].map((r) => `M${polar(r, a0, dx, dy)}A${r} ${r} 0 0 1 ${polar(r, a1, dx, dy)}`).join('');
+};
+const away = (RING.moving * 360) / RING.n;
+const shift = { dx: Math.sin((away * Math.PI) / 180) * RING.out, dy: -Math.cos((away * Math.PI) / 180) * RING.out };
 const METERS: { icon: IconName; fill: number; c: string }[] = [
   { icon: 'cpu', fill: 56, c: 'var(--l-mechgraph)' },
   { icon: 'hard-drive', fill: 38, c: 'var(--l-processview)' },
@@ -55,6 +78,25 @@ const METERS: { icon: IconName; fill: number; c: string }[] = [
             <text class="lab" x="170" y="40">PDF</text>
             <text class="lab" x="170" y="73">XLSX</text>
             <text class="lab" x="170" y="106">IFC</text>
+          </>
+        )
+      }
+      {
+        kind === 'factories' && (
+          <>
+            {Array.from({ length: RING.n }, (_, i) =>
+              i === RING.moving ? (
+                <path class="slot" d={piece(i)} />
+              ) : (
+                <>
+                  <path class="doc" d={piece(i)} />
+                  <path class="ln thin" d={lines(i)} />
+                </>
+              ),
+            )}
+            <path class="piece" style="--c:var(--l-processview)" d={piece(RING.moving, shift.dx, shift.dy)} />
+            <path class="mark-ln" style="--c:var(--l-processview)" d={lines(RING.moving, shift.dx, shift.dy)} />
+            <path class="ln thin" d={`M${polar(RING.r1 + RING.out + 5, away - 9)}L${polar(RING.r1 + RING.out + 14, away - 9)}M${polar(RING.r1 + RING.out + 5, away + 9)}L${polar(RING.r1 + RING.out + 14, away + 9)}`} />
           </>
         )
       }
@@ -148,6 +190,20 @@ const METERS: { icon: IconName; fill: number; c: string }[] = [
 
   .doc {
     fill: var(--bg);
+  }
+
+  .slot {
+    fill: none;
+    stroke: var(--text-4);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+  }
+
+  .piece {
+    fill: color-mix(in oklab, var(--c) 14%, var(--bg));
+    stroke: var(--c);
+    stroke-width: 1.4;
+    stroke-linejoin: round;
   }
 
   .val {

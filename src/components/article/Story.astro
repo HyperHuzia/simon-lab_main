@@ -1,0 +1,59 @@
+---
+// An article told as one story (`layout: 'story'`, Engineering factories): ONE sticky stage for the whole article and
+// one text column beside it. The chapters are sections of that column, their eyebrow and title headings in the flow
+// (their ids stay the anchors); the steps are groups of paragraphs without titles, a moderate gap apart, and each
+// switches the stage to its drawing when it crosses the reading line (--line in src/styles/article.css, read by
+// src/scripts/scrolly.ts through data-line). A desktop has the text on the left and the drawing on the right; a phone
+// the drawing on top and the text scrolling below it. Without JavaScript the stage is hidden and every step carries its
+// own figure (<noscript>), which the stage script also reads as the scene's source.
+import type { Article } from '../../content/article-types';
+import type { Lang } from '../../i18n/config';
+import FactoriesStage from './FactoriesStage.astro';
+import StaticFigure from './StaticFigure.astro';
+
+interface Props {
+  article: Article;
+  lang: Lang;
+}
+
+const { article, lang } = Astro.props;
+const steps = article.chapters.flatMap((c) => c.steps);
+const first = steps[0]?.stage ?? '';
+---
+
+<div class="scrolly story" data-scrolly data-line>
+  <div class="stage" data-stage data-state={first} data-kind="ef">
+    <div class="stage-bg" aria-hidden="true"></div>
+    <div class="stage-viz">
+      <FactoriesStage steps={steps} />
+    </div>
+  </div>
+
+  <div class="story-flow">
+    {
+      article.chapters.map((chapter) => (
+        <section class="story-ch" id={chapter.id} aria-labelledby={`${chapter.id}-title`}>
+          <header class="story-head">
+            <p class="story-eyebrow">{chapter.eyebrow}</p>
+            <h2 class="story-title" id={`${chapter.id}-title`}>
+              {chapter.title}
+            </h2>
+            {chapter.intro?.map((p) => <p class="story-intro" set:html={p} />)}
+          </header>
+          {chapter.steps.map((step) => (
+            <div class="story-step" id={step.id} data-step data-state={step.stage}>
+              <div class="story-text">
+                {step.body.map((p) => (
+                  <p set:html={p} />
+                ))}
+              </div>
+              <noscript>
+                <StaticFigure step={step} labels={article.labels} lang={lang} />
+              </noscript>
+            </div>
+          ))}
+        </section>
+      ))
+    }
+  </div>
+</div>

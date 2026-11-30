@@ -10,8 +10,9 @@
 //
 // Behaviour
 //   · active step = the last step whose top has passed the activation line: 62% of the small viewport height
-//     (80% at ≤ 760px, where the stage sits on top of the screen). Before the first step the stage shows the
-//     first state, idle (index -1, no enter event).
+//     (80% at ≤ 760px, where the stage sits on top of the screen). A section with data-line takes its own line from
+//     its CSS custom property --line (a fraction of the viewport height; a story reads at 45%, lower where its stage
+//     sits on top). Before the first step the stage shows the first state, idle (index -1, no enter event).
 //   · on change: stage[data-state], stage[data-index], step[data-active], and data-on on the stage's [data-look]
 //     layer for that state; then 'stage:leave' and 'stage:enter' (CustomEvent<StageDetail>) on the stage. Use
 //     watch() to subscribe.
@@ -49,6 +50,8 @@ type Section = {
   /** [data-look] layers of the stage; the one matching the state gets data-on */
   looks: HTMLElement[];
   progress: 'section' | 'step' | null;
+  /** data-line: the activation line comes from the section's --line */
+  ownLine: boolean;
   /** active step, -1 idle, -2 never measured */
   index: number;
   p: number;
@@ -107,7 +110,7 @@ function setActive(s: Section, index: number, firstDirection: 1 | -1) {
 
 function update() {
   frame = 0;
-  const line = vh * (narrowMQ.matches ? LINE_NARROW : LINE);
+  const base = vh * (narrowMQ.matches ? LINE_NARROW : LINE);
   const y = window.scrollY;
   const down: boolean | null = lastY < 0 ? null : y >= lastY;
   lastY = y;
@@ -116,6 +119,8 @@ function update() {
   const measured = sections
     .filter((s) => s.near)
     .map((s) => {
+      const fraction = s.ownLine ? parseFloat(getComputedStyle(s.el).getPropertyValue('--line')) : NaN;
+      const line = Number.isFinite(fraction) ? vh * fraction : base;
       const box = s.el.getBoundingClientRect();
       const tops = s.steps.map((st) => st.getBoundingClientRect());
       let index = -1;
@@ -224,6 +229,7 @@ export function start(root: ParentNode = document) {
       layer: el.dataset.layer ?? null,
       looks: [...stage.querySelectorAll<HTMLElement>('[data-look]')],
       progress: mode === 'section' || mode === 'step' ? mode : null,
+      ownLine: el.hasAttribute('data-line'),
       index: -2,
       p: -1,
       near: false,

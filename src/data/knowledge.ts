@@ -7,7 +7,7 @@ import type { KnowledgeCopy, KnowledgeId } from '../content/knowledge/types';
 import type { Lang } from '../i18n/config';
 
 /** the thumbnail drawn for an entry (src/components/KnowledgeArt.astro) */
-export type KnowledgeArtKind = 'pac' | 'bottom-up' | 'agent' | 'hardware';
+export type KnowledgeArtKind = 'pac' | 'bottom-up' | 'factories' | 'agent' | 'hardware';
 
 export type KnowledgeEntry = {
   id: KnowledgeId;
@@ -15,7 +15,8 @@ export type KnowledgeEntry = {
   route: string | null;
   /** not published yet: left out of the list */
   draft?: true;
-  /** reading time in minutes */
+  /** reading time in minutes: the English text at the pace of the published articles (Bottom-up: 2545 words in 16
+   *  minutes, about 160 a minute, the drawings included) */
   minutes?: number;
   art: KnowledgeArtKind;
   icon: IconName;
@@ -24,6 +25,7 @@ export type KnowledgeEntry = {
 export const KNOWLEDGE: KnowledgeEntry[] = [
   { id: 'bottom-up', route: '/knowledge/bottom-up/', minutes: 16, art: 'bottom-up', icon: 'layers' },
   { id: 'project-as-code', route: '/knowledge/project-as-code/', minutes: 8, art: 'pac', icon: 'file-text' },
+  { id: 'engineering-factories', route: '/knowledge/engineering-factories/', minutes: 6, art: 'factories', icon: 'factory' },
   { id: 'your-agent', route: null, art: 'agent', icon: 'bot', draft: true },
   { id: 'hardware', route: null, art: 'hardware', icon: 'server', draft: true },
 ];

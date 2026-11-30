@@ -14,6 +14,7 @@ Simon Lab runs a private beta with trusted partners; open source is coming soon.
 - Knowledge base: https://simon-lab.org/knowledge/
   - Project as code: https://simon-lab.org/knowledge/project-as-code/ (summary: https://simon-lab.org/project-as-code.md)
   - Bottom-up chemical engineering: https://simon-lab.org/knowledge/bottom-up/ (summary: https://simon-lab.org/bottom-up.md)
+  - Engineering factories: https://simon-lab.org/knowledge/engineering-factories/ (summary: https://simon-lab.org/engineering-factories.md)
 - Applications: https://simon-lab.org/apps/
 - Engineering services and the price list: https://simon-lab.org/services/ (summary: https://simon-lab.org/services.md)
   - A page per service: https://simon-lab.org/services/<service>/, for example https://simon-lab.org/services/basic-engineering/

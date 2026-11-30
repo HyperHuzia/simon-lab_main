@@ -13,9 +13,11 @@ interface Props {
   lang: Lang;
   /** the window's accessible name */
   title: string;
+  /** the film's id in the media manifest (default: the Bottom-up film of the page's language) */
+  film?: string;
 }
 
-const { lang, title } = Astro.props;
+const { lang, title, film } = Astro.props;
 const ui = t(lang);
 ---
 
@@ -26,7 +28,7 @@ const ui = t(lang);
       <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
     </svg>
   </button>
-  <FilmVideo lang={lang} />
+  <FilmVideo lang={lang} film={film} />
 </dialog>
 
 <style>

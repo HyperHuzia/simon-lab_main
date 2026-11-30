@@ -35,7 +35,7 @@ export const STAGE_MEDIA: Record<string, StageMedia> = {
 };
 
 /** The stage component a chapter uses, from its first step's state. */
-export type StageKind = 'env' | 'mirror' | 'stack' | 'cli' | 'pv' | 'mg' | 'ig' | 'pm' | 'ar' | 'docs' | 'infra' | 'pac' | 'media';
+export type StageKind = 'env' | 'mirror' | 'stack' | 'cli' | 'pv' | 'mg' | 'ig' | 'pm' | 'ar' | 'docs' | 'infra' | 'pac' | 'ef' | 'media';
 
 const PREFIX: [string, StageKind][] = [
   ['env-', 'env'],
@@ -50,6 +50,8 @@ const PREFIX: [string, StageKind][] = [
   ['docs-', 'docs'],
   ['infra-', 'infra'],
   ['pac-', 'pac'],
+  // Engineering factories: one scene of the talk's slide deck per step (src/data/factories.ts)
+  ['ef-', 'ef'],
 ];
 
 export function stageKind(state: string): StageKind {

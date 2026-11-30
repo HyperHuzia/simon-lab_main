@@ -3216,6 +3216,100 @@
           "src": "/media/film/film-pl.vtt"
         }
       ]
+    },
+    "factories-en": {
+      "kind": "video",
+      "lang": "en",
+      "width": 1280,
+      "height": 720,
+      "duration": 144.853,
+      "sources": [
+        {
+          "src": "/media/film/factories-en.mp4",
+          "type": "video/mp4; codecs=\"avc1.64001f, mp4a.40.2\""
+        }
+      ],
+      "poster": {
+        "kind": "image",
+        "width": 1280,
+        "height": 720,
+        "avif": [
+          {
+            "w": 640,
+            "src": "/media/film/factories-en-poster-640.avif"
+          },
+          {
+            "w": 1280,
+            "src": "/media/film/factories-en-poster-1280.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 640,
+            "src": "/media/film/factories-en-poster-640.webp"
+          },
+          {
+            "w": 1280,
+            "src": "/media/film/factories-en-poster-1280.webp"
+          }
+        ],
+        "bg": "#f1f5fb"
+      },
+      "captions": [
+        {
+          "lang": "en",
+          "src": "/media/film/factories-en.vtt"
+        },
+        {
+          "lang": "de",
+          "src": "/media/film/factories-de.vtt"
+        }
+      ]
+    },
+    "factories-pl": {
+      "kind": "video",
+      "lang": "pl",
+      "width": 1280,
+      "height": 720,
+      "duration": 127.445,
+      "sources": [
+        {
+          "src": "/media/film/factories-pl.mp4",
+          "type": "video/mp4; codecs=\"avc1.64001f, mp4a.40.2\""
+        }
+      ],
+      "poster": {
+        "kind": "image",
+        "width": 1280,
+        "height": 720,
+        "avif": [
+          {
+            "w": 640,
+            "src": "/media/film/factories-pl-poster-640.avif"
+          },
+          {
+            "w": 1280,
+            "src": "/media/film/factories-pl-poster-1280.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 640,
+            "src": "/media/film/factories-pl-poster-640.webp"
+          },
+          {
+            "w": 1280,
+            "src": "/media/film/factories-pl-poster-1280.webp"
+          }
+        ],
+        "bg": "#f1f5fb"
+      },
+      "captions": [
+        {
+          "lang": "pl",
+          "src": "/media/film/factories-pl.vtt"
+        }
+      ]
     }
   },
   "data": {
@@ -3296,6 +3390,11 @@
     },
     "team": {
       "src": "/og/team.jpg",
+      "width": 1200,
+      "height": 630
+    },
+    "engineering-factories": {
+      "src": "/og/engineering-factories.jpg",
       "width": 1200,
       "height": 630
     }
