@@ -1,6 +1,6 @@
 import type { GoogleAdsCopy } from './types';
 
-// Search campaign: distinct service pages and manual CPC. Service contact only reveals the email address.
+// Search campaign: services page and manual CPC. Service contact only reveals the email address.
 // Account identifiers, budget and dates stay outside this public repository. One more ad group exists only in the
 // account (its keywords are not published here); it is not a leftover, leave it as it is.
 // The CFD keywords need a policy exemption in the account: Google reads "CFD" as a financial product.
@@ -13,7 +13,7 @@ export const ads: GoogleAdsCopy = {
   "groups": [
     {
       "name": "Instalacje chemiczne i procesowe",
-      "page": "/services/process-engineering/",
+      "page": "/services/",
       "cpc": 3,
       "keywords": [
         "\"projektowanie instalacji przemysłowych\"",
@@ -66,7 +66,7 @@ export const ads: GoogleAdsCopy = {
     },
     {
       "name": "Automatyka i szafy sterownicze",
-      "page": "/services/automation/",
+      "page": "/services/",
       "cpc": 4,
       "keywords": [
         "\"projektowanie szaf sterowniczych\"",
@@ -114,7 +114,7 @@ export const ads: GoogleAdsCopy = {
     },
     {
       "name": "Zbiorniki i mieszalniki",
-      "page": "/services/tanks-mixing/",
+      "page": "/services/",
       "cpc": 3.5,
       "keywords": [
         "\"projektowanie zbiorników\"",
@@ -254,7 +254,7 @@ export const ads: GoogleAdsCopy = {
   "sitelinks": [
     {
       "text": "Instalacje procesowe",
-      "page": "/services/process-engineering/",
+      "page": "/services/",
       "lines": [
         "Projekt, obliczenia i dobór",
         "P&ID i dokumentacja instalacji"
@@ -262,7 +262,7 @@ export const ads: GoogleAdsCopy = {
     },
     {
       "text": "Automatyka i AKPiA",
-      "page": "/services/automation/",
+      "page": "/services/",
       "lines": [
         "Projekty szaf sterowniczych",
         "Schematy i dobór podzespołów"
@@ -270,7 +270,7 @@ export const ads: GoogleAdsCopy = {
     },
     {
       "text": "Zbiorniki i mieszalniki",
-      "page": "/services/tanks-mixing/",
+      "page": "/services/",
       "lines": [
         "Dobór mieszadła i napędu",
         "Rysunki i model 3D"

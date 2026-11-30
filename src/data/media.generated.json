@@ -2477,7 +2477,7 @@
           "src": "/media/services/demo-h2so4-stalowa-1600.webp"
         }
       ],
-      "bg": "#868365"
+      "bg": "#858264"
     },
     "demo-naoh-basic": {
       "kind": "image",
@@ -2657,7 +2657,137 @@
           "src": "/media/services/film-rysunki-zlozeniowe-1280.webp"
         }
       ],
-      "bg": "#090e14"
+      "bg": "#131c25"
+    },
+    "film-symulacja-cfd": {
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/film-symulacja-cfd-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-symulacja-cfd-1280.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/film-symulacja-cfd-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-symulacja-cfd-1280.webp"
+        }
+      ],
+      "bg": "#131c28"
+    },
+    "film-schemat-pid": {
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/film-schemat-pid-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-schemat-pid-1280.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/film-schemat-pid-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-schemat-pid-1280.webp"
+        }
+      ],
+      "bg": "#030918"
+    },
+    "film-basic-engineering": {
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/film-basic-engineering-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-basic-engineering-1280.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/film-basic-engineering-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-basic-engineering-1280.webp"
+        }
+      ],
+      "bg": "#0c131b"
+    },
+    "film-projekt-wykonawczy": {
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/film-projekt-wykonawczy-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-projekt-wykonawczy-1280.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/film-projekt-wykonawczy-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-projekt-wykonawczy-1280.webp"
+        }
+      ],
+      "bg": "#0b121a"
+    },
+    "film-obliczenia-mes": {
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/film-obliczenia-mes-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-obliczenia-mes-1280.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/film-obliczenia-mes-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-obliczenia-mes-1280.webp"
+        }
+      ],
+      "bg": "#0c131b"
     },
     "doc-cfd-raport": {
       "kind": "image",
@@ -2684,6 +2814,312 @@
         }
       ],
       "bg": "#ffffff"
+    },
+    "loop-process-concept": {
+      "kind": "video",
+      "width": 640,
+      "height": 360,
+      "duration": 4.04,
+      "sources": [
+        {
+          "src": "/media/services/loop-process-concept.webm",
+          "type": "video/webm; codecs=\"av01.0.03M.10\""
+        },
+        {
+          "src": "/media/services/loop-process-concept.mp4",
+          "type": "video/mp4; codecs=\"avc1.64001e\""
+        }
+      ],
+      "poster": {
+        "kind": "image",
+        "width": 640,
+        "height": 360,
+        "avif": [
+          {
+            "w": 640,
+            "src": "/media/services/loop-process-concept-poster-640.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 640,
+            "src": "/media/services/loop-process-concept-poster-640.webp"
+          }
+        ],
+        "bg": "#a4997a"
+      }
+    },
+    "loop-building-scan": {
+      "kind": "video",
+      "width": 640,
+      "height": 360,
+      "duration": 4.04,
+      "sources": [
+        {
+          "src": "/media/services/loop-building-scan.webm",
+          "type": "video/webm; codecs=\"av01.0.03M.10\""
+        },
+        {
+          "src": "/media/services/loop-building-scan.mp4",
+          "type": "video/mp4; codecs=\"avc1.64001e\""
+        }
+      ],
+      "poster": {
+        "kind": "image",
+        "width": 640,
+        "height": 360,
+        "avif": [
+          {
+            "w": 640,
+            "src": "/media/services/loop-building-scan-poster-640.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 640,
+            "src": "/media/services/loop-building-scan-poster-640.webp"
+          }
+        ],
+        "bg": "#29292a"
+      }
+    },
+    "loop-plant-inventory": {
+      "kind": "video",
+      "width": 640,
+      "height": 360,
+      "duration": 4.04,
+      "sources": [
+        {
+          "src": "/media/services/loop-plant-inventory.webm",
+          "type": "video/webm; codecs=\"av01.0.03M.10\""
+        },
+        {
+          "src": "/media/services/loop-plant-inventory.mp4",
+          "type": "video/mp4; codecs=\"avc1.64001e\""
+        }
+      ],
+      "poster": {
+        "kind": "image",
+        "width": 640,
+        "height": 360,
+        "avif": [
+          {
+            "w": 640,
+            "src": "/media/services/loop-plant-inventory-poster-640.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 640,
+            "src": "/media/services/loop-plant-inventory-poster-640.webp"
+          }
+        ],
+        "bg": "#cbc597"
+      }
+    },
+    "loop-assembly-drawings": {
+      "kind": "video",
+      "width": 640,
+      "height": 360,
+      "duration": 4.04,
+      "sources": [
+        {
+          "src": "/media/services/loop-assembly-drawings.webm",
+          "type": "video/webm; codecs=\"av01.0.03M.10\""
+        },
+        {
+          "src": "/media/services/loop-assembly-drawings.mp4",
+          "type": "video/mp4; codecs=\"avc1.64001e\""
+        }
+      ],
+      "poster": {
+        "kind": "image",
+        "width": 640,
+        "height": 360,
+        "avif": [
+          {
+            "w": 640,
+            "src": "/media/services/loop-assembly-drawings-poster-640.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 640,
+            "src": "/media/services/loop-assembly-drawings-poster-640.webp"
+          }
+        ],
+        "bg": "#121b27"
+      }
+    },
+    "loop-detailed-design": {
+      "kind": "video",
+      "width": 640,
+      "height": 360,
+      "duration": 4.04,
+      "sources": [
+        {
+          "src": "/media/services/loop-detailed-design.webm",
+          "type": "video/webm; codecs=\"av01.0.03M.10\""
+        },
+        {
+          "src": "/media/services/loop-detailed-design.mp4",
+          "type": "video/mp4; codecs=\"avc1.64001e\""
+        }
+      ],
+      "poster": {
+        "kind": "image",
+        "width": 640,
+        "height": 360,
+        "avif": [
+          {
+            "w": 640,
+            "src": "/media/services/loop-detailed-design-poster-640.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 640,
+            "src": "/media/services/loop-detailed-design-poster-640.webp"
+          }
+        ],
+        "bg": "#0c111c"
+      }
+    },
+    "loop-cfd": {
+      "kind": "video",
+      "width": 640,
+      "height": 360,
+      "duration": 4.52,
+      "sources": [
+        {
+          "src": "/media/services/loop-cfd.webm",
+          "type": "video/webm; codecs=\"av01.0.03M.10\""
+        },
+        {
+          "src": "/media/services/loop-cfd.mp4",
+          "type": "video/mp4; codecs=\"avc1.64001e\""
+        }
+      ],
+      "poster": {
+        "kind": "image",
+        "width": 640,
+        "height": 360,
+        "avif": [
+          {
+            "w": 640,
+            "src": "/media/services/loop-cfd-poster-640.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 640,
+            "src": "/media/services/loop-cfd-poster-640.webp"
+          }
+        ],
+        "bg": "#131b29"
+      }
+    },
+    "loop-pid-simulation": {
+      "kind": "video",
+      "width": 640,
+      "height": 360,
+      "duration": 4.52,
+      "sources": [
+        {
+          "src": "/media/services/loop-pid-simulation.webm",
+          "type": "video/webm; codecs=\"av01.0.03M.10\""
+        },
+        {
+          "src": "/media/services/loop-pid-simulation.mp4",
+          "type": "video/mp4; codecs=\"avc1.64001e\""
+        }
+      ],
+      "poster": {
+        "kind": "image",
+        "width": 640,
+        "height": 360,
+        "avif": [
+          {
+            "w": 640,
+            "src": "/media/services/loop-pid-simulation-poster-640.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 640,
+            "src": "/media/services/loop-pid-simulation-poster-640.webp"
+          }
+        ],
+        "bg": "#030817"
+      }
+    },
+    "loop-basic-engineering": {
+      "kind": "video",
+      "width": 640,
+      "height": 360,
+      "duration": 4.04,
+      "sources": [
+        {
+          "src": "/media/services/loop-basic-engineering.webm",
+          "type": "video/webm; codecs=\"av01.0.03M.10\""
+        },
+        {
+          "src": "/media/services/loop-basic-engineering.mp4",
+          "type": "video/mp4; codecs=\"avc1.64001e\""
+        }
+      ],
+      "poster": {
+        "kind": "image",
+        "width": 640,
+        "height": 360,
+        "avif": [
+          {
+            "w": 640,
+            "src": "/media/services/loop-basic-engineering-poster-640.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 640,
+            "src": "/media/services/loop-basic-engineering-poster-640.webp"
+          }
+        ],
+        "bg": "#0a0e18"
+      }
+    },
+    "loop-strength-calculations": {
+      "kind": "video",
+      "width": 640,
+      "height": 360,
+      "duration": 4.04,
+      "sources": [
+        {
+          "src": "/media/services/loop-strength-calculations.webm",
+          "type": "video/webm; codecs=\"av01.0.03M.10\""
+        },
+        {
+          "src": "/media/services/loop-strength-calculations.mp4",
+          "type": "video/mp4; codecs=\"avc1.64001e\""
+        }
+      ],
+      "poster": {
+        "kind": "image",
+        "width": 640,
+        "height": 360,
+        "avif": [
+          {
+            "w": 640,
+            "src": "/media/services/loop-strength-calculations-poster-640.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 640,
+            "src": "/media/services/loop-strength-calculations-poster-640.webp"
+          }
+        ],
+        "bg": "#0a0d18"
+      }
     }
   },
   "films": {

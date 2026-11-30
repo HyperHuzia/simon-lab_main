@@ -1,8 +1,10 @@
 // Web media: technical data (files, sizes, formats) comes from media.generated.json, written by
 // simon-lab-media/tools/web-export.mjs from reviewed, OCR-gated film material only. Words (alt text, captions) live
-// here, per language, so the export never carries copy and the site never carries source paths.
+// here, per language, so the export never carries copy and the site never carries source paths. The manifest is
+// imported as JSON with its import attribute, so Node loads this module too (scripts/check-services.mjs, through
+// src/data/loops.ts).
 import type { Lang } from '../i18n/config';
-import generated from './media.generated.json';
+import generated from './media.generated.json' with { type: 'json' };
 
 export type ImageSource = { w: number; src: string };
 /** A point on a still or clip, normalized to its frame (0–1 from the top-left corner). */
@@ -416,10 +418,81 @@ export const WORDS: Record<string, Localized> = {
     pl: { alt: 'Kadr z filmu: złożona pompa-mieszacz inline, korpus z kołnierzowym wlotem i wylotem, osłona sprzęgła i silnik na ramie.' },
     de: { alt: 'Ein Standbild aus dem Film: der zusammengebaute Inline-Pumpmischer, das Gehäuse mit Flanschein- und -auslass, der Kupplungsschutz und der Motor auf dem Grundrahmen.' },
   },
+  'film-schemat-pid': {
+    en: { alt: 'A still from the film: the P&ID of the caustic soda unit during the simulated batch, the tank partly filled, beside the batch program at its step of dosing NaOH from bags.' },
+    pl: { alt: 'Kadr z filmu: schemat P&ID węzła ługu sodowego w trakcie symulowanej szarży, zbiornik częściowo napełniony, obok program szarży na kroku dozowania NaOH z worków.' },
+    de: { alt: 'Ein Standbild aus dem Film: das R&I-Fließbild der Natronlauge-Anlage während der simulierten Charge, der Behälter teilweise gefüllt, daneben das Chargenprogramm beim Schritt der NaOH-Dosierung aus Säcken.' },
+  },
+  'film-basic-engineering': {
+    en: { alt: 'A still from the film: the caustic soda unit as a 3D model, the stirred tank with its cooling jacket, the pump line marked in green, the bucket elevator’s envelope marked in red, the bag dump station and the control cabinet.' },
+    pl: { alt: 'Kadr z filmu: węzeł ługu sodowego jako model 3D, zbiornik z mieszadłem i płaszczem chłodzącym, rurociąg pompy zaznaczony na zielono, obwiednia przenośnika kubełkowego zaznaczona na czerwono, stacja zasypu worków i szafa sterownicza.' },
+    de: { alt: 'Ein Standbild aus dem Film: die Natronlauge-Anlage als 3D-Modell, der Rührbehälter mit Kühlmantel, die Pumpenleitung grün markiert, die Hüllkurve des Becherwerks rot markiert, die Sackaufgabestation und der Schaltschrank.' },
+  },
+  'film-projekt-wykonawczy': {
+    en: { alt: 'A still from the film: the caustic soda unit as a detailed design, the bolted platform marked in orange, the welded column with its ladder in blue, beside them the stirred tank and the bag dump station.' },
+    pl: { alt: 'Kadr z filmu: węzeł ługu sodowego jako projekt wykonawczy, skręcany podest zaznaczony na pomarańczowo, spawana kolumna z drabiną na niebiesko, obok zbiornik z mieszadłem i stacja zasypu worków.' },
+    de: { alt: 'Ein Standbild aus dem Film: die Natronlauge-Anlage als Ausführungsplanung, die geschraubte Bühne orange markiert, die geschweißte Säule mit Leiter blau, daneben der Rührbehälter und die Sackaufgabestation.' },
+  },
+  'film-obliczenia-mes': {
+    en: { alt: 'A still from the film: the steel tower of a bucket elevator in the colours of its utilisation; the members have a large reserve, the base plates on the four feet are the warmest.' },
+    pl: { alt: 'Kadr z filmu: stalowa wieża podajnika kubełkowego w kolorach wykorzystania nośności; pręty mają duży zapas, najcieplejsze są blachy podstaw na czterech stopach.' },
+    de: { alt: 'Ein Standbild aus dem Film: der Stahlturm eines Becherwerks in den Farben seiner Ausnutzung; die Stäbe haben große Reserven, am wärmsten sind die Fußplatten an den vier Füßen.' },
+  },
+  'film-symulacja-cfd': {
+    en: { alt: 'A still from the film: the stirred tank cut open, the impeller on its shaft and the tracks of particles carried by the liquid.' },
+    pl: { alt: 'Kadr z filmu: przecięty zbiornik z mieszadłem, wirnik na wale i tory cząstek niesionych przez ciecz.' },
+    de: { alt: 'Ein Standbild aus dem Film: der aufgeschnittene Rührbehälter, das Rührorgan an seiner Welle und die Bahnen der Partikel, die die Flüssigkeit mitträgt.' },
+  },
   'doc-cfd-raport': {
     en: { alt: 'Page 12 of the example process report: the liquid velocity in two vertical sections and one horizontal section of the stirred tank, with the flow directions.' },
     pl: { alt: 'Strona 12 przykładowego raportu procesowego: prędkość cieczy w dwóch przekrojach pionowych i jednym poziomym zbiornika z mieszadłem, z kierunkami przepływu.' },
     de: { alt: 'Seite 12 des Beispiel-Prozessberichts: die Flüssigkeitsgeschwindigkeit in zwei senkrechten und einem waagerechten Schnitt des Rührbehälters, mit den Strömungsrichtungen.' },
+  },
+  // short silent looping scenes on the services hub (src/data/loops.ts): the media ids of the exported clips
+  'loop-cfd': {
+    en: { alt: 'Looping preview of a CFD flow simulation inside a stirred vessel.' },
+    pl: { alt: 'Zapętlona scenka symulacji przepływu CFD wewnątrz mieszalnika.' },
+    de: { alt: 'Wiederkehrende Szene einer CFD-Strömungssimulation in einem Rührbehälter.' },
+  },
+  'loop-process-concept': {
+    en: { alt: 'Looping preview of a sulfuric acid dilution plant placed in a scanned hall as a process concept.' },
+    pl: { alt: 'Zapętlona scenka koncepcji procesowej instalacji rozcieńczania kwasu siarkowego w zeskanowanej hali.' },
+    de: { alt: 'Wiederkehrende Szene eines Verfahrenskonzepts einer Schwefelsäure-Verdünnungsanlage in einer gescannten Halle.' },
+  },
+  'loop-detailed-design': {
+    en: { alt: 'Looping preview of a detailed plant design model with steel structures, control cabinet and cable routes.' },
+    pl: { alt: 'Zapętlona scenka modelu projektu wykonawczego z konstrukcjami stalowymi, szafą sterowniczą i trasami kablowymi.' },
+    de: { alt: 'Wiederkehrende Szene eines Ausführungsplanungsmodells mit Stahlbau, Schaltschrank und Kabeltrassen.' },
+  },
+  'loop-assembly-drawings': {
+    en: { alt: 'Looping preview of an inline pump-mixer assembled part by part from its 3D model.' },
+    pl: { alt: 'Zapętlona scenka pompy-mieszacza inline składanej część po części z modelu 3D.' },
+    de: { alt: 'Wiederkehrende Szene eines Inline-Pumpmischers, Teil für Teil aus dem 3D-Modell zusammengesetzt.' },
+  },
+  'loop-building-scan': {
+    en: { alt: 'Looping preview of a hall turning from a laser scan into a BIM model.' },
+    pl: { alt: 'Zapętlona scenka przejścia od skanu laserowego hali do modelu BIM.' },
+    de: { alt: 'Wiederkehrende Szene des Übergangs vom Laserscan einer Halle zum BIM-Modell.' },
+  },
+  'loop-plant-inventory': {
+    en: { alt: 'Looping preview of an existing process hall rebuilt as a 3D as-built model.' },
+    pl: { alt: 'Zapętlona scenka istniejącej hali odtworzonej jako powykonawczy model 3D.' },
+    de: { alt: 'Wiederkehrende Szene einer bestehenden Prozesshalle als Bestandsmodell in 3D.' },
+  },
+  'loop-pid-simulation': {
+    en: { alt: 'Looping preview of a P&ID with dynamic batch process simulation.' },
+    pl: { alt: 'Zapętlona scenka schematu P&ID z dynamiczną symulacją procesu.' },
+    de: { alt: 'Wiederkehrende Szene eines R&I-Fließbilds mit dynamischer Prozesssimulation.' },
+  },
+  'loop-basic-engineering': {
+    en: { alt: 'Looping preview of a process unit at the basic engineering stage in 3D.' },
+    pl: { alt: 'Zapętlona scenka węzła technologicznego na etapie basic engineeringu w 3D.' },
+    de: { alt: 'Wiederkehrende Szene einer Prozesseinheit im Stadium des Basic Engineering in 3D.' },
+  },
+  'loop-strength-calculations': {
+    en: { alt: 'Looping preview of a finite element strength calculation: the steel tower of a bucket elevator swaying in its first natural mode (exaggerated), beside a chart of its natural frequencies and the elevator’s excitation bands.' },
+    pl: { alt: 'Zapętlona scenka obliczeń wytrzymałościowych MES: stalowa wieża podajnika kubełkowego drga w pierwszej postaci własnej (przeskalowanej), obok wykres częstotliwości własnych i pasm wymuszeń od podajnika.' },
+    de: { alt: 'Wiederkehrende Szene einer Festigkeitsberechnung nach FEM: der Stahlturm eines Becherwerks schwingt in seiner ersten Eigenform (überhöht), daneben ein Diagramm der Eigenfrequenzen und der Anregungsbänder des Becherwerks.' },
   },
 };
 

@@ -1,0 +1,26 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:05.655
+Ein Verfahrensschema ist die Landkarte der Anlage:
+jeder Apparat, jedes Ventil und jede Messstelle.
+
+2
+00:00:06.167 --> 00:00:10.854
+Das Programm weiß, was womit verbunden ist, deshalb entstehen
+aus dem Schema sofort die Apparate- und Signallisten.
+
+3
+00:00:11.600 --> 00:00:16.661
+Dann ergänzen wir Rezeptur und Verriegelungen und
+fahren eine Charge am Modell, mit emulierter Steuerung.
+
+4
+00:00:16.900 --> 00:00:24.224
+Zu sehen sind Befüllen, Feststoffzugabe, Mischen und Kühlen, und die
+Diagramme zeigen Konzentration, Temperatur und Dosierung über die Zeit.
+
+5
+00:00:24.800 --> 00:00:27.679
+Fehler in der Ablaufsteuerung zeigen sich am
+Bildschirm und nicht bei der Inbetriebnahme.

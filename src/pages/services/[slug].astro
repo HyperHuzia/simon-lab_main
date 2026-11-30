@@ -1,7 +1,5 @@
 ---
-// /services/<slug>/: a product of the price list or one of the three service landing pages, from one route per
-// language so the two sets never claim the same pattern (servicePaths in src/data/services.ts).
-import ServiceDetail from '../../views/ServiceDetail.astro';
+// /services/<slug>/: one page per product of the price list (servicePaths in src/data/services.ts).
 import ServicePage from '../../views/ServicePage.astro';
 import { servicePaths, type ServicePageProps } from '../../data/services';
 
@@ -9,7 +7,7 @@ export function getStaticPaths() {
   return servicePaths('en');
 }
 
-const page = Astro.props as ServicePageProps;
+const { id } = Astro.props as ServicePageProps;
 ---
 
-{page.kind === 'product' ? <ServicePage lang="en" product={page.id} /> : <ServiceDetail lang="en" service={page.id} />}
+<ServicePage lang="en" product={id} />

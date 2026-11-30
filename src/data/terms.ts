@@ -9,7 +9,7 @@ import { VIEWER_FEE, formatMoney } from './price-list';
 
 export const COMPANY = { name: 'Simon Lab', legalName: 'Szymon Wojciechowski Simon-Lab', city: 'Zabrze' };
 /** the date of the terms' version (the owner's decisions), shown under both titles */
-export const TERMS_VERSION = '2026-11-28';
+export const TERMS_VERSION = '2026-11-30';
 
 const modules = import.meta.glob<{ terms?: TermsCopy }>('../content/terms/*.ts', { eager: true });
 const COPIES = Object.values(modules).flatMap((m) => (m.terms ? [m.terms] : []));
@@ -22,7 +22,7 @@ export function termsFor(lang: Lang): TermsCopy {
 
 const DATE_LOCALE: Record<Lang, string> = { en: 'en-GB', pl: 'pl-PL', de: 'de-DE' };
 
-/** the version's date in words: "28 listopada 2026", "28 November 2026", "28. November 2026" */
+/** the version's date in words: "30 listopada 2026", "30 November 2026", "30. November 2026" */
 export const versionDate = (lang: Lang) =>
   new Intl.DateTimeFormat(DATE_LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${TERMS_VERSION}T00:00:00Z`));
 

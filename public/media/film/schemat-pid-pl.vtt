@@ -1,0 +1,26 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:05.655
+Schemat technologiczny to mapa instalacji:
+każdy aparat, zawór i punkt pomiarowy.
+
+2
+00:00:06.167 --> 00:00:10.854
+Program wie, co jest z czym połączone, więc ze
+schematu od razu powstają listy aparatów i sygnałów.
+
+3
+00:00:11.600 --> 00:00:16.661
+Potem dopisujemy recepturę i blokady, i uruchamiamy
+szarżę na modelu, z emulowanym sterownikiem.
+
+4
+00:00:16.900 --> 00:00:24.224
+Widać napełnianie, zasyp, mieszanie i chłodzenie, a wykresy
+pokazują stężenie, temperaturę i dozowanie w czasie.
+
+5
+00:00:24.800 --> 00:00:27.679
+Błędy w sekwencji wychodzą na
+ekranie, a nie podczas rozruchu.

@@ -12,12 +12,12 @@ export const services: ServicesCopy = {
   hero: {
     eyebrow: 'Ingenieurleistungen',
     title: 'Machen Sie Ihre Anlage KI-nativ, schnell.',
+    lede: 'Simon Lab plant Chemieanlagen und berechnet ihre Apparate: von einer einzelnen Simulation bis zu vollständigen Ausführungsunterlagen. KI-gestützte Ingenieurarbeit liefert das Ergebnis günstiger und schneller, oft noch bevor im herkömmlichen Ablauf überhaupt erst das Angebot entsteht.',
     contact: 'Sie brauchen Unterstützung in der Planung oder der Verfahrenstechnik?',
   },
   priceList: {
     eyebrow: 'Nettopreise',
     title: 'Offene Preisliste',
-    note: 'Die Preisliste ist eine vorläufige Preisinformation für typische Aufträge. Simon Lab behält sich vor, konkrete Fälle individuell zu prüfen.',
     stage: 'Stufe {n}',
     byScope: 'Angebot je nach Umfang',
   },
@@ -25,11 +25,11 @@ export const services: ServicesCopy = {
     eyebrow: 'Zusammenarbeit',
     title: 'Grundsätze der Zusammenarbeit in Kürze',
     points: [
-      '**Vertraulichkeit.** Die Daten des Kunden sind ab ihrer ersten Übergabe vertraulich, ohne Unterschrift. Wir arbeiten mit KI-Modellen, aber **die Daten des Kunden werden nicht zum Training künstlicher Intelligenz weitergegeben**.',
+      '**Vertraulichkeit.** Die Daten des Kunden gelten ab ihrer ersten Übergabe als vertraulich. Simon Lab nutzt bei der Arbeit KI-Sprachmodelle, aber **die Daten des Kunden werden nie zum Training künstlicher Intelligenz weitergegeben**.',
       '**Löschung der Daten.** Der Kunde kann jederzeit die Löschung aller Projektdaten verlangen. **Wir löschen sie innerhalb von 48 Stunden.**',
-      '**Datensicherung.** Während der Zusammenarbeit werden die Projektdaten gesichert, sofern der Kunde nichts anderes bestimmt. Simon Lab bietet keine Aufbewahrung von Sicherungskopien als Leistung an und übernimmt dafür keine Gewähr.',
-      '**Form der Übergabe.** Die Ergebnisse übergeben wir elektronisch: ein Betrachter für 3D-Modelle, Dokumentation als PDF, Simulationsdateien, Renderings. **Papierdokumentation liefern wir nicht.**',
-      '**Abnahme.** Der Kunde hat **7 Arbeitstage**, um die übergebene Dokumentation abzunehmen oder Anmerkungen zu melden. Mängel, die vor der Abnahme gemeldet werden, beheben wir.',
+      '**Datensicherung.** Für die Durchführung wird das Projekt gesichert, sofern der Kunde nichts anderes bestimmt. Simon Lab bietet jedoch keine Aufbewahrung von Sicherungskopien als Leistung an und übernimmt dafür keine Gewähr.',
+      '**Form der Übergabe.** Die Ergebnisse übergeben wir elektronisch über einen freigegebenen Betrachter für 3D-Modelle, übermittelte Dokumentation als PDF, Simulationsdateien und Renderings. **Papierdokumentation liefern wir nicht.** Die Dokumentation prüft und unterzeichnet der projektleitende Ingenieur elektronisch.',
+      '**Abnahme.** Nach Abschluss der Arbeiten hat der Kunde **7 Arbeitstage**, um die übergebene Dokumentation abzunehmen oder Anmerkungen zu melden. Mängel, die vor der Abnahme gemeldet werden, beheben wir. Eine Änderung des ursprünglichen Umfangs wird individuell als Zusatzleistung angeboten.',
     ],
   },
   order: {
@@ -40,7 +40,6 @@ export const services: ServicesCopy = {
   },
   card: {
     supervisor: 'Jedes Projekt leitet und prüft ein Ingenieur mit Erfahrung in der Planung verfahrenstechnischer Anlagen und in der Instandhaltung.',
-    leadFrom: 'Die Fristen laufen ab unserer E-Mail, die bestätigt, dass die Daten vollständig sind.',
   },
   demos: {
     hala: 'Halle nach der Bestandsaufnahme',
@@ -171,7 +170,8 @@ export const services: ServicesCopy = {
       ],
       example: {
         title: 'Der Chargenablauf im Fließbild',
-        body: 'Ein Rührbehälter für Natronlauge: Befüllen, Feststoffzugabe und Mischen mit Kühlung, nachgespielt aus der Prozesssimulation; das Entleeren schließt die Schleife.',
+        body: 'Ein Rührbehälter für Natronlauge: ein halbminütiger Film über das Fließbild und eine Charge mit emulierter Steuerung, danach die Charge im Fließbild als Schleife: Befüllen, Feststoffzugabe und Mischen mit Kühlung, nachgespielt aus der Prozesssimulation; das Entleeren schließt die Schleife.',
+        batch: 'Die Charge als Schleife',
       },
     },
     'basic-engineering': {
@@ -189,7 +189,8 @@ export const services: ServicesCopy = {
       ],
       example: {
         title: 'Eine Anlage zum Ansetzen von Natronlauge',
-        body: 'Die Anlage im Stadium des Basic Engineering: Apparate und Rohrleitungen in einem 3D-Modell zum Drehen, der Stahlbau nur angedeutet.',
+        body: 'Ein halbminütiger Film, danach die Anlage im Stadium des Basic Engineering als 3D-Modell zum Drehen: Apparate und Rohrleitungen, der Stahlbau nur angedeutet.',
+        models: 'Die Anlage zum Drehen',
         pictures: 'Aus dem anonymisierten Demonstrationsprojekt: das R&I-Fließbild, der Prozessbericht, das 3D-Modell der Einheit und eine Rohrleitungsisometrie.',
       },
     },
@@ -208,7 +209,8 @@ export const services: ServicesCopy = {
       ],
       example: {
         title: 'Dieselbe Anlage als Ausführungsplanung',
-        body: 'Stahlbau, Bühnen, Schaltschrank, Kabeltrassen und 41 Kabel: ein 3D-Modell zum Drehen, wie es der Kunde erhält.',
+        body: 'Ein Film, dann ein 3D-Modell zum Drehen, wie es der Kunde erhält: Stahlbau, Bühnen, Schaltschrank, 41 Kabel und 15 Pneumatikleitungen entlang der vorhandenen Konstruktionen.',
+        models: 'Die Anlage zum Drehen',
         pictures: 'Aus dem anonymisierten Demonstrationsprojekt: der Schaltschrank, seine Leistungsstromkreise, die Zusammenbauzeichnung des Rührbehälters und die Stahlbauzeichnung.',
       },
     },
@@ -224,14 +226,15 @@ export const services: ServicesCopy = {
       receive: [
         'ein 3D-Modell (STEP)',
         'eine Zusammenbauzeichnung mit Hauptabmessungen und Anschlüssen (PDF, DXF)',
+        'Fertigungszeichnungen der Teile (PDF, DXF)',
         'eine Teile- und Materialliste',
         'grundlegende Auslegungsberechnungen, zum Beispiel Antrieb, Welle, Lagerung',
         'ein Datenblatt',
       ],
-      notIncluded: ['CFD-Simulation und FEM-Berechnungen (eigene Positionen der Preisliste)', 'Werkstattdokumentation mit Einzelteilzeichnungen', 'Abstimmungen mit der Überwachungsbehörde (in Polen UDT)'],
+      notIncluded: ['CFD-Simulation und FEM-Berechnungen (eigene Positionen der Preisliste)', 'Abstimmungen mit der Überwachungsbehörde (in Polen UDT)'],
       example: {
         title: 'Ein Inline-Pumpmischer mit 11\u00a0kW',
-        body: 'Die Maschine als 3D-Modell zum Drehen. Eine Schaltfläche unter dem Modell zerlegt sie in ihre Teile und legt sie nach Baugruppen auf Tischen aus.',
+        body: 'Ein kurzer Film setzt die Maschine Teil für Teil zusammen und endet mit ihrer Zusammenbauzeichnung und einem Satz von zwölf Zeichnungsblättern: Gesamtzusammenbau, Baugruppen, Fertigungszeichnungen der Teile und Stückliste. Danach die Maschine als 3D-Modell zum Drehen; eine Schaltfläche unter dem Modell zerlegt sie in ihre Teile und legt sie nach Baugruppen auf Tischen aus.',
         models: 'Die Maschine zum Drehen',
       },
     },

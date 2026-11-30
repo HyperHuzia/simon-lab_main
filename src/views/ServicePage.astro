@@ -1,12 +1,12 @@
 ---
-// One product of the price list (/services/<product>/): its icon, group (a project stage with its mark), name and
+// One product of the price list (/services/<product>/): its card's looping scene (or its icon where it has none), group (a project stage with its mark), name and
 // description, the supervising engineer (the owner's fixed sentence) and the applications it is made in, where they are
 // published; beside them the "from" price in the language's currency and what it is for (or "quoted by scope"), the
 // lead time and "Write to us" (`EmailReveal`: a click shows the selectable address, no mail draft). The page describes the service and does not
 // explain how its price or lead time is built: the price list's rules are on the terms page. Then what it is and when
 // it helps (where the copy has it), what the client hands over, receives and what it does not include, the example
-// where there is one, in this order: an example document (its page as a tile, the PDF on the demo host), cases as
-// text, a film from the site's own film server, a model to rotate from the demo host, the batch replayed on the
+// where there is one, in this order: a film from the site's own film server, an example document (its page as a tile,
+// the PDF on the demo host), cases as text, a model to rotate from the demo host, the batch replayed on the
 // homepage's drawing, the demonstration project's pictures; then the neighbouring products. Facts from
 // src/data/price-list.ts, words from src/content/services.
 import DemoViewer from '../components/DemoViewer.astro';
@@ -17,10 +17,12 @@ import BatchReplay from '../components/services/BatchReplay.astro';
 import DocumentTile from '../components/services/DocumentTile.astro';
 import ServiceFilm from '../components/services/ServiceFilm.astro';
 import ServiceIcon from '../components/services/ServiceIcon.astro';
+import ServiceLoop from '../components/services/ServiceLoop.astro';
 import { appById } from '../data/apps';
 import { DEMOS } from '../data/demos';
 import { DOCUMENTS } from '../data/documents';
 import { FILMS } from '../data/films';
+import { loopFor } from '../data/loops';
 import { media, ogImage, type Figure as FigureItem } from '../data/media';
 import { CURRENCY, amount, fillPrices, formatLead, formatMoney, listOf, stageOf } from '../data/price-list';
 import { catalogueFor, servicesFor } from '../data/services';
@@ -53,6 +55,8 @@ const unit = p.price ? fill(copy.units[p.price.unit]) : undefined;
 const lead = formatLead(p.lead, lang);
 const notIncluded = c.notIncluded ?? group.notIncluded ?? [];
 const stage = stageOf(p.id);
+// the same short scene the visitor saw on the service's card (the owner, 2026-11-30); the line icon where there is none
+const loop = loopFor(p.id);
 
 // "Made in the X and Y applications": the names link the application pages, each with its layer's dot
 const apps = p.apps.map((a) => {
@@ -105,7 +109,17 @@ const description = p.price ? `${c.description} ${ui('services.price')}: ${price
   <section class="hp-sec svc-hero" aria-labelledby="svc-title">
     <div class="svc-hero-copy">
       <a class="svc-back" href={path('/services/', lang)}>← {ui('services.all')}</a>
-      <div class="svc-icon" data-scene-trigger><ServiceIcon id={p.id} /></div>
+      {
+        loop ? (
+          <div class="svc-loop">
+            <ServiceLoop id={p.id} lang={lang} decorative />
+          </div>
+        ) : (
+          <div class="svc-icon" data-scene-trigger>
+            <ServiceIcon id={p.id} />
+          </div>
+        )
+      }
       <p class="hp-eyebrow">
         {group.name}
         {stage && <span class="svc-stage">{copy.priceList.stage.replace('{n}', String(stage))}</span>}
@@ -204,6 +218,12 @@ const description = p.price ? `${c.description} ${ui('services.price')}: ${price
           </h2>
           {example.body && <p class="hp-lede">{example.body}</p>}
         </header>
+        {film && (
+          <div class="svc-block">
+            {c.example && <h3>{film.title[lang]}</h3>}
+            <ServiceFilm film={filmKey!} lang={lang} title={film.title[lang]} />
+          </div>
+        )}
         {doc && (
           <div class="svc-block svc-gallery">
             <DocumentTile doc={doc} lang={lang} />
@@ -216,12 +236,6 @@ const description = p.price ? `${c.description} ${ui('services.price')}: ${price
             ))}
           </ul>
         )}
-        {film && (
-          <div class="svc-block">
-            {c.example && <h3>{film.title[lang]}</h3>}
-            <ServiceFilm film={filmKey!} lang={lang} title={film.title[lang]} />
-          </div>
-        )}
         {demo && (
           <div class="svc-block">
             {film && example.models && <h3>{example.models}</h3>}
@@ -230,6 +244,7 @@ const description = p.price ? `${c.description} ${ui('services.price')}: ${price
         )}
         {batch && (
           <div class="svc-block">
+            {film && example.batch && <h3>{example.batch}</h3>}
             <BatchReplay lang={lang} />
           </div>
         )}
@@ -300,6 +315,15 @@ const description = p.price ? `${c.description} ${ui('services.price')}: ${price
   .svc-icon {
     width: clamp(7rem, 5.5rem + 5vw, 9.5rem);
     margin: 0 0 1.25rem;
+  }
+
+  /* the card's looping scene, where the service has one: 16:9, rounded like the cards */
+  .svc-loop {
+    width: min(100%, clamp(15rem, 11rem + 10vw, 21rem));
+    margin: 0 0 1.5rem;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgb(238 241 246 / 0.12);
   }
 
   .svc-back:hover {
@@ -493,7 +517,7 @@ const description = p.price ? `${c.description} ${ui('services.price')}: ${price
     background: var(--text-4);
   }
 
-  /* the example's blocks one under another: the document, the cases, the film, the model, the batch, the pictures */
+  /* the example's blocks one under another: the film, the document, the cases, the model, the batch, the pictures */
   .svc-block + .svc-block {
     margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
   }

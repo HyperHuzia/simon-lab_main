@@ -1,18 +1,21 @@
 ---
 // The engineering services page (/services/), where "Services" in the header leads, in four parts and nothing more:
-// the owner's slogan with the supervising engineer under it and a contact block beside it (under it on a phone); the
-// open price list as tiles in their groups (each tile links its page and shows its "from" price), with the notes and the
-// terms' link under them; the terms of cooperation in brief, with the links to the terms and to the confidentiality
-// terms; the invitation to write, with one "Write to us" (no form). Both "Write to us" buttons are `EmailReveal`: a
-// click shows the selectable address in the button's place, with no mail draft (the contact rule, AGENTS.md); the
-// closing block keeps the id `zapytanie`, where an ad's sitelink leads.
+// the owner's slogan with the three-sentence lead under it, a calm mosaic of looping scenes on the right fading into
+// the background towards the headline, and the contact block (under it on a phone); the open price list as expanding
+// cards in their groups, nothing under them; the terms of cooperation in brief, with the two legal documents one per
+// line (the general terms of order execution, the general terms of confidentiality); the invitation to write, with
+// one "Write to us" (no form).
+// Both "Write to us" buttons are `EmailReveal`: a click shows the selectable address in the button's place, with no
+// mail draft (the contact rule, AGENTS.md); the closing block keeps the id `zapytanie`, where an ad's sitelink leads.
 // The price list's rules (the process unit, the double rate, the project stages) are on the terms page. Copy from
 // src/content/services (per language), prices from src/data/price-list.ts.
 import EmailReveal from '../components/EmailReveal.astro';
 import Icon from '../components/Icon.astro';
 import Rich from '../components/services/Rich.astro';
+import ServiceLoop from '../components/services/ServiceLoop.astro';
 import ServiceTiles from '../components/services/ServiceTiles.astro';
 import Slogan from '../components/Slogan.astro';
+import { HERO_LOOPS, loopFor } from '../data/loops';
 import { ogImage } from '../data/media';
 import { CURRENCY, amount, fillPrices } from '../data/price-list';
 import { catalogueFor, servicesFor } from '../data/services';
@@ -28,6 +31,7 @@ interface Props {
 const { lang } = Astro.props;
 const ui = t(lang);
 const copy = servicesFor(lang);
+const heroLoops = HERO_LOOPS.filter((id) => Boolean(loopFor(id)));
 const site = import.meta.env.SITE ?? 'https://simon-lab.org';
 const url = (route: string) => new URL(path(route, lang), site).href;
 // the services offered by the organization the homepage describes: one Offer per product, in this page's currency,
@@ -63,12 +67,31 @@ const jsonLd = {
 ---
 
 <Base lang={lang} route="/services/" title={copy.meta.title} description={copy.meta.description} ogImage={ogImage('default')} jsonLd={jsonLd} markdown="/services.md">
-  <section class="hp-sec sv-hero" aria-labelledby="sv-title">
+  <section class:list={['hp-sec sv-hero', { 'sv-hero--has-mosaic': heroLoops.length > 0 }]} aria-labelledby="sv-title">
     <header class="hp-head">
       <p class="hp-eyebrow">{copy.hero.eyebrow}</p>
       <h1 class="hp-title" id="sv-title"><Slogan text={copy.hero.title} /></h1>
-      <p class="hp-lede">{copy.card.supervisor}</p>
+      <p class="hp-lede">
+        {copy.hero.lede}
+        {' '}
+        {copy.card.supervisor}
+      </p>
     </header>
+
+    {
+      heroLoops.length > 0 && (
+        <div class="sv-hero-mosaic" aria-hidden="true">
+          <div class="sv-mosaic-grid" data-count={heroLoops.length}>
+            {heroLoops.map((id, i) => (
+              <div class={`sv-mosaic-tile sv-mosaic-tile--${i}`}>
+                <ServiceLoop id={id} lang={lang} decorative />
+              </div>
+            ))}
+          </div>
+        </div>
+      )
+    }
+
     <aside class="card sv-contact" aria-label={copy.order.write}>
       <p>{copy.hero.contact}</p>
       <EmailReveal label={copy.order.write} />
@@ -81,16 +104,6 @@ const jsonLd = {
       <h2 class="hp-title" id="sv-prices-title">{copy.priceList.title}</h2>
     </header>
     <ServiceTiles lang={lang} />
-    <div class="sv-notes">
-      <p>{copy.card.leadFrom}</p>
-      <p>{copy.priceList.note}</p>
-      <p>
-        <a class="hp-more" href={path('/services/terms/', lang)}>
-          {ui('services.terms')}
-          <Icon name="arrow-right" size={15} />
-        </a>
-      </p>
-    </div>
   </section>
 
   {/* the terms of cooperation in brief: each point starts with its lead in bold */}
@@ -131,25 +144,117 @@ const jsonLd = {
 </Base>
 
 <style>
-  /* the slogan on the left, the contact block beside it; on a phone the block comes under it */
+  /* Slogan and three-sentence lead on the left; on the right a calm staggered mosaic of loops fading into the
+     background towards the headline, with the contact card cleanly beneath it (zero overlap with motion) */
   .sv-hero {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
     align-items: end;
-    gap: 2rem clamp(2rem, 5vw, 5rem);
-    padding-top: clamp(3rem, 2rem + 5vw, 6.5rem);
+    gap: 1.5rem clamp(2rem, 4.5vw, 4rem);
+    padding-top: clamp(2.75rem, 1.8rem + 4.5vw, 5.5rem);
+    padding-bottom: 0.5rem;
+  }
+
+  .sv-hero--has-mosaic {
+    grid-template-rows: auto auto;
+    align-items: start;
   }
 
   .sv-hero .hp-head {
+    position: relative;
+    z-index: 2;
+    max-width: 39rem;
     margin-bottom: 0;
+  }
+
+  .sv-hero--has-mosaic .hp-head {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    align-self: center;
   }
 
   .sv-hero .hp-title {
     font-size: var(--fs-3xl);
   }
 
+  .sv-hero .hp-lede {
+    max-width: 37.5rem;
+  }
+
+  .sv-hero-mosaic {
+    grid-column: 2;
+    grid-row: 1;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0.88;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.45) 12%, rgb(0 0 0 / 0.92) 32%, #000 50%);
+    mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.45) 12%, rgb(0 0 0 / 0.92) 32%, #000 50%);
+  }
+
+  .sv-mosaic-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.35rem 0.25rem 0.35rem 1.35rem;
+  }
+
+  .sv-mosaic-tile {
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgb(238 241 246 / 0.12);
+  }
+
+  .sv-mosaic-tile--0 {
+    grid-column: 1 / 8;
+    transform: rotate(-1.2deg) translateY(0.15rem);
+  }
+
+  .sv-mosaic-tile--1 {
+    grid-column: 8 / 13;
+    transform: rotate(1deg) translateY(-0.25rem);
+  }
+
+  .sv-mosaic-tile--2 {
+    grid-column: 2 / 7;
+    transform: rotate(0.9deg) translateY(-0.15rem);
+  }
+
+  .sv-mosaic-tile--3 {
+    grid-column: 7 / 13;
+    transform: rotate(-1deg) translateY(0.15rem);
+  }
+
+  .sv-mosaic-grid[data-count='3'] .sv-mosaic-tile--2 {
+    grid-column: 3 / 10;
+    transform: rotate(0.8deg) translateY(-0.1rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sv-mosaic-tile,
+    .sv-mosaic-grid[data-count='3'] .sv-mosaic-tile--2 {
+      transform: none;
+    }
+  }
+
+  :global(html[data-calm]) .sv-mosaic-tile,
+  :global(html[data-calm]) .sv-mosaic-grid[data-count='3'] .sv-mosaic-tile--2 {
+    transform: none;
+  }
+
   .sv-contact {
-    padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    position: relative;
+    z-index: 2;
+    padding: clamp(1.25rem, 1rem + 1vw, 1.65rem);
+    background: color-mix(in srgb, var(--bg-raised) 96%, var(--bg));
+    border-color: var(--line-strong);
+  }
+
+  .sv-hero--has-mosaic .sv-contact {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
   }
 
   .sv-contact > p {
@@ -160,22 +265,6 @@ const jsonLd = {
 
   .sv-contact :global(.email-contact) {
     margin-top: 1.25rem;
-  }
-
-  .sv-notes {
-    max-width: 46rem;
-    margin-top: 1.5rem;
-    font-size: var(--fs-sm);
-    line-height: 1.6;
-    color: var(--text-3);
-  }
-
-  .sv-notes p {
-    margin: 0 0 0.6rem;
-  }
-
-  .sv-notes .hp-more {
-    margin-top: 0.6rem;
   }
 
   /* the short terms: one point per line, a line between, the lead in bold */
@@ -200,11 +289,11 @@ const jsonLd = {
     font-weight: 600;
   }
 
-  /* the two legal pages, side by side, one under the other on a phone */
+  /* the two legal documents, one per line */
   .sv-terms {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem 2.5rem;
+    display: grid;
+    justify-items: start;
+    gap: 0.9rem;
     margin: 1.75rem 0 0;
   }
 
@@ -213,9 +302,43 @@ const jsonLd = {
   }
 
   @media (max-width: 1023px) {
-    .sv-hero {
+    .sv-hero,
+    .sv-hero--has-mosaic {
       grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
       align-items: start;
+      gap: 1.5rem;
+    }
+
+    .sv-hero--has-mosaic .hp-head,
+    .sv-hero-mosaic,
+    .sv-hero--has-mosaic .sv-contact {
+      grid-column: 1;
+      grid-row: auto;
+    }
+
+    .sv-hero-mosaic {
+      opacity: 0.9;
+      -webkit-mask-image: linear-gradient(to bottom, #000 60%, rgb(0 0 0 / 0.78) 100%);
+      mask-image: linear-gradient(to bottom, #000 60%, rgb(0 0 0 / 0.78) 100%);
+    }
+
+    .sv-mosaic-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+      padding: 0;
+      gap: 0.55rem;
+    }
+
+    .sv-mosaic-grid .sv-mosaic-tile,
+    .sv-mosaic-grid[data-count='3'] .sv-mosaic-tile--2 {
+      grid-column: auto;
+      transform: none;
+      border-radius: var(--radius-sm);
+    }
+
+    .sv-mosaic-tile--3 {
+      display: none;
     }
 
     .sv-contact {

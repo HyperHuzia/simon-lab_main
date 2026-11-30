@@ -29,9 +29,10 @@ export interface ProductCopy {
   /** its own list; a product without one shows its group's */
   notIncluded?: string[];
   /** the example: a title and a line, or cases as text; its document, film, model, batch and pictures come from the data;
-   * `models` heads the model to rotate when a film comes first, `pictures` the pictures when a model comes first. A
-   * product whose example is a film alone needs none: the film's title heads it */
-  example?: { title: string; body?: string; items?: string[]; models?: string; pictures?: string };
+   * `models` heads the model to rotate and `batch` the batch replayed on the drawing when a film comes first,
+   * `pictures` the pictures when a model comes first. A product whose example is a film alone needs none: the film's
+   * title heads it */
+  example?: { title: string; body?: string; items?: string[]; models?: string; batch?: string; pictures?: string };
 }
 
 export interface GroupCopy {
@@ -45,14 +46,13 @@ export interface GroupCopy {
 export interface ServicesCopy {
   lang: Lang;
   meta: { title: string; description: string };
-  /** the slogan; under it the supervising engineer (card.supervisor), beside it a question and "Write to us" */
-  hero: { eyebrow: string; title: string; contact: string };
-  /** the price list as tiles, grouped, each a link to its page; under them the notes and the terms' link */
+  /** the slogan; under it the hero intro + supervising engineer (card.supervisor), beside it the mosaic and contact box */
+  hero: { eyebrow: string; title: string; lede: string; contact: string };
+  /** the price list as expanding cards, grouped; nothing under them (the owner, 2026-11-30: the pricing note and the
+   * lead times' start live in the terms, the short terms of cooperation follow) */
   priceList: {
     eyebrow: string;
     title: string;
-    /** the pricing note (the owner's) */
-    note: string;
     /** the small mark above the name of a project stage's tile and page: "Stage {n}" */
     stage: string;
     /** in place of a price, for a service quoted by its scope */
@@ -68,8 +68,6 @@ export interface ServicesCopy {
   card: {
     /** the supervising engineer (the owner's fixed sentence), also under the services page's slogan */
     supervisor: string;
-    /** where the lead times count from (under the price list) */
-    leadFrom: string;
   };
   /** the models to rotate (src/data/demos.ts): each model's name, the viewer's title */
   demos: Record<DemoId, string>;

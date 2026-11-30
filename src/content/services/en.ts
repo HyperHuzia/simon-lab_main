@@ -18,12 +18,12 @@ export const services: ServicesCopy = {
   hero: {
     eyebrow: 'Engineering services',
     title: 'Make your plant AI-native, fast.',
+    lede: 'Simon Lab designs chemical plants and calculates their apparatus: from a single simulation to a complete set of detailed design documents. AI-assisted engineering delivers the result cheaper and faster, often before a traditional process would have produced the quote alone.',
     contact: 'Looking for support in design or chemical engineering?',
   },
   priceList: {
     eyebrow: 'Net prices',
     title: 'Open price list',
-    note: 'The price list is preliminary price information for typical orders. Simon Lab reserves the right to consider specific cases individually.',
     stage: 'Stage {n}',
     byScope: 'quoted by scope',
   },
@@ -31,11 +31,11 @@ export const services: ServicesCopy = {
     eyebrow: 'Working together',
     title: 'Terms of cooperation in brief',
     points: [
-      '**Confidentiality.** The client’s data is confidential from its first handover, without a signature. We work with AI models, but **the client’s data is not shared for training artificial intelligence**.',
+      '**Confidentiality.** The client’s data is treated as confidential from its first handover. Simon Lab uses AI language models in its work, but **the client’s data is never shared for training artificial intelligence**.',
       '**Deleting the data.** The client may ask at any time for all the project’s data to be deleted. **We delete it within 48 hours.**',
-      '**Backups.** During the cooperation the project’s data is backed up, unless the client decides otherwise. Simon Lab does not provide a backup storage service and does not guarantee one.',
-      '**Form of delivery.** We deliver the results electronically: a 3D model viewer, PDF documentation, simulation files, renderings. **We do not deliver paper documentation.**',
-      '**Acceptance.** The client has **7 working days** to accept the delivered documentation or to report remarks. We correct defects reported before acceptance.',
+      '**Backups.** For the purpose of the work the project is backed up, unless the client decides otherwise. Simon Lab does not, however, provide backup storage services and does not guarantee backups.',
+      '**Form of delivery.** We deliver the results electronically through a shared 3D model viewer, PDF documentation sent to the client, simulation files and renderings. **We do not deliver paper documentation.** The documentation is checked and signed electronically by the engineer leading the project.',
+      '**Acceptance.** After the work is completed, the client has **7 working days** to accept the delivered documentation or to report remarks. We correct defects reported before acceptance. A change to the original scope is quoted individually as additional work.',
     ],
   },
   order: {
@@ -46,7 +46,6 @@ export const services: ServicesCopy = {
   },
   card: {
     supervisor: 'Every project is led and checked by an engineer with experience in process plant design and in plant maintenance.',
-    leadFrom: 'Lead times count from our email confirming that the data is complete.',
   },
   demos: {
     hala: 'Hall after the survey',
@@ -177,7 +176,8 @@ export const services: ServicesCopy = {
       ],
       example: {
         title: 'The course of a batch on the diagram',
-        body: 'A caustic soda mixer: filling, dosing the solids and mixing with cooling, replayed from the process simulation; emptying closes the loop.',
+        body: 'A caustic soda mixer: a half-minute film of the diagram and of a batch run with an emulated controller, then the batch on the diagram in a loop: filling, dosing the solids and mixing with cooling, replayed from the process simulation; emptying closes the loop.',
+        batch: 'The batch in a loop',
       },
     },
     'basic-engineering': {
@@ -195,7 +195,8 @@ export const services: ServicesCopy = {
       ],
       example: {
         title: 'A caustic soda preparation unit',
-        body: 'The unit at the basic engineering stage: apparatus and piping in a 3D model to rotate, the structures only indicated.',
+        body: 'A half-minute film, then the unit at the basic engineering stage as a 3D model to rotate: apparatus and piping, the structures only indicated.',
+        models: 'The unit to rotate',
         pictures: 'From the anonymized demonstration project: the P&ID, the process report, the 3D model of the unit and a piping isometric.',
       },
     },
@@ -214,7 +215,8 @@ export const services: ServicesCopy = {
       ],
       example: {
         title: 'The same unit as the detailed design',
-        body: 'Structures, platforms, the control cabinet, cable trays and 41 cables: a 3D model to rotate, like the one the client receives.',
+        body: 'A film, then a 3D model to rotate, like the one the client receives: structures, platforms, the control cabinet, 41 cables and 15 pneumatic lines run along the existing structures.',
+        models: 'The unit to rotate',
         pictures: 'From the anonymized demonstration project: the control cabinet, its power circuits, the mixer’s assembly drawing and the support structure drawing.',
       },
     },
@@ -230,14 +232,15 @@ export const services: ServicesCopy = {
       receive: [
         'a 3D model (STEP)',
         'an assembly drawing with overall dimensions and connections (PDF, DXF)',
+        'detail drawings of the parts (PDF, DXF)',
         'a list of parts and materials',
         'basic selection calculations, for example drive, shaft, bearings',
         'a data sheet',
       ],
-      notIncluded: ['the CFD simulation and the FEM calculations (separate items of the price list)', 'workshop documentation with detail drawings of the parts', 'approvals by the technical inspection authority (UDT in Poland)'],
+      notIncluded: ['the CFD simulation and the FEM calculations (separate items of the price list)', 'approvals by the technical inspection authority (UDT in Poland)'],
       example: {
         title: 'An 11\u00a0kW inline pump-mixer',
-        body: 'The machine as a 3D model to rotate. A button under the model takes it apart and lays the parts out on tables by subassembly.',
+        body: 'A short film assembles the machine part by part and ends on its assembly drawing and a set of twelve drawing sheets: the general assembly, the subassemblies, the detail drawings of the parts and the bill of materials. Then the machine as a 3D model to rotate; a button under the model takes it apart and lays the parts out on tables by subassembly.',
         models: 'The machine to rotate',
       },
     },

@@ -1,11 +1,9 @@
 // The services pages in each language. Every src/content/services/<lang>.ts that exports `services` is picked up; a
 // language without its own file falls back to English. The catalogue joins the price list's facts
-// (src/data/price-list.ts) with that copy, in the order of the price list. The three service landing pages
-// (src/content/services/offers.ts) share the products' route (servicePaths).
+// (src/data/price-list.ts) with that copy, in the order of the price list.
 import type { ProductCopy, ServicesCopy } from '../content/services/types';
 import type { Lang } from '../i18n/config';
-import { SERVICE_IDS, SERVICE_SLUGS, type ServiceId } from '../i18n/service-routes';
-import { GROUPS, PRODUCTS, type GroupId, type Product, type ProductId } from './price-list';
+import { GROUPS, PRODUCTS, SERVICE_REDIRECT_SLUGS, type GroupId, type Product, type ProductId } from './price-list';
 
 const modules = import.meta.glob<{ services?: ServicesCopy }>('../content/services/*.ts', { eager: true });
 const COPIES = Object.values(modules).flatMap((m) => (m.services ? [m.services] : []));
@@ -34,21 +32,18 @@ export function groupsFor(lang: Lang): { id: GroupId; items: CatalogueItem[] }[]
   return GROUPS.map((id) => ({ id, items: items.filter((p) => p.group === id) }));
 }
 
-/** what a page under /services/<slug>/ shows: a product of the price list, or one of the three service landing pages */
-export type ServicePageProps = { kind: 'product'; id: ProductId } | { kind: 'offer'; id: ServiceId };
+export type ServicePageProps = { id: ProductId };
 
 /** the static paths of /services/<slug>/ in a language, for its one dynamic route (src/pages/[lang/]services/[slug].astro):
- * every product of the price list, its id as the slug in every language (ServicePage), and the three service landing
- * pages the ads lead to, under their localized slugs (src/i18n/service-routes.ts, ServiceDetail). One route serves both
- * sets, so two routes never claim the same pattern; a slug that both sets, or a static page beside them, would name is
- * an error here, before it can become a collision */
+ * every product of the price list, its id as the slug in every language (ServicePage). Fails if any product slug would
+ * collide with another product, a static page beside them (terms, confidentiality), or one of the retired landing-page
+ * redirect slugs under public/. */
 export function servicePaths(lang: Lang): { params: { slug: string }; props: ServicePageProps }[] {
-  const products = PRODUCTS.map((p) => ({ params: { slug: p.id as string }, props: { kind: 'product', id: p.id } as ServicePageProps }));
-  const offers = SERVICE_IDS.map((id) => ({ params: { slug: SERVICE_SLUGS[id][lang] }, props: { kind: 'offer', id } as ServicePageProps }));
-  const taken = new Set<string>(['terms', 'confidentiality']);
-  for (const { params } of [...products, ...offers]) {
+  const products = PRODUCTS.map((p) => ({ params: { slug: p.id as string }, props: { id: p.id } }));
+  const taken = new Set<string>(['terms', 'confidentiality', ...SERVICE_REDIRECT_SLUGS[lang]]);
+  for (const { params } of products) {
     if (taken.has(params.slug)) throw new Error(`services: the slug "${params.slug}" names two pages in ${lang}`);
     taken.add(params.slug);
   }
-  return [...products, ...offers];
+  return products;
 }

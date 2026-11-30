@@ -68,20 +68,21 @@ export interface Product {
   travel?: true;
   /** where the work is made; none for services whose application is not published yet */
   apps: AppId[];
-  /** the example, in this order on the page: a document (a key of src/data/documents.ts), a film (a key of
-   * src/data/films.ts, shown once it is registered there), a model to rotate (src/data/demos.ts), the batch replayed on
-   * the homepage's drawing (`batch`), pictures (ids of src/data/media.ts, only what the export already holds) */
+  /** the example, in this order on the page: a film (a key of src/data/films.ts, shown once it is registered there), a
+   * document (a key of src/data/documents.ts), a model to rotate (src/data/demos.ts), the batch replayed on the
+   * homepage's drawing (`batch`), pictures (ids of src/data/media.ts, only what the export already holds) */
   example?: { doc?: string; film?: string; demo?: DemoId; batch?: true; media?: string[] };
 }
 
 export const PRODUCTS: Product[] = [
   // 1. calculations and simulations
-  // the example report of a mixer with its CFD simulation, from the demo host
-  { id: 'cfd', group: 'calculations', price: { from: PRICE.a, unit: 'apparatus' }, lead: { hours: 24 }, apps: ['mechgraph'], example: { doc: 'raport-cfd' } },
-  { id: 'strength-calculations', group: 'calculations', price: { from: PRICE.a, unit: 'structure' }, lead: { hours: 24 }, apps: ['mechgraph'] },
+  // the half-minute film, then the example report of a mixer with its CFD simulation, both from the demo host
+  { id: 'cfd', group: 'calculations', price: { from: PRICE.a, unit: 'apparatus' }, lead: { hours: 24 }, apps: ['mechgraph'], example: { film: 'symulacja-cfd', doc: 'raport-cfd' } },
+  // the half-minute film of the steel tower of a bucket elevator
+  { id: 'strength-calculations', group: 'calculations', price: { from: PRICE.a, unit: 'structure' }, lead: { hours: 24 }, apps: ['mechgraph'], example: { film: 'obliczenia-mes' } },
   // 2. plant design, per process unit: the P&ID first, then the three stages in their order (STAGES)
-  // the batch on the diagram, in a loop while in view
-  { id: 'pid-simulation', group: 'plant-design', price: { from: PRICE.b, unit: 'process-unit' }, lead: { weeks: 1, from: true }, apps: ['processview'], example: { batch: true } },
+  // the half-minute film, then the batch on the diagram, in a loop while in view
+  { id: 'pid-simulation', group: 'plant-design', price: { from: PRICE.b, unit: 'process-unit' }, lead: { weeks: 1, from: true }, apps: ['processview'], example: { film: 'schemat-pid', batch: true } },
   {
     id: 'process-concept',
     group: 'plant-design',
@@ -97,8 +98,9 @@ export const PRODUCTS: Product[] = [
     price: { from: PRICE.c, unit: 'process-unit' },
     lead: { weeks: 2 },
     apps: ['processview', 'mechgraph', 'plantmesh'],
-    // the demonstration project's unit as a model to rotate, then the P&ID, the process report, the 3D model, an isometric
-    example: { demo: 'naoh-basic', media: ['doc-17', 'doc-01', 'pm-final', 'doc-09'] },
+    // the half-minute film, then the demonstration project's unit as a model to rotate, then the P&ID, the process
+    // report, the 3D model, an isometric
+    example: { film: 'basic-engineering', demo: 'naoh-basic', media: ['doc-17', 'doc-01', 'pm-final', 'doc-09'] },
   },
   {
     id: 'detailed-design',
@@ -106,8 +108,8 @@ export const PRODUCTS: Product[] = [
     price: { from: PRICE.d, unit: 'process-unit' },
     lead: { months: 1 },
     apps: ['mechgraph', 'iongrid', 'plantmesh'],
-    // the same unit as the detailed design to rotate, then the cabinet and the drawings
-    example: { demo: 'naoh-wykonawczy', media: ['ig-open', 'doc-16', 'doc-06', 'doc-11'] },
+    // the film, then the same unit as the detailed design to rotate, then the cabinet and the drawings
+    example: { film: 'projekt-wykonawczy', demo: 'naoh-wykonawczy', media: ['ig-open', 'doc-16', 'doc-06', 'doc-11'] },
   },
   // 3. machines and automation
   // the film of the machine assembled part by part, then the inline pump-mixer to rotate (and take apart, in its own viewer)
@@ -135,6 +137,13 @@ export const VIEWER_FEE: Money = { PLN: 50, EUR: 10 };
 export const SCAN_AREA = 1000;
 /** the stages of one process unit, each a separate order, in their order: the tiles and pages mark them "Stage 1–3" */
 export const STAGES: ProductId[] = ['process-concept', 'basic-engineering', 'detailed-design'];
+
+/** retired service landing-page slugs kept as static redirect pages under public/ (reserved against slug collisions) */
+export const SERVICE_REDIRECT_SLUGS: Record<Lang, readonly string[]> = {
+  en: ['process-engineering', 'automation', 'tanks-mixing'],
+  pl: ['instalacje-procesowe', 'automatyka', 'zbiorniki-mieszalniki'],
+  de: ['verfahrenstechnik', 'automatisierung', 'behaelter-ruehrwerke'],
+};
 
 export const productById = (id: string) => PRODUCTS.find((p) => p.id === id);
 

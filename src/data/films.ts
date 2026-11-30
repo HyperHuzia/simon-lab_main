@@ -50,15 +50,70 @@ export const FILMS: Record<string, Film> = {
     subtitles: subtitles('skan-i-inwentaryzacja'),
     title: { pl: 'Film: od skanu do modelu w pół minuty', en: 'Film: from the scan to the model in half a minute', de: 'Film: vom Scan zum Modell in einer halben Minute' },
   },
-  // a machine assembled part by part: the inline pump-mixer as a model, its shaft, seal and rotor, the tool paths, the
-  // assembly without clashes, the drawings and the parts list
+  // a machine assembled part by part: the inline pump-mixer's parts laid out by sub-assembly, its shaft, seal and rotor,
+  // the tool paths, the assembly without clashes, then its assembly drawing and the set of twelve drawing sheets (on the
+  // host: 1280 × 720, 7 029 132 bytes)
   'rysunki-zlozeniowe': {
-    file: 'rysunki-zlozeniowe.1ba3fa80.mp4',
+    file: 'rysunki-zlozeniowe.ea5b7955.mp4',
     poster: 'film-rysunki-zlozeniowe',
-    duration: 39.07,
+    duration: 42.82,
     narration: 'pl',
     subtitles: subtitles('rysunki-zlozeniowe'),
     title: { pl: 'Film: maszyna złożona część po części', en: 'Film: a machine assembled part by part', de: 'Film: eine Maschine, Teil für Teil zusammengesetzt' },
+  },
+  // the CFD simulation of an apparatus: the stirred tank cut open with its particle tracks, the velocity sections, the
+  // inline mixer where oil and water meet, the report's results (on the host: 1280 × 720, 5 288 551 bytes)
+  'symulacja-cfd': {
+    file: 'symulacja-cfd.33809db5.mp4',
+    poster: 'film-symulacja-cfd',
+    duration: 31.23,
+    narration: 'pl',
+    subtitles: subtitles('symulacja-cfd'),
+    title: { pl: 'Symulacja CFD aparatu', en: 'CFD simulation of an apparatus', de: 'CFD-Simulation eines Apparats' },
+  },
+  // the P&ID with process simulation: the diagram as the map of the plant, the lists from it, the recipe and the
+  // interlocks, the batch on the model with an emulated controller and its charts (on the host: 1280 × 720,
+  // 4 036 892 bytes)
+  'schemat-pid': {
+    file: 'schemat-pid.b976e920.mp4',
+    poster: 'film-schemat-pid',
+    duration: 29.74,
+    narration: 'pl',
+    subtitles: subtitles('schemat-pid'),
+    title: { pl: 'Schemat P&ID z symulacją procesu', en: 'P&ID with process simulation', de: 'R&I-Fließbild mit Prozesssimulation' },
+  },
+  // the basic engineering: the unit's sparse model first with the P&ID in its own window, the selection from the
+  // diagram and the balance, the main apparatus checked, the unit in 3D with clash detection, the isometrics and
+  // schedules (on the host: 1280 × 720, 3 717 204 bytes)
+  'basic-engineering': {
+    file: 'basic-engineering.08dc344b.mp4',
+    poster: 'film-basic-engineering',
+    duration: 30.48,
+    narration: 'pl',
+    subtitles: subtitles('basic-engineering'),
+    title: { pl: 'Basic engineering', en: 'Basic engineering', de: 'Basic Engineering' },
+  },
+  // the detailed design: the structures defined for fabrication (bolted platform, welded column and ladder), the
+  // operators' safety, the piping line by line, the cabinet and the cable routes, the pneumatic lines, then a quick
+  // flip of the documents (on the host: 1280 × 720, 7 928 004 bytes)
+  'projekt-wykonawczy': {
+    file: 'projekt-wykonawczy.815754d2.mp4',
+    poster: 'film-projekt-wykonawczy',
+    duration: 41.24,
+    narration: 'pl',
+    subtitles: subtitles('projekt-wykonawczy'),
+    title: { pl: 'Projekt wykonawczy', en: 'Detailed design', de: 'Ausführungsplanung' },
+  },
+  // the strength calculations of a steel tower that carries a bucket elevator: the analysis model with its loads, the
+  // members' utilisation in colour, the first natural mode beside the excitation bands, the anchoring and the check
+  // report (on the host: 1280 × 720, 3 376 333 bytes)
+  'obliczenia-mes': {
+    file: 'obliczenia-mes.6d74d0d0.mp4',
+    poster: 'film-obliczenia-mes',
+    duration: 33.24,
+    narration: 'pl',
+    subtitles: subtitles('obliczenia-mes'),
+    title: { pl: 'Obliczenia wytrzymałościowe (MES)', en: 'Strength calculations (FEM)', de: 'Festigkeitsberechnungen (FEM)' },
   },
 };
 

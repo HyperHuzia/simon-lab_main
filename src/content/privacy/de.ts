@@ -21,7 +21,7 @@ export const privacy: PrivacyCopy = {
     {
       title: 'Nur notwendige',
       body: [
-        'Die Website setzt keine eigenen Cookies und sendet nichts an Google. Cloudflare, das die Website vor Bots schützt, setzt sein Sicherheits-Cookie cf_clearance, gültig für ein Jahr; es ist für diesen Schutz erforderlich und dient weder der Messung noch der Werbung. Die Filme auf der Startseite laufen aus den eigenen Dateien der Website. Die Filme, 3D-Modelle und das Beispieldokument auf den Leistungsseiten kommen vom eigenen Server von Simon Lab (demo.simon-lab.org): Ein Film lädt erst nach einem Klick auf Wiedergabe, das Dokument nach einem Klick und ein 3D-Modell von selbst, wenn sein Block in die Nähe des sichtbaren Bereichs der Seite kommt (wenn der Browser Daten sparen soll, erst nach einem Klick).',
+        'Die Website setzt keine eigenen Cookies und sendet nichts an Google. Cloudflare, das die Website vor Bots schützt, setzt sein Sicherheits-Cookie cf_clearance, gültig für ein Jahr; es ist für diesen Schutz erforderlich und dient weder der Messung noch der Werbung. Die Filme auf der Startseite und die kurzen, sich wiederholenden Szenen auf der Leistungsseite laufen aus den eigenen Dateien der Website. Die Filme, 3D-Modelle und das Beispieldokument auf den Leistungsseiten kommen vom eigenen Server von Simon Lab (demo.simon-lab.org): Ein Film lädt erst nach einem Klick auf Wiedergabe, das Dokument nach einem Klick und ein 3D-Modell von selbst, wenn sein Block in die Nähe des sichtbaren Bereichs der Seite kommt (wenn der Browser Daten sparen soll, erst nach einem Klick).',
         'Gespeichert wird nur die Wahl im Cookie-Banner, im lokalen Speicher des Browsers (localStorage, Schlüssel sl-consent), für 12 Monate; danach fragt das Banner erneut.',
       ],
     },
@@ -55,6 +55,6 @@ export const privacy: PrivacyCopy = {
       ],
     },
   ],
-  terms: 'Allgemeinen Bedingungen der Zusammenarbeit',
+  terms: 'Allgemeinen Auftragsbedingungen',
   updated: 'Stand: 29. November 2026',
 };

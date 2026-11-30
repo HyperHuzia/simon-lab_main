@@ -1,18 +1,35 @@
 // The film in the closing block (FilmBlock.astro): nothing loads until the reader presses play; then the video of the
-// page's language replaces the poster, with its caption tracks, and starts (a user gesture, so not autoplay). The same
-// film in a window (FilmDialog.astro): every [data-film-open] link opens it instead of following its href.
+// page's language replaces the poster, with its caption tracks, and starts (a user gesture, so not autoplay). When
+// playback ends, the player returns to the poster with its play button ready to start anew. The same film in a window
+// (FilmDialog.astro): every [data-film-open] link opens it instead of following its href; on ended it resets to its
+// poster frame.
 export function initFilm(root: ParentNode = document) {
   root.querySelectorAll<HTMLElement>('[data-film]').forEach((frame) => {
     const button = frame.querySelector<HTMLButtonElement>('[data-film-play]');
     const template = frame.querySelector<HTMLTemplateElement>('template[data-film-video]');
     if (!button || !template) return;
     button.addEventListener('click', () => {
-      const video = template.content.querySelector('video')?.cloneNode(true) as HTMLVideoElement | undefined;
-      if (!video) return;
+      const source = template.content.querySelector('video');
+      if (!source) return;
+      const video = document.importNode(source, true);
       frame.appendChild(video);
-      button.remove();
+      button.hidden = true;
       video.focus();
       void video.play().catch(() => undefined);
+
+      video.addEventListener(
+        'ended',
+        () => {
+          const hadFocus = document.activeElement === video || video.contains(document.activeElement);
+          if (document.fullscreenElement === video) {
+            void document.exitFullscreen().catch(() => undefined);
+          }
+          video.remove();
+          button.hidden = false;
+          if (hadFocus) button.focus();
+        },
+        { once: true },
+      );
     });
   });
 }
@@ -31,8 +48,18 @@ export function initFilmDialog(root: ParentNode = document) {
       e.preventDefault();
       opener = link;
       if (!video) {
-        video = template.content.querySelector('video')?.cloneNode(true) as HTMLVideoElement | null;
-        if (video) frame.append(video);
+        const source = template.content.querySelector('video');
+        if (source) {
+          video = document.importNode(source, true);
+          video.addEventListener('ended', () => {
+            if (!video) return;
+            if (document.fullscreenElement === video) {
+              void document.exitFullscreen().catch(() => undefined);
+            }
+            video.load();
+          });
+          frame.append(video);
+        }
       }
       dialog.showModal();
       void video?.play().catch(() => undefined);

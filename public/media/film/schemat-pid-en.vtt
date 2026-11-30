@@ -1,0 +1,26 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:05.655
+A process diagram is the map of a plant:
+every apparatus, valve and measuring point.
+
+2
+00:00:06.167 --> 00:00:10.854
+The software knows what is connected to what, so the lists
+of apparatus and signals come straight from the diagram.
+
+3
+00:00:11.600 --> 00:00:16.661
+Then we add the recipe and the interlocks and run
+a batch on the model, with an emulated controller.
+
+4
+00:00:16.900 --> 00:00:24.224
+Filling, dosing of the solids, mixing and cooling are visible, and
+the charts show concentration, temperature and dosing over time.
+
+5
+00:00:24.800 --> 00:00:27.679
+Errors in the sequence show up on
+the screen, not during commissioning.

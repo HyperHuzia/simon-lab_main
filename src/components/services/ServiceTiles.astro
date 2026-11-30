@@ -1,16 +1,25 @@
 ---
-// The open price list as tiles: the groups as small headings, under each its services, every one a wide card that is
-// one link to its page, with its icon on the left (ServiceIcon, which plays its scene when the visitor points at the
-// tile or reaches it with the keyboard), then its name (a project stage with its small mark above it, "Etap 2"), its
-// description line and a small line with the "from" price and the lead time ("od 1000 zł · 24 godziny"; the price alone
-// where there is no lead time, the unit beside it where the price is per area, "quoted by scope" for a service without
-// a price). Two columns on a wide screen, one on a phone. Facts from src/data/price-list.ts, words from
-// src/content/services.
+// The open price list as expanding cards: the groups as small headings, under each its services. Without JavaScript
+// each closed card is a plain link to its service page; with JavaScript (src/scripts/service-cards.ts) the header
+// upgrades into a disclosure button (aria-expanded / aria-controls) that expands the card across the full width of
+// the tile grid and downwards. Closed cards show a small looping preview (ServiceLoop) when the service has one (the
+// line icon stays for services without one) plus a "More" + chevron affordance. Open cards show the full description,
+// the first two deliverables and a real "Service details" link on the left, and the large loop (clickable into the
+// full narrated film from demo.simon-lab.org on click only) or enlarged icon on the right. No contact button inside
+// the cards. Deep link /services/#<service id> opens that card.
+import fs from 'node:fs';
+import nodePath from 'node:path';
+import { DEMO_HOST, DEMO_PING_TIMEOUT } from '../../data/demos';
+import { FILMS, filmUrl } from '../../data/films';
+import { loopFor } from '../../data/loops';
+import { media, type ImageItem } from '../../data/media';
 import { fillPrices, formatLead, formatMoney, stageOf } from '../../data/price-list';
 import { groupsFor, servicesFor } from '../../data/services';
-import { path, type Lang } from '../../i18n/config';
-import { t } from '../../i18n/ui';
+import { LANG_LABEL, LANGS, path, type Lang } from '../../i18n/config';
+import { t, type UiKey } from '../../i18n/ui';
+import Icon from '../Icon.astro';
 import ServiceIcon from './ServiceIcon.astro';
+import ServiceLoop from './ServiceLoop.astro';
 
 interface Props {
   lang: Lang;
@@ -19,14 +28,54 @@ interface Props {
 const { lang } = Astro.props;
 const ui = t(lang);
 const copy = servicesFor(lang);
+
 const groups = groupsFor(lang).map((g) => ({
   ...g,
   items: g.items.map((p) => {
+    const href = path(`/services/${p.id}/`, lang);
     const price = p.price ? ui('services.from').replace('{price}', formatMoney(p.price.from, lang)) : copy.priceList.byScope;
-    const unit = p.price && p.unitOnTile ? ` ${fillPrices(copy.units[p.price.unit], lang)}` : '';
+    const unit = p.price ? fillPrices(copy.units[p.price.unit], lang) : undefined;
+    const tileUnit = p.price && p.unitOnTile && unit ? ` ${unit}` : '';
     const lead = formatLead(p.lead, lang);
     const stage = stageOf(p.id);
-    return { ...p, line: `${price}${unit}${lead ? ` · ${lead}` : ''}`, stage: stage ? copy.priceList.stage.replace('{n}', String(stage)) : undefined };
+    const line = `${price}${tileUnit}${lead ? ` · ${lead}` : ''}`;
+    const priceMeta = p.price && unit ? `${ui('services.net')} ${unit}${p.travel ? `, ${ui('services.travel')}` : ''}${lead ? ` · ${lead}` : ''}` : lead;
+
+    const loop = loopFor(p.id);
+    const filmKey = loop?.film ?? p.example?.film;
+    const film = filmKey && FILMS[filmKey] ? FILMS[filmKey] : undefined;
+    const posterItem = film ? media(film.poster)?.item : undefined;
+    const posterImg: ImageItem | undefined = posterItem ? (posterItem.kind === 'image' ? posterItem : posterItem.poster) : undefined;
+    const filmPoster = posterImg
+      ? (posterImg.src ?? [...posterImg.webp].sort((a, b) => a.w - b.w).find((s) => s.w >= 1280)?.src ?? posterImg.webp.at(-1)?.src)
+      : undefined;
+    const tracks = film
+      ? LANGS.flatMap((l) => {
+          const src = film.subtitles[l];
+          if (!src) return [];
+          if (!fs.existsSync(nodePath.join(process.cwd(), 'public', src))) {
+            throw new Error(`films: "${filmKey}" names subtitles ${src}, which public/ does not hold`);
+          }
+          return [{ lang: l, src, label: LANG_LABEL[l], on: l === lang && lang !== film.narration }];
+        })
+      : [];
+    const watchLabel = film ? ui('services.watchFilm').replace('{s}', String(Math.round(film.duration))) : undefined;
+    const narration = film && film.narration !== lang ? ui(`film.narration.${film.narration}` as UiKey) : undefined;
+
+    return {
+      ...p,
+      href,
+      line,
+      priceLabel: price,
+      priceMeta,
+      stage: stage ? copy.priceList.stage.replace('{n}', String(stage)) : undefined,
+      loop,
+      film,
+      filmPoster,
+      tracks,
+      watchLabel,
+      narration,
+    };
   }),
 }));
 ---
@@ -42,22 +91,114 @@ const groups = groupsFor(lang).map((g) => ({
       </h3>
       <ul class="sv-tiles">
         {g.items.map((p) => (
-          <li>
-            <a class="card sv-tile" href={path(`/services/${p.id}/`, lang)} data-scene-trigger>
-              <ServiceIcon id={p.id} class="sv-tile-icon" />
-              <span class="sv-tile-text">
-                {p.stage && <span class="sv-tile-stage">{p.stage}</span>}
-                <span class="sv-tile-name">{p.copy.name}</span>
-                <span class="sv-tile-desc">{p.copy.description}</span>
-                <span class="sv-tile-price">{p.line}</span>
-              </span>
-            </a>
+          <li class="sv-item" id={p.id} data-service-card={p.id}>
+            <article class="card sv-tile sv-card" data-scene-trigger>
+              <div class="sv-card-top">
+                <a class="sv-card-head" href={p.href} data-card-toggle data-controls={`sv-panel-${p.id}`}>
+                  <span class:list={['sv-tile-media', { 'sv-tile-media--loop': Boolean(p.loop) }]}>
+                    {p.loop ? <ServiceLoop id={p.id} lang={lang} decorative class="sv-tile-loop" /> : <ServiceIcon id={p.id} class="sv-tile-icon" />}
+                  </span>
+                  <span class="sv-tile-text">
+                    {p.stage && <span class="sv-tile-stage">{p.stage}</span>}
+                    <span class="sv-tile-name">{p.copy.name}</span>
+                    <span class="sv-tile-desc">{p.copy.description}</span>
+                    <span class="sv-tile-foot">
+                      <span class="sv-tile-price">{p.line}</span>
+                      <span class="sv-tile-more" aria-hidden="true">
+                        <span>{ui('services.more')}</span>
+                        <Icon name="chevron-down" size={15} />
+                      </span>
+                    </span>
+                  </span>
+                </a>
+                <button type="button" class="sv-card-close" data-card-close aria-label={ui('services.collapse')} hidden>
+                  <Icon name="x" size={18} />
+                </button>
+              </div>
+
+              <div class="sv-panel" id={`sv-panel-${p.id}`} hidden>
+                <div class="sv-panel-copy">
+                  <p class="sv-panel-price">
+                    <span class="sv-panel-amount">{p.priceLabel}</span>
+                    {p.priceMeta && <span class="sv-panel-meta">{p.priceMeta}</span>}
+                  </p>
+                  <p class="sv-panel-desc">{p.copy.description}</p>
+                  <div class="sv-panel-receive">
+                    <p class="sv-panel-label">
+                      {ui('services.receive')}
+                      {p.copy.receiveScope && <span class="sv-panel-scope"> ({p.copy.receiveScope})</span>}
+                    </p>
+                    <ul class="sv-panel-list">
+                      {p.copy.receive.slice(0, 2).map((item) => (
+                        <li>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div class="sv-panel-actions">
+                    <a class="btn btn-solid sv-panel-cta" href={p.href}>
+                      <span>{ui('services.details')}</span>
+                      <Icon name="arrow-right" size={15} />
+                    </a>
+                  </div>
+                </div>
+
+                <div class="sv-panel-media">
+                  {p.film ? (
+                    <>
+                      <div class="sv-panel-stage" data-card-film data-host={DEMO_HOST} data-timeout={DEMO_PING_TIMEOUT}>
+                        <button type="button" class="sv-film-btn" data-card-film-play>
+                          {p.loop ? (
+                            <ServiceLoop id={p.id} lang={lang} decorative class="sv-panel-loop" />
+                          ) : (
+                            p.filmPoster && <img class="sv-panel-poster" src={p.filmPoster} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+                          )}
+                          <span class="sv-play-pill">
+                            <span class="sv-play-ico" aria-hidden="true">
+                              <Icon name="play" size={15} />
+                            </span>
+                            <span>{p.watchLabel}</span>
+                            <span class="visually-hidden"> ({p.film.title[lang]})</span>
+                          </span>
+                        </button>
+                        <template data-card-film-video>
+                          <video controls playsinline preload="none" poster={p.filmPoster} title={p.film.title[lang]}>
+                            <source src={filmUrl(p.film)} type="video/mp4" />
+                            {p.tracks.map((tr) => (
+                              <track kind="subtitles" srclang={tr.lang} label={tr.label} src={tr.src} default={tr.on} />
+                            ))}
+                          </video>
+                        </template>
+                      </div>
+                      {p.narration && (
+                        <p class="sv-panel-note" data-card-film-note hidden>
+                          {p.narration}
+                        </p>
+                      )}
+                    </>
+                  ) : p.loop ? (
+                    <div class="sv-panel-stage">
+                      <ServiceLoop id={p.id} lang={lang} decorative={false} class="sv-panel-loop" />
+                    </div>
+                  ) : (
+                    <div class="sv-panel-stage sv-panel-stage--icon" data-scene-trigger>
+                      <ServiceIcon id={p.id} class="sv-panel-icon" />
+                    </div>
+                  )}
+                </div>
+              </div>
+            </article>
           </li>
         ))}
       </ul>
     </section>
   ))
 }
+
+<script>
+  import { initServiceCards } from '../../scripts/service-cards';
+
+  initServiceCards();
+</script>
 
 <style>
   .sv-group + .sv-group {
@@ -83,31 +224,95 @@ const groups = groupsFor(lang).map((g) => ({
     list-style: none;
   }
 
-  .sv-tiles > li {
+  .sv-item {
     display: flex;
+    scroll-margin-top: calc(var(--header-h) + 1rem);
   }
 
-  /* a wide card: the model on the left, the words beside it; the whole card is the link */
-  .sv-tile {
+  .sv-item[data-open] {
+    grid-column: 1 / -1;
+  }
+
+  .sv-card {
     flex: 1;
-    display: grid;
-    grid-template-columns: 6.75rem minmax(0, 1fr);
-    align-items: center;
-    gap: 1.1rem;
-    padding: 1rem 1.25rem 1rem 0.9rem;
-    color: inherit;
-    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     transition: border-color var(--dur-fast) var(--ease-out);
   }
 
-  .sv-tile:hover {
+  .sv-card:hover,
+  .sv-item[data-open] .sv-card {
     border-color: var(--line-strong);
+  }
+
+  .sv-card-top {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .sv-item[data-open] .sv-card-top {
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    padding: 0.35rem 0.75rem 0.35rem 0;
+  }
+
+  /* closed card header: plain <a> without JS, upgraded to <button> with JS */
+  .sv-card-head {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1.15rem;
+    width: 100%;
+    padding: 1rem 1.25rem 1rem 0.95rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .sv-item[data-open] .sv-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 0.85rem;
+    padding: 0.85rem 1rem 0.85rem 1.5rem;
+  }
+
+  .sv-tile-media {
+    display: grid;
+    place-items: center;
+    width: 100%;
+  }
+
+  .sv-tile-media :global(.sv-tile-icon) {
+    max-width: 6.25rem;
+  }
+
+  .sv-tile-media--loop :global(.sv-tile-loop) {
+    border-radius: var(--radius-sm);
+    box-shadow: 0 0 0 1px var(--line-strong);
+  }
+
+  .sv-item[data-open] .sv-tile-media {
+    display: none;
   }
 
   .sv-tile-text {
     display: grid;
     gap: 0.35rem;
     min-width: 0;
+  }
+
+  .sv-item[data-open] .sv-tile-text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 0.85rem;
   }
 
   /* a project stage's small mark above its name */
@@ -128,7 +333,12 @@ const groups = groupsFor(lang).map((g) => ({
     overflow-wrap: break-word;
   }
 
-  .sv-tile:hover .sv-tile-name {
+  .sv-item[data-open] .sv-tile-name {
+    font-size: var(--fs-xl);
+    line-height: 1.25;
+  }
+
+  .sv-card-head:hover .sv-tile-name {
     text-decoration: underline;
     text-decoration-color: var(--text-3);
     text-underline-offset: 0.2em;
@@ -140,24 +350,326 @@ const groups = groupsFor(lang).map((g) => ({
     color: var(--text-2);
   }
 
+  .sv-item[data-open] .sv-tile-desc,
+  .sv-item[data-open] .sv-tile-foot {
+    display: none;
+  }
+
+  .sv-tile-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 0.85rem;
+    margin-top: 0.25rem;
+  }
+
   .sv-tile-price {
-    margin-top: 0.2rem;
     font: 600 var(--fs-sm) / 1.4 var(--font-display);
     font-variant-numeric: tabular-nums;
     color: var(--text);
+  }
+
+  .sv-tile-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font: 600 var(--fs-xs) / 1 var(--font-display);
+    letter-spacing: 0.03em;
+    color: var(--text-3);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .sv-tile-more :global(svg) {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .sv-card-head:hover .sv-tile-more {
+    color: var(--text);
+  }
+
+  .sv-card-head:hover .sv-tile-more :global(svg) {
+    transform: translateY(2px);
+  }
+
+  :global(html:not(.js)) .sv-tile-more {
+    display: none;
+  }
+
+  .sv-card-close {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-2);
+    cursor: pointer;
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .sv-card-close[hidden] {
+    display: none;
+  }
+
+  .sv-card-close:hover {
+    border-color: var(--line-strong);
+    background: var(--bg-sunken);
+    color: var(--text);
+  }
+
+  /* expanded body: two columns on wide screens, one column (loop first) on phones */
+  .sv-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: start;
+    gap: clamp(1.25rem, 2.5vw, 2.5rem);
+    padding: clamp(1.25rem, 1rem + 1vw, 1.75rem) 1.5rem 1.6rem;
+  }
+
+  .sv-panel[hidden] {
+    display: none;
+  }
+
+  .sv-panel-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .sv-panel-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.6rem;
+    margin: 0;
+  }
+
+  .sv-panel-amount {
+    font: 600 var(--fs-xl) / 1.2 var(--font-display);
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+
+  .sv-panel-meta {
+    font-size: var(--fs-sm);
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sv-panel-desc {
+    margin: 0;
+    font-size: var(--fs-base);
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+
+  .sv-panel-receive {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .sv-panel-label {
+    margin: 0 0 0.55rem;
+    font: 600 var(--fs-xs) / 1.4 var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .sv-panel-scope {
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+
+  .sv-panel-list {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sv-panel-list li {
+    position: relative;
+    padding-left: 1.1rem;
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+    color: var(--text-2);
+  }
+
+  .sv-panel-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.75em;
+    width: 0.45rem;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .sv-panel-actions {
+    margin-top: 0.25rem;
+  }
+
+  .sv-panel-cta :global(svg) {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .sv-panel-cta:hover :global(svg) {
+    transform: translateX(3px);
+  }
+
+  .sv-panel-media {
+    min-width: 0;
+  }
+
+  .sv-panel-stage {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--bg-sunken);
+    box-shadow: 0 0 0 1px var(--line-strong);
+  }
+
+  .sv-panel-stage :global(video[data-card-film-active]) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+  }
+
+  .sv-panel-stage--icon {
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background: var(--bg-sunken);
+  }
+
+  .sv-panel-stage--icon :global(.si) {
+    --behind: var(--bg-sunken);
+    width: clamp(8.5rem, 11vw, 12rem);
+  }
+
+  /* film button over the large loop */
+  .sv-film-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: var(--bg-sunken);
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .sv-film-btn[hidden] {
+    display: none;
+  }
+
+  .sv-film-btn:disabled {
+    cursor: progress;
+  }
+
+  .sv-panel-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .sv-play-pill {
+    position: absolute;
+    left: clamp(0.65rem, 2.5%, 1.25rem);
+    bottom: clamp(0.65rem, 3.5%, 1.25rem);
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.45rem 1.05rem 0.45rem 0.45rem;
+    border: 1px solid rgb(238 241 246 / 0.28);
+    border-radius: 999px;
+    background: rgb(11 14 23 / 0.84);
+    color: var(--text);
+    font: 600 var(--fs-sm) / 1 var(--font-display);
+    font-variant-numeric: tabular-nums;
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .sv-film-btn:hover:not(:disabled) .sv-play-pill {
+    border-color: rgb(238 241 246 / 0.6);
+    background: rgb(11 14 23 / 0.94);
+  }
+
+  .sv-play-ico {
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .sv-play-ico :global(svg) {
+    fill: currentColor;
+    transform: translateX(1px);
+  }
+
+  .sv-panel-note {
+    margin: 0.6rem 0 0;
+    font-size: var(--fs-xs);
+    color: var(--text-3);
+  }
+
+  .sv-panel-note[hidden] {
+    display: none;
   }
 
   @media (max-width: 900px) {
     .sv-tiles {
       grid-template-columns: minmax(0, 1fr);
     }
+
+    .sv-panel {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 1.15rem 1.15rem 1.35rem;
+    }
+
+    /* on phones: loop / media first, then text and button */
+    .sv-panel-media {
+      order: -1;
+    }
+
+    .sv-item[data-open] .sv-card-head {
+      padding: 0.85rem 0.75rem 0.85rem 1.15rem;
+    }
   }
 
   @media (max-width: 40rem) {
-    .sv-tile {
-      grid-template-columns: 4.75rem minmax(0, 1fr);
+    .sv-card-head {
+      grid-template-columns: 5.75rem minmax(0, 1fr);
       gap: 0.85rem;
-      padding: 0.9rem 1rem 0.9rem 0.7rem;
+      padding: 0.9rem 1rem 0.9rem 0.8rem;
+    }
+
+    .sv-tile-media :global(.sv-tile-icon) {
+      max-width: 4.5rem;
     }
   }
 </style>

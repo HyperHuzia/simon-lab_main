@@ -2,17 +2,17 @@ import type { TermsCopy } from './types';
 
 // Polski, wersja wiążąca: tekst właściciela z jego decyzji z 2026-11-28 (nagranie i formularz), z poprawkami z tego
 // samego dnia (bez zdania o przykładach i referencjach; ograniczenie odpowiedzialności nie obejmuje naruszenia
-// poufności). Numeracja paragrafów i ustępów jak w tekście właściciela.
+// poufności) oraz z 2026-11-30 (Europejski Obszar Gospodarczy). Numeracja paragrafów i ustępów jak w tekście właściciela.
 export const terms: TermsCopy = {
   lang: 'pl',
   version: 'Wersja z {date}\u00a0r.',
   terms: {
     meta: {
-      title: 'Zasady cennika i zamówień. Ogólne warunki współpracy | Simon Lab',
+      title: 'Ogólne warunki realizacji zamówień | Simon Lab',
       description:
-        'Zasady cennika i zamówień Simon Lab oraz ogólne warunki współpracy: cennik, zlecenie, terminy, forma przekazania, odbiór, odpowiedzialność, prawa do wyników i dane klienta.',
+        'Ogólne warunki realizacji zamówień Simon Lab: cennik, zlecenie, terminy, forma przekazania, odbiór, odpowiedzialność, prawa do wyników i dane klienta.',
     },
-    title: 'Zasady cennika i zamówień. Ogólne warunki współpracy',
+    title: 'Ogólne warunki realizacji zamówień',
     sections: [
       {
         title: 'Kto i dla kogo',
@@ -99,7 +99,7 @@ export const terms: TermsCopy = {
         title: 'Dane klienta',
         items: [
           'Poufność regulują „Ogólne warunki zachowania poufności”. Obowiązują od pierwszego przekazania danych, bez podpisu.',
-          'Simon Lab pracuje z modelami AI. **Dane klienta nie są udostępniane do trenowania sztucznej inteligencji.** W trakcie pracy dane są przetwarzane przez usługi dostawców modeli AI, także poza Unią Europejską, na warunkach, które wykluczają trenowanie modeli na tych danych.',
+          'Simon Lab pracuje z modelami AI. **Dane klienta nie są udostępniane do trenowania sztucznej inteligencji.** W trakcie pracy dane są przetwarzane przez usługi dostawców modeli AI, także poza Europejskim Obszarem Gospodarczym, na warunkach, które wykluczają trenowanie modeli na tych danych.',
           'Klient może w każdej chwili zażądać usunięcia wszystkich danych projektu. **Simon Lab usuwa je z systemów roboczych w ciągu 48 godzin.** Z kopii zapasowych dane znikają wraz z wymianą kopii, najpóźniej po 7 miesiącach. Dokumenty księgowe Simon Lab przechowuje przez okres wymagany prawem. Po usunięciu danych Simon Lab nie przyjmuje uwag do dokumentacji i nie wykonuje jej kolejnych rewizji.',
           'Bez żądania usunięcia Simon Lab przechowuje dane projektu przez 24 miesiące od odbioru, a potem je usuwa po uprzedzeniu e-mailem.',
           'W trakcie współpracy dane projektu są objęte kopią zapasową, o ile klient nie zdecyduje inaczej. Simon Lab nie świadczy usługi przechowywania kopii zapasowych i nie gwarantuje ich dostępności. Przekazane wyniki klient przechowuje we własnym zakresie.',
@@ -156,7 +156,7 @@ export const terms: TermsCopy = {
         title: 'Modele AI',
         items: [
           'Simon Lab pracuje z modelami AI. **Informacje poufne nie są udostępniane do trenowania sztucznej inteligencji.**',
-          'W trakcie pracy informacje są przetwarzane przez usługi dostawców modeli AI, także poza Unią Europejską, na warunkach, które wykluczają trenowanie modeli na tych danych. Takie przetwarzanie nie jest ujawnieniem osobie trzeciej w rozumieniu tych warunków.',
+          'W trakcie pracy informacje są przetwarzane przez usługi dostawców modeli AI, także poza Europejskim Obszarem Gospodarczym, na warunkach, które wykluczają trenowanie modeli na tych danych. Takie przetwarzanie nie jest ujawnieniem osobie trzeciej w rozumieniu tych warunków.',
         ],
       },
       {
@@ -181,7 +181,7 @@ export const terms: TermsCopy = {
         title: 'Odpowiedzialność',
         items: [
           'Strona, która naruszy te warunki, odpowiada za wyrządzoną szkodę na zasadach ogólnych.',
-          'Ograniczenie odpowiedzialności z ogólnych warunków współpracy nie dotyczy naruszenia poufności.',
+          'Ograniczenie odpowiedzialności z Ogólnych warunków realizacji zamówień nie dotyczy naruszenia poufności.',
         ],
       },
       {

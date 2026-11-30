@@ -1,6 +1,6 @@
 import type { TermsCopy } from './types';
 
-// English translation of the owner's Polish text (binding) of 2026-11-28, with the same paragraphs, items and facts;
+// English translation of the owner's Polish text (binding) of 2026-11-30, with the same paragraphs, items and facts;
 // Polish legal institutions are named descriptively (the statutory warranty for defects, the author's economic rights,
 // a business secret within the meaning of Polish law).
 export const terms: TermsCopy = {
@@ -9,11 +9,11 @@ export const terms: TermsCopy = {
   binding: 'This is a translation. The Polish version is binding.',
   terms: {
     meta: {
-      title: 'Price list and ordering terms. General terms of cooperation | Simon Lab',
+      title: 'General terms of order execution | Simon Lab',
       description:
-        'The Simon Lab price list and ordering terms and general terms of cooperation: prices, orders, lead times, the form of delivery, acceptance, liability, rights to the results and the client’s data.',
+        'The Simon Lab general terms of order execution: prices, orders, lead times, the form of delivery, acceptance, liability, rights to the results and the client’s data.',
     },
-    title: 'Price list and ordering terms. General terms of cooperation',
+    title: 'General terms of order execution',
     sections: [
       {
         title: 'Who provides the services and to whom',
@@ -100,7 +100,7 @@ export const terms: TermsCopy = {
         title: 'The client’s data',
         items: [
           'Confidentiality is governed by the “General terms of confidentiality”. They apply from the first handover of data, without a signature.',
-          'Simon Lab works with AI models. **The client’s data is not shared for training artificial intelligence.** During the work the data is processed by the services of AI model providers, also outside the European Union, on terms that exclude training models on this data.',
+          'Simon Lab works with AI models. **The client’s data is not shared for training artificial intelligence.** During the work the data is processed by the services of AI model providers, also outside the European Economic Area, on terms that exclude training models on this data.',
           'The client may ask at any time for all the project’s data to be deleted. **Simon Lab deletes it from its working systems within 48 hours.** The data disappears from the backups as the backups are replaced, at the latest after 7 months. Simon Lab keeps accounting documents for the period required by law. After the data has been deleted, Simon Lab accepts no remarks on the documentation and makes no further revisions of it.',
           'Without a request for deletion, Simon Lab keeps the project’s data for 24 months after acceptance and then deletes it, after notice by email.',
           'During the cooperation the project’s data is backed up, unless the client decides otherwise. Simon Lab does not provide a backup storage service and does not guarantee the backups’ availability. The client keeps the delivered results on its own.',
@@ -160,7 +160,7 @@ export const terms: TermsCopy = {
         title: 'AI models',
         items: [
           'Simon Lab works with AI models. **Confidential information is not shared for training artificial intelligence.**',
-          'During the work the information is processed by the services of AI model providers, also outside the European Union, on terms that exclude training models on this data. Such processing is not a disclosure to a third party within the meaning of these terms.',
+          'During the work the information is processed by the services of AI model providers, also outside the European Economic Area, on terms that exclude training models on this data. Such processing is not a disclosure to a third party within the meaning of these terms.',
         ],
       },
       {
@@ -185,7 +185,7 @@ export const terms: TermsCopy = {
         title: 'Liability',
         items: [
           'A party that breaches these terms is liable for the damage caused under the general rules of law.',
-          'The limitation of liability in the general terms of cooperation does not apply to a breach of confidentiality.',
+          'The limitation of liability in the General terms of order execution does not apply to a breach of confidentiality.',
         ],
       },
       {

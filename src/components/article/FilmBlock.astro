@@ -152,6 +152,10 @@ const captionLangs = f?.tracks.map((t) => t.lang.toUpperCase()).join(' · ');
     background: rgb(11 14 23 / 0.92);
   }
 
+  .film-play[hidden] {
+    display: none;
+  }
+
   .film-play:disabled {
     cursor: default;
     opacity: 0.55;

@@ -1,6 +1,6 @@
 import type { TermsCopy } from './types';
 
-// German translation of the owner's Polish text (binding) of 2026-11-28, with the same paragraphs, items and facts;
+// German translation of the owner's Polish text (binding) of 2026-11-30, with the same paragraphs, items and facts;
 // formal "Sie", KI where English says AI; Polish legal institutions are named descriptively (the statutory liability
 // for defects, the economic rights of the author, a business secret within the meaning of Polish law).
 export const terms: TermsCopy = {
@@ -9,11 +9,11 @@ export const terms: TermsCopy = {
   binding: 'Dies ist eine Übersetzung. Verbindlich ist die polnische Fassung.',
   terms: {
     meta: {
-      title: 'Preisliste und Auftragsbedingungen. Allgemeine Bedingungen der Zusammenarbeit | Simon Lab',
+      title: 'Allgemeine Auftragsbedingungen | Simon Lab',
       description:
-        'Preisliste und Auftragsbedingungen von Simon Lab und Allgemeine Bedingungen der Zusammenarbeit: Preise, Aufträge, Fristen, Form der Übergabe, Abnahme, Haftung, Rechte an den Ergebnissen und Daten des Kunden.',
+        'Allgemeine Auftragsbedingungen von Simon Lab: Preise, Aufträge, Fristen, Form der Übergabe, Abnahme, Haftung, Rechte an den Ergebnissen und Daten des Kunden.',
     },
-    title: 'Preisliste und Auftragsbedingungen. Allgemeine Bedingungen der Zusammenarbeit',
+    title: 'Allgemeine Auftragsbedingungen',
     sections: [
       {
         title: 'Wer leistet und für wen',
@@ -100,7 +100,7 @@ export const terms: TermsCopy = {
         title: 'Daten des Kunden',
         items: [
           'Die Vertraulichkeit regeln die „Allgemeinen Vertraulichkeitsbedingungen“. Sie gelten ab der ersten Übergabe von Daten, ohne Unterschrift.',
-          'Simon Lab arbeitet mit KI-Modellen. **Die Daten des Kunden werden nicht zum Training künstlicher Intelligenz weitergegeben.** Während der Arbeit werden die Daten von Diensten der Anbieter von KI-Modellen verarbeitet, auch außerhalb der Europäischen Union, zu Bedingungen, die das Training von Modellen mit diesen Daten ausschließen.',
+          'Simon Lab arbeitet mit KI-Modellen. **Die Daten des Kunden werden nicht zum Training künstlicher Intelligenz weitergegeben.** Während der Arbeit werden die Daten von Diensten der Anbieter von KI-Modellen verarbeitet, auch außerhalb des Europäischen Wirtschaftsraums, zu Bedingungen, die das Training von Modellen mit diesen Daten ausschließen.',
           'Der Kunde kann jederzeit die Löschung aller Projektdaten verlangen. **Simon Lab löscht sie innerhalb von 48 Stunden aus den Arbeitssystemen.** Aus den Sicherungskopien verschwinden die Daten mit deren Austausch, spätestens nach 7 Monaten. Buchhaltungsunterlagen bewahrt Simon Lab für die gesetzlich vorgeschriebene Dauer auf. Nach der Löschung der Daten nimmt Simon Lab keine Anmerkungen zur Dokumentation mehr an und erstellt keine weiteren Revisionen.',
           'Ohne Löschverlangen bewahrt Simon Lab die Projektdaten 24 Monate ab der Abnahme auf und löscht sie danach nach vorheriger Ankündigung per E-Mail.',
           'Während der Zusammenarbeit werden die Projektdaten gesichert, sofern der Kunde nichts anderes bestimmt. Simon Lab bietet keine Aufbewahrung von Sicherungskopien als Leistung an und übernimmt keine Gewähr für ihre Verfügbarkeit. Die übergebenen Ergebnisse bewahrt der Kunde selbst auf.',
@@ -160,7 +160,7 @@ export const terms: TermsCopy = {
         title: 'KI-Modelle',
         items: [
           'Simon Lab arbeitet mit KI-Modellen. **Vertrauliche Informationen werden nicht zum Training künstlicher Intelligenz weitergegeben.**',
-          'Während der Arbeit werden die Informationen von Diensten der Anbieter von KI-Modellen verarbeitet, auch außerhalb der Europäischen Union, zu Bedingungen, die das Training von Modellen mit diesen Daten ausschließen. Eine solche Verarbeitung ist keine Offenlegung gegenüber Dritten im Sinne dieser Bedingungen.',
+          'Während der Arbeit werden die Informationen von Diensten der Anbieter von KI-Modellen verarbeitet, auch außerhalb des Europäischen Wirtschaftsraums, zu Bedingungen, die das Training von Modellen mit diesen Daten ausschließen. Eine solche Verarbeitung ist keine Offenlegung gegenüber Dritten im Sinne dieser Bedingungen.',
         ],
       },
       {
@@ -185,7 +185,7 @@ export const terms: TermsCopy = {
         title: 'Haftung',
         items: [
           'Eine Partei, die diese Bedingungen verletzt, haftet für den verursachten Schaden nach den allgemeinen Regeln.',
-          'Die Haftungsbegrenzung der Allgemeinen Bedingungen der Zusammenarbeit gilt nicht für eine Verletzung der Vertraulichkeit.',
+          'Die Haftungsbegrenzung der Allgemeinen Auftragsbedingungen gilt nicht für eine Verletzung der Vertraulichkeit.',
         ],
       },
       {

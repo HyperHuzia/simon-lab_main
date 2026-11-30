@@ -15,12 +15,12 @@ export const services: ServicesCopy = {
   hero: {
     eyebrow: 'Usługi inżynierskie',
     title: 'Twój zakład w standardzie AI-native, szybko.',
+    lede: 'Simon Lab projektuje instalacje chemiczne i liczy aparaty: od pojedynczej symulacji po komplet dokumentacji wykonawczej. Inżynieria wspomagana AI daje wynik taniej i szybciej, często zanim w tradycyjnym trybie powstałaby sama oferta.',
     contact: 'Masz potrzeby związane z projektowaniem albo inżynierią chemiczną?',
   },
   priceList: {
     eyebrow: 'Ceny netto',
     title: 'Otwarty cennik',
-    note: 'Cennik jest wstępną informacją cenową dla typowych realizacji. Simon Lab zastrzega sobie prawo do indywidualnego rozpatrzenia konkretnych przypadków.',
     stage: 'Etap {n}',
     byScope: 'wycena w zależności od zakresu',
   },
@@ -28,11 +28,11 @@ export const services: ServicesCopy = {
     eyebrow: 'Współpraca',
     title: 'Zasady współpracy w skrócie',
     points: [
-      '**Poufność.** Dane klienta są poufne od pierwszego przekazania, bez podpisu. Pracujemy z modelami AI, ale **dane klienta nie są udostępniane do trenowania sztucznej inteligencji**.',
+      '**Poufność.** Dane klienta są uważane za poufne od pierwszego ich przekazania. Simon Lab wykorzystuje w pracy modele językowe AI, ale **dane klienta nigdy nie są udostępniane do trenowania sztucznej inteligencji**.',
       '**Usunięcie danych.** Klient może w każdej chwili zażądać usunięcia wszystkich danych projektu. **Usuwamy je w ciągu 48 godzin.**',
-      '**Kopie zapasowe.** W trakcie współpracy dane projektu są objęte kopią zapasową, o ile klient nie zdecyduje inaczej. Simon Lab nie świadczy usługi przechowywania kopii zapasowych i jej nie gwarantuje.',
-      '**Forma przekazania.** Wyniki przekazujemy elektronicznie: przeglądarka modeli 3D, dokumentacja PDF, pliki symulacji, rendery. **Dokumentacji papierowej nie dostarczamy.**',
-      '**Odbiór.** Klient ma **7 dni roboczych** na akceptację przekazanej dokumentacji albo zgłoszenie uwag. Usterki zgłoszone przed odbiorem poprawiamy.',
+      '**Kopie zapasowe.** Na potrzeby realizacji projekt jest objęty kopią zapasową, o ile klient nie zdecyduje inaczej. Simon Lab nie świadczy jednak usług przechowywania kopii zapasowych i ich nie gwarantuje.',
+      '**Forma przekazania.** Wyniki przekazujemy elektronicznie przez udostępnianą przeglądarkę modeli 3D, przesłaną dokumentację PDF, pliki symulacji i rendery. **Dokumentacji papierowej nie dostarczamy.** Dokumentację sprawdza i podpisuje elektronicznie inżynier prowadzący projekt.',
+      '**Odbiór.** Po zakończeniu realizacji klient ma **7 dni roboczych** na akceptację przekazanej dokumentacji albo zgłoszenie uwag. Usterki zgłoszone przed odbiorem poprawiamy. Zmianę pierwotnego zakresu wyceniamy indywidualnie jako prace dodatkowe.',
     ],
   },
   order: {
@@ -43,7 +43,6 @@ export const services: ServicesCopy = {
   },
   card: {
     supervisor: 'Każdy projekt prowadzi i sprawdza inżynier z doświadczeniem w projektowaniu instalacji procesowych i w utrzymaniu ruchu.',
-    leadFrom: 'Terminy liczymy od naszego e-maila z potwierdzeniem, że dane są kompletne.',
   },
   demos: {
     hala: 'Hala po inwentaryzacji',
@@ -171,7 +170,8 @@ export const services: ServicesCopy = {
       ],
       example: {
         title: 'Przebieg szarży na schemacie',
-        body: 'Mieszalnik ługu sodowego: napełnianie, zasyp i mieszanie z chłodzeniem odtworzone z symulacji procesu; opróżnianie domyka pętlę.',
+        body: 'Mieszalnik ługu sodowego: półminutowy film o schemacie i o szarży uruchomionej z emulowanym sterownikiem, potem szarża na schemacie w pętli: napełnianie, zasyp i mieszanie z chłodzeniem odtworzone z symulacji procesu; opróżnianie domyka pętlę.',
+        batch: 'Szarża w pętli',
       },
     },
     'basic-engineering': {
@@ -189,7 +189,8 @@ export const services: ServicesCopy = {
       ],
       example: {
         title: 'Węzeł przygotowania roztworu ługu sodowego',
-        body: 'Węzeł na etapie basic engineeringu: aparaty i rurociągi w modelu 3D do obracania, konstrukcje tylko zaznaczone.',
+        body: 'Półminutowy film, potem węzeł na etapie basic engineeringu jako model 3D do obracania: aparaty i rurociągi, konstrukcje tylko zaznaczone.',
+        models: 'Węzeł do obracania',
         pictures: 'Z zanonimizowanego projektu demonstracyjnego: schemat P&ID, raport procesowy, model 3D węzła i izometria rurociągu.',
       },
     },
@@ -208,7 +209,8 @@ export const services: ServicesCopy = {
       ],
       example: {
         title: 'Ten sam węzeł jako projekt wykonawczy',
-        body: 'Konstrukcje, podesty, szafa sterownicza, korytka i 41 kabli: model 3D do obracania, taki jak ten, który otrzymuje klient.',
+        body: 'Film, potem model 3D do obracania, taki jak ten, który otrzymuje klient: konstrukcje, podesty, szafa sterownicza, 41 kabli i 15 linii pneumatycznych poprowadzonych po istniejących konstrukcjach.',
+        models: 'Węzeł do obracania',
         pictures: 'Z zanonimizowanego projektu demonstracyjnego: szafa sterownicza, obwody zasilania, rysunek złożeniowy mieszalnika i rysunek konstrukcji wsporczej.',
       },
     },
@@ -224,14 +226,15 @@ export const services: ServicesCopy = {
       receive: [
         'model 3D (STEP)',
         'rysunek złożeniowy z wymiarami gabarytowymi i przyłączami (PDF, DXF)',
+        'rysunki wykonawcze części (PDF, DXF)',
         'listę części i materiałów',
         'podstawowe obliczenia doboru, na przykład napęd, wał, łożyskowanie',
         'kartę danych',
       ],
-      notIncluded: ['symulacja CFD i obliczenia MES (osobne pozycje cennika)', 'dokumentacja warsztatowa z rysunkami wykonawczymi części', 'uzgodnienia z Urzędem Dozoru Technicznego'],
+      notIncluded: ['symulacja CFD i obliczenia MES (osobne pozycje cennika)', 'uzgodnienia z Urzędem Dozoru Technicznego'],
       example: {
         title: 'Pompa-mieszacz inline 11\u00a0kW',
-        body: 'Maszyna jako model 3D do obracania. Przycisk pod modelem rozkłada ją na części i układa je na stołach według podzespołów.',
+        body: 'Krótki film składa maszynę część po części i kończy się na jej rysunku złożeniowym i komplecie dwunastu arkuszy: rysunek złożeniowy całości, rysunki podzespołów, rysunki wykonawcze części i lista materiałów. Potem maszyna jako model 3D do obracania; przycisk pod modelem rozkłada ją na części i układa je na stołach według podzespołów.',
         models: 'Maszyna do obracania',
       },
     },

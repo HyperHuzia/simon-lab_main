@@ -1,10 +1,10 @@
 ---
 // A service's film (src/data/films.ts), the full width of the content column: the site's own poster in a 16:9 frame.
 // When the block nears the view and the film server (the demo host) answers its health check, src/scripts/service-film.ts
-// puts the player in its place: the browser's own controls, playsinline, preload none, so nothing of the film loads
-// before the visitor presses play; the subtitles are the site's own WebVTT files, the page's language on by default
-// where it differs from the narration's. When the server does not answer the poster stays, with no message; without
-// JavaScript, too. A film that is not registered, or whose poster the media export does not hold, renders nothing.
+// reveals the play button over the poster; clicking it inserts the <video> player (browser controls, playsinline,
+// preload none, subtitles as WebVTT files of the site) and starts playback. When playback ends, the player is removed
+// and the poster with the play button returns, ready to start again from the beginning. When the server does not
+// answer, or without JavaScript, the poster stays alone, with no message.
 import fs from 'node:fs';
 import path from 'node:path';
 import { DEMO_HOST, DEMO_PING_TIMEOUT } from '../../data/demos';
@@ -12,6 +12,7 @@ import { FILMS, filmUrl } from '../../data/films';
 import { media, words, type ImageItem } from '../../data/media';
 import { LANG_LABEL, LANGS, type Lang } from '../../i18n/config';
 import { t, type UiKey } from '../../i18n/ui';
+import Icon from '../Icon.astro';
 
 interface Props {
   /** a key of src/data/films.ts */
@@ -39,6 +40,7 @@ const tracks = film
     })
   : [];
 const duration = film ? `${Math.floor(film.duration / 60)}:${String(Math.round(film.duration % 60)).padStart(2, '0')}` : '';
+const watchLabel = film ? ui('services.watchFilm').replace('{s}', String(Math.round(film.duration))) : '';
 const narration = film && film.narration !== lang ? ui(`film.narration.${film.narration}` as UiKey) : undefined;
 ---
 
@@ -46,11 +48,18 @@ const narration = film && film.narration !== lang ? ui(`film.narration.${film.na
   film && image && (
     <figure class="sfilm" data-sfilm data-host={DEMO_HOST} data-timeout={DEMO_PING_TIMEOUT}>
       <div class="sfilm-frame" data-sfilm-frame style={image.bg ? `--ph:${image.bg}` : undefined}>
-        <picture class="sfilm-poster">
+        <picture class="sfilm-poster" data-sfilm-poster>
           {image.avif.length > 0 && <source type="image/avif" srcset={srcset(image.avif)} sizes={sizes} />}
           {image.webp.length > 0 && <source type="image/webp" srcset={srcset(image.webp)} sizes={sizes} />}
           <img src={fallback} alt={words(film.poster, lang).alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
         </picture>
+        <button type="button" class="sfilm-play" data-sfilm-play hidden>
+          <span class="sfilm-play-ico" aria-hidden="true">
+            <Icon name="play" size={18} />
+          </span>
+          <span>{watchLabel}</span>
+          <span class="visually-hidden"> ({title})</span>
+        </button>
         <template data-sfilm-video>
           <video controls playsinline preload="none" poster={fallback} title={title}>
             <source src={filmUrl(film)} type="video/mp4" />
@@ -86,6 +95,10 @@ const narration = film && film.narration !== lang ? ui(`film.narration.${film.na
     box-shadow: 0 0 0 1px var(--line-strong);
   }
 
+  .sfilm-poster[hidden] {
+    display: none;
+  }
+
   .sfilm-poster img,
   .sfilm-frame :global(video) {
     position: absolute;
@@ -102,10 +115,68 @@ const narration = film && film.narration !== lang ? ui(`film.narration.${film.na
     background: #000;
   }
 
+  /* bottom-left play pill over the poster, matching FilmBlock and DemoViewer */
+  .sfilm-play {
+    position: absolute;
+    left: clamp(0.75rem, 2.5%, 1.75rem);
+    bottom: clamp(0.75rem, 3.5%, 1.75rem);
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 1.25rem 0.55rem 0.55rem;
+    border: 1px solid rgb(238 241 246 / 0.28);
+    border-radius: 999px;
+    background: rgb(11 14 23 / 0.84);
+    color: var(--text);
+    font: 600 var(--fs-base) / 1 var(--font-display);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .sfilm-play[hidden] {
+    display: none;
+  }
+
+  .sfilm-play:hover {
+    border-color: rgb(238 241 246 / 0.6);
+    background: rgb(11 14 23 / 0.94);
+  }
+
+  .sfilm-play-ico {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .sfilm-play-ico :global(svg) {
+    fill: currentColor;
+    transform: translateX(1px);
+  }
+
   .sfilm figcaption {
     margin-top: 0.7rem;
     font-size: var(--fs-sm);
     color: var(--text-3);
     font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 760px) {
+    .sfilm-play {
+      font-size: var(--fs-sm);
+      padding: 0.45rem 1rem 0.45rem 0.45rem;
+    }
+
+    .sfilm-play-ico {
+      width: 2.2rem;
+      height: 2.2rem;
+    }
   }
 </style>

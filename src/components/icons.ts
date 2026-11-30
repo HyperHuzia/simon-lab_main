@@ -1,7 +1,6 @@
 // Lucide icons (lucide-static, ISC licence, see public/licenses.txt) used on the site, as raw SVG strings read at
 // build time. Only the icons listed here end up in the build; add a line to use another one.
 import arrowRight from 'lucide-static/icons/arrow-right.svg?raw';
-import arrowLeft from 'lucide-static/icons/arrow-left.svg?raw';
 import bookOpen from 'lucide-static/icons/book-open.svg?raw';
 import bot from 'lucide-static/icons/bot.svg?raw';
 import building2 from 'lucide-static/icons/building-2.svg?raw';
@@ -30,6 +29,7 @@ import lightbulb from 'lucide-static/icons/lightbulb.svg?raw';
 import logIn from 'lucide-static/icons/log-in.svg?raw';
 import mail from 'lucide-static/icons/mail.svg?raw';
 import network from 'lucide-static/icons/network.svg?raw';
+import play from 'lucide-static/icons/play.svg?raw';
 import rotate3d from 'lucide-static/icons/rotate-3d.svg?raw';
 import scrollText from 'lucide-static/icons/scroll-text.svg?raw';
 import server from 'lucide-static/icons/server.svg?raw';
@@ -37,10 +37,10 @@ import shieldCheck from 'lucide-static/icons/shield-check.svg?raw';
 import triangleAlert from 'lucide-static/icons/triangle-alert.svg?raw';
 import unlink from 'lucide-static/icons/unlink.svg?raw';
 import users from 'lucide-static/icons/users.svg?raw';
+import x from 'lucide-static/icons/x.svg?raw';
 
 export const ICONS = {
   'arrow-right': arrowRight,
-  'arrow-left': arrowLeft,
   'book-open': bookOpen,
   bot,
   'building-2': building2,
@@ -69,6 +69,7 @@ export const ICONS = {
   'log-in': logIn,
   mail,
   network,
+  play,
   'rotate-3d': rotate3d,
   'scroll-text': scrollText,
   server,
@@ -76,6 +77,7 @@ export const ICONS = {
   'triangle-alert': triangleAlert,
   unlink,
   users,
+  x,
 } as const;
 
 export type IconName = keyof typeof ICONS;

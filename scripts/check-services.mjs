@@ -1,11 +1,14 @@
-// Cross-language route and built-page invariants of the services pages (after a build): the three engineering offers
-// (the ads' landing pages, localized slugs), the catalogue, every product page of the price list (the same slug in every
-// language), the two legal pages, and the privacy note's facts about them.
+// Cross-language route and built-page invariants of the services pages (after a build): the nine retired landing-page
+// redirects (three localized slugs per language, pointing to /services/ of their language), the catalogue (expanding
+// cards and registered looping scenes, which come from the media export's manifest), every product page of the price
+// list (the same slug in every language; a film where the example has one, above the example document), the two legal
+// pages (version date and EEA wording), and the privacy note's facts about them.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ADS_ON } from '../src/config.ts';
-import { PRODUCTS } from '../src/data/price-list.ts';
+import { HERO_LOOPS, LOOPS, loopFor } from '../src/data/loops.ts';
+import { PRODUCTS, SERVICE_REDIRECT_SLUGS } from '../src/data/price-list.ts';
 import { langFromPath, switchLang } from '../src/i18n/config.ts';
 import { t } from '../src/i18n/ui.ts';
 
@@ -40,19 +43,32 @@ function contact(route, html, count, what) {
 }
 
 let checked = 0;
+let redirects = 0;
 
-// the three engineering offers: two address reveals, before and after the scope
-const offers = [
-  ['/services/process-engineering/', '/pl/services/instalacje-procesowe/', '/de/services/verfahrenstechnik/'],
-  ['/services/automation/', '/pl/services/automatyka/', '/de/services/automatisierung/'],
-  ['/services/tanks-mixing/', '/pl/services/zbiorniki-mieszalniki/', '/de/services/behaelter-ruehrwerke/'],
-];
-for (const group of offers) {
-  for (const route of group) {
+// the nine retired landing-page addresses: minimal redirect pages to /services/ of their language, keeping the query
+// string, with noindex and canonical, no layout, no cookie banner, no tag, no other content, and excluded from sitemap
+const sitemap = fs.existsSync('dist/sitemap-0.xml') ? fs.readFileSync('dist/sitemap-0.xml', 'utf8') : '';
+for (const lang of languages) {
+  const target = lang === 'en' ? '/services/' : `/${lang}/services/`;
+  const canonical = `https://simon-lab.org${target}`;
+  for (const slug of SERVICE_REDIRECT_SLUGS[lang]) {
+    const route = `${target}${slug}/`;
     const html = read(route);
-    common(route, group, html);
-    contact(route, html, 2, 'address reveal before and after scope');
-    checked++;
+    assert.ok(html.includes(`<html lang="${lang}">`), `${route}: html lang="${lang}"`);
+    assert.ok(html.includes('<meta name="robots" content="noindex">'), `${route}: noindex`);
+    assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`), `${route}: canonical to ${canonical}`);
+    assert.ok(html.includes(`<meta http-equiv="refresh" content="0; url=${target}">`), `${route}: meta refresh to ${target}`);
+    assert.ok(html.includes(`location.replace('${target}' + location.search + location.hash)`), `${route}: location.replace preserving query string`);
+    assert.ok(html.includes(`<a href="${target}">`), `${route}: plain visible fallback link to ${target}`);
+    assert.doesNotMatch(
+      html,
+      /data-consent|googletagmanager\.com|google-analytics\.com|data-email-reveal|hreflang|<header\b|<main\b|<footer\b|<form\b|<nav\b|<h1\b/i,
+      `${route}: redirect page carries no layout, banner, tag or other content`,
+    );
+    const body = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1]?.trim() ?? '';
+    assert.match(body, /^<p>[^<>]*<a href="[^"]+">[^<>]+<\/a>[^<>]*<\/p>$/, `${route}: body holds only the plain redirect notice and link`);
+    if (sitemap) assert.ok(!sitemap.includes(route), `${route}: excluded from sitemap-0.xml`);
+    redirects++;
   }
 }
 
@@ -77,8 +93,121 @@ for (const page of pages) {
   }
 }
 
-// the catalogue's closing block keeps the id an ad's sitelink leads to
-for (const route of same('/services/')) assert.match(read(route), /\bid="zapytanie"/, route + ': the closing block keeps #zapytanie');
+// the hub: closing block keeps #zapytanie, one expandable card per service with a link to its page inside
+for (const [i, route] of same('/services/').entries()) {
+  const html = read(route);
+  const langPrefix = i === 0 ? '' : `/${languages[i]}`;
+  assert.match(html, /\bid="zapytanie"/, route + ': the closing block keeps #zapytanie');
+  const cards = [...html.matchAll(/<li\b[^>]*\bdata-service-card="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
+  assert.equal(cards.length, PRODUCTS.length, `${route}: one expandable card per service (${PRODUCTS.length})`);
+  const cardById = new Map(cards.map((m) => [m[1], m[2]]));
+  for (const p of PRODUCTS) {
+    const body = cardById.get(p.id);
+    assert.ok(body, `${route}: missing expandable card for ${p.id}`);
+    const serviceHref = `${langPrefix}/services/${p.id}/`;
+    assert.ok(body.includes(`id="sv-panel-${p.id}"`), `${route}: card ${p.id} has expandable panel`);
+    assert.ok(body.includes(`data-card-toggle`), `${route}: card ${p.id} has toggle`);
+    // both the no-JS header link and the expanded panel's "Service details" link point to the service page
+    const linkMatches = body.match(new RegExp(`href="${serviceHref}"`, 'g')) ?? [];
+    assert.ok(linkMatches.length >= 2, `${route}: card ${p.id} links to ${serviceHref} in header (no-JS) and inside panel`);
+  }
+}
+
+// registered looping scenes: every entry is a clip of the media export's manifest (a WebM and an MP4 of about 350 kB
+// at most, a poster, all built into dist/) or is flagged as pending; the hand-placed files of an earlier round are gone
+const LOOP_MAX_BYTES = 350 * 1024;
+const dist = (src) => path.join('dist', src.replace(/^\/+/, ''));
+const presentLoops = [];
+const pendingMissingLoops = [];
+const missingActiveLoops = [];
+for (const [id, spec] of Object.entries(LOOPS)) {
+  if (!spec) continue;
+  const loop = loopFor(id);
+  if (loop) {
+    const types = loop.sources.map((s) => s.type.split(';')[0]);
+    assert.deepEqual(types, ['video/webm', 'video/mp4'], `loop "${id}": a WebM and an MP4 source, WebM first`);
+    for (const s of loop.sources) {
+      assert.ok(fs.existsSync(dist(s.src)), `loop "${id}": ${s.src} missing in dist/`);
+      const bytes = fs.statSync(dist(s.src)).size;
+      assert.ok(bytes <= LOOP_MAX_BYTES, `loop "${id}": ${s.src} is ${bytes} bytes, over ${LOOP_MAX_BYTES}`);
+    }
+    for (const p of [...loop.poster.avif, ...loop.poster.webp]) assert.ok(fs.existsSync(dist(p.src)), `loop "${id}": poster ${p.src} missing in dist/`);
+    presentLoops.push(id);
+  } else if (spec.pending) {
+    pendingMissingLoops.push(id);
+  } else {
+    missingActiveLoops.push(id);
+  }
+}
+for (const dir of ['public/media/services/loops', 'dist/media/services/loops']) assert.ok(!fs.existsSync(dir), `${dir}: the loops come from the media export, not from hand-placed files`);
+
+// the hub's loops in the HTML: in the hero mosaic and in their cards, every <video> without a src (the sources keep
+// their addresses in data-src until the script attaches them), a loop that opens a film with its film button
+const watch = (route) => new RegExp(t(langFromPath(route))('services.watchFilm').replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace('\\{s\\}', '\\d+').replace('\u00a0', '(?:\u00a0|&nbsp;|&#160;)'));
+for (const route of same('/services/')) {
+  const html = read(route);
+  const videos = [...html.matchAll(/<video\b[^>]*\bdata-service-loop="([^"]+)"[^>]*>([\s\S]*?)<\/video>/g)];
+  for (const [whole, id, inner] of videos) {
+    assert.doesNotMatch(whole, /<video\b[^>]*\ssrc=|<source\b[^>]*\ssrc=/, `${route}: loop "${id}" carries no src before its script attaches it`);
+    for (const s of loopFor(id)?.sources ?? []) assert.ok(inner.includes(`data-src="${s.src}"`), `${route}: loop "${id}" offers ${s.src}`);
+  }
+  const mosaic = html.match(/<div\b[^>]*class="sv-hero-mosaic[\s\S]*?<aside\b/)?.[0] ?? '';
+  const heroIds = [...mosaic.matchAll(/data-service-loop="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(heroIds, HERO_LOOPS.filter((id) => loopFor(id)), `${route}: the hero mosaic shows the exported hero loops`);
+  const cards = new Map([...html.matchAll(/<li\b[^>]*\bdata-service-card="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)].map((m) => [m[1], m[2]]));
+  for (const id of presentLoops) {
+    const body = cards.get(id) ?? '';
+    assert.ok(body.includes(`data-service-loop="${id}"`), `${route}: card ${id} shows its loop`);
+    if (LOOPS[id].film) {
+      assert.ok(body.includes('data-card-film-play'), `${route}: card ${id} opens its film`);
+      assert.match(body, watch(route), `${route}: card ${id} offers its film with its length`);
+    }
+  }
+}
+
+// a product's film (src/data/films.ts, named by its example): the block with the site's poster and the three subtitle
+// files, the film itself on the demo host only in the player's template; above the example document, the batch and the
+// model where they exist
+let filmPages = 0;
+for (const p of PRODUCTS.filter((x) => x.example?.film)) {
+  const key = p.example.film;
+  for (const route of same(`/services/${p.id}/`)) {
+    const html = read(route);
+    const block = html.match(/<figure\b[^>]*\bdata-sfilm\b[\s\S]*?<\/figure>/)?.[0];
+    assert.ok(block, `${route}: the film block of "${key}"`);
+    assert.match(block, new RegExp(`<img\\b[^>]*\\bsrc="/media/services/film-${key}-\\d+\\.webp"`), `${route}: the film's own poster`);
+    assert.match(block, new RegExp(`<template\\b[^>]*data-sfilm-video[^>]*>[\\s\\S]*src="https://demo\\.simon-lab\\.org/films/${key}\\.[0-9a-f]+\\.mp4"`), `${route}: the film on the demo host, in the player's template`);
+    for (const l of languages) {
+      const vtt = `/media/film/${key}-${l}.vtt`;
+      assert.ok(block.includes(`src="${vtt}"`) && fs.existsSync(dist(vtt)), `${route}: subtitles ${vtt}`);
+    }
+    // the film first: above the example document, the batch in a loop and the model to rotate
+    const filmAt = html.search(/<figure\b[^>]*\bdata-sfilm\b/);
+    if (p.example.doc) assert.ok(html.search(/<a\b[^>]*\bdata-doc\b/) > filmAt, `${route}: the film above the example document`);
+    if (p.example.batch) assert.ok(html.search(/<[a-z]+\b[^>]*\bdata-pid-batch\b/) > filmAt, `${route}: the film above the batch in a loop`);
+    if (p.example.demo) assert.ok(html.search(/<figure\b[^>]*\bdata-demo\b/) > filmAt, `${route}: the film above the model to rotate`);
+    filmPages++;
+  }
+}
+
+// the two legal pages (terms and confidentiality) carry the current TERMS_VERSION date and EEA (not EU) wording
+const versionMatch = fs.readFileSync('src/data/terms.ts', 'utf8').match(/TERMS_VERSION\s*=\s*'(\d{4}-\d{2}-\d{2})'/);
+assert.ok(versionMatch, 'src/data/terms.ts defines TERMS_VERSION');
+const DATE_LOCALE = { en: 'en-GB', pl: 'pl-PL', de: 'de-DE' };
+const EEA = { en: 'outside the European Economic Area', pl: 'poza Europejskim Obszarem Gospodarczym', de: 'außerhalb des Europäischen Wirtschaftsraums' };
+const OLD_EU = /outside the European Union|poza Unią Europejską|außerhalb der Europäischen Union/i;
+for (const base of ['/services/terms/', '/services/confidentiality/']) {
+  for (const [i, route] of same(base).entries()) {
+    const lang = languages[i];
+    const html = read(route);
+    const expectedDate = new Intl.DateTimeFormat(DATE_LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+      new Date(`${versionMatch[1]}T00:00:00Z`),
+    );
+    assert.ok(html.includes(expectedDate), `${route}: shows version date "${expectedDate}"`);
+    assert.ok(html.includes(EEA[lang]), `${route}: uses EEA wording ("${EEA[lang]}")`);
+    assert.doesNotMatch(html, OLD_EU, `${route}: no leftover EU wording`);
+  }
+}
 
 // the privacy note names Cloudflare's cookie once and the demo host, links the general terms of cooperation and names
 // its sections on cookies after the banner's buttons
@@ -95,4 +224,12 @@ for (const [i, route] of same('/privacy/').entries()) {
   checked++;
 }
 
-console.log(`service checks: ${checked} pages, language routes and address-only contact fallbacks passed`);
+console.log(
+  `service checks: ${checked} pages, ${redirects} redirects, ${PRODUCTS.length} expanding cards × ${languages.length} languages, ` +
+    `${presentLoops.length} exported loop(s) (${presentLoops.join(', ') || 'none'})` +
+    (pendingMissingLoops.length ? `, ${pendingMissingLoops.length} pending loop(s) not exported yet (${pendingMissingLoops.join(', ')})` : '') +
+    (missingActiveLoops.length ? `, ${missingActiveLoops.length} non-pending loop(s) missing (${missingActiveLoops.join(', ')})` : '') +
+    `, ${filmPages} pages with a film, language routes and address-only contact fallbacks checked`,
+);
+
+assert.equal(missingActiveLoops.length, 0, `registered non-pending loops the media manifest does not hold: ${missingActiveLoops.join(', ')}`);
