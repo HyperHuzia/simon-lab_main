@@ -538,7 +538,7 @@ export const WORDS: Record<string, Localized> = {
 
 // the posters of the films' English-narrated versions (src/data/films.ts): the same frames as the Polish versions'
 // posters, any on-screen text in English, so the same words
-for (const id of ['koncepcja-procesowa', 'skan-i-inwentaryzacja', 'rysunki-zlozeniowe', 'symulacja-cfd', 'schemat-pid', 'basic-engineering', 'projekt-wykonawczy', 'obliczenia-mes', 'koncepcja-architektoniczna']) {
+for (const id of ['koncepcja-procesowa', 'skan-i-inwentaryzacja', 'rysunki-zlozeniowe', 'symulacja-cfd', 'schemat-pid', 'basic-engineering', 'projekt-wykonawczy', 'obliczenia-mes', 'koncepcja-architektoniczna', 'oprogramowanie-sterowania', 'procedury-laboratoryjne']) {
   WORDS[`film-${id}-en`] = WORDS[`film-${id}`];
 }
 

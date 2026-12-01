@@ -3101,6 +3101,58 @@
       ],
       "bg": "#a9aba7"
     },
+    "film-oprogramowanie-sterowania-en": {
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/film-oprogramowanie-sterowania-en-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-oprogramowanie-sterowania-en-1280.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/film-oprogramowanie-sterowania-en-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-oprogramowanie-sterowania-en-1280.webp"
+        }
+      ],
+      "bg": "#0d121a"
+    },
+    "film-procedury-laboratoryjne-en": {
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/film-procedury-laboratoryjne-en-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-procedury-laboratoryjne-en-1280.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/film-procedury-laboratoryjne-en-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-procedury-laboratoryjne-en-1280.webp"
+        }
+      ],
+      "bg": "#080f17"
+    },
     "doc-cfd-raport": {
       "kind": "image",
       "width": 960,

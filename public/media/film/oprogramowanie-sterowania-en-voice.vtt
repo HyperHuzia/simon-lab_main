@@ -1,0 +1,72 @@
+WEBVTT
+
+1
+00:00:01.400 --> 00:00:03.880
+Alongside basic and detail engineering,
+
+2
+00:00:03.880 --> 00:00:06.730
+Simon Lab builds a full simulation
+of the control cabinet.
+
+3
+00:00:07.060 --> 00:00:10.120
+From the process diagram
+and the process requirements,
+
+4
+00:00:10.120 --> 00:00:12.760
+we write the software
+and test it with the user,
+
+5
+00:00:12.760 --> 00:00:14.081
+before the plant is built.
+
+6
+00:00:14.453 --> 00:00:18.392
+After installation, the same software
+goes straight into the real cabinet,
+
+7
+00:00:18.392 --> 00:00:19.642
+so startup is faster.
+
+8
+00:00:19.980 --> 00:00:24.180
+Clients can test the software
+on an emulated controller of their choice,
+
+9
+00:00:24.180 --> 00:00:25.803
+before the investment begins.
+
+10
+00:00:26.147 --> 00:00:30.147
+Each cabinet also gets a computer
+that logs process data
+
+11
+00:00:30.147 --> 00:00:35.089
+and uses open interfaces to link it with
+planning, warehouse, and reporting systems.
+
+12
+00:00:35.900 --> 00:00:38.520
+Operators get clear screens
+with the live diagram,
+
+13
+00:00:38.520 --> 00:00:42.030
+alarms, trends, and batch reports,
+all designed together with them.
+
+14
+00:00:44.260 --> 00:00:47.680
+From day one, the process is linked
+with the whole company,
+
+15
+00:00:47.680 --> 00:00:49.997
+and production data goes
+where decisions are made.

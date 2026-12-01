@@ -12,7 +12,7 @@
 //
 // A film can have a version narrated in a page's language (`versions`): that language's pages play it instead, with
 // its own file, poster, length and subtitles; the other pages keep the film itself. Every consumer takes the film
-// through filmFor(film, lang). Nine films have an English-narrated version (demo host release v17): the English pages
+// through filmFor(film, lang). All eleven films have an English-narrated version (demo host releases v17 and v18): the English pages
 // play it, with its English poster and the subtitles of its English speech, off by default (the narration is the
 // page's language); the Polish and German pages keep the Polish narration with their subtitles.
 import type { Lang } from '../i18n/config';
@@ -151,6 +151,7 @@ export const FILMS: Record<string, Film> = {
     duration: 50.9,
     narration: 'pl',
     subtitles: subtitles('oprogramowanie-sterowania'),
+    versions: english('oprogramowanie-sterowania', 'oprogramowanie-sterowania-en.fc987d11.mp4', 50.9),
     title: { pl: 'Oprogramowanie sterowania i ekrany wizualizacji', en: 'Control software and HMI screens', de: 'Steuerungssoftware und Visualisierungsbilder' },
   },
   // the architectural concept of a plant: the plots from public maps and land records joined into one site, the
@@ -176,6 +177,7 @@ export const FILMS: Record<string, Film> = {
     duration: 50.44,
     narration: 'pl',
     subtitles: subtitles('procedury-laboratoryjne'),
+    versions: english('procedury-laboratoryjne', 'procedury-laboratoryjne-en.cfc4ea2c.mp4', 50.84),
     title: { pl: 'Procedury laboratoryjne i standardy kontroli jakości', en: 'Laboratory procedures and quality control standards', de: 'Laborverfahren und Standards der Qualitätskontrolle' },
   },
 };
