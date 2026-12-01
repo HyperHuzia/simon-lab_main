@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import nodePath from 'node:path';
 import { DEMO_HOST, DEMO_PING_TIMEOUT } from '../../data/demos';
-import { FILMS, filmUrl } from '../../data/films';
+import { FILMS, filmFor, filmUrl } from '../../data/films';
 import { loopFor } from '../../data/loops';
 import { media, type ImageItem } from '../../data/media';
 import { fillPrices, formatLead, formatMoney, stageOf } from '../../data/price-list';
@@ -43,7 +43,8 @@ const groups = groupsFor(lang).map((g) => ({
 
     const loop = loopFor(p.id);
     const filmKey = loop?.film ?? p.example?.film;
-    const film = filmKey && FILMS[filmKey] ? FILMS[filmKey] : undefined;
+    // the page language's version where the film has one (src/data/films.ts)
+    const film = filmKey && FILMS[filmKey] ? filmFor(FILMS[filmKey], lang) : undefined;
     const posterItem = film ? media(film.poster)?.item : undefined;
     const posterImg: ImageItem | undefined = posterItem ? (posterItem.kind === 'image' ? posterItem : posterItem.poster) : undefined;
     const filmPoster = posterImg

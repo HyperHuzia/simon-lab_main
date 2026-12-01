@@ -536,6 +536,12 @@ export const WORDS: Record<string, Localized> = {
   },
 };
 
+// the posters of the films' English-narrated versions (src/data/films.ts): the same frames as the Polish versions'
+// posters, any on-screen text in English, so the same words
+for (const id of ['koncepcja-procesowa', 'skan-i-inwentaryzacja', 'rysunki-zlozeniowe', 'symulacja-cfd', 'schemat-pid', 'basic-engineering', 'projekt-wykonawczy', 'obliczenia-mes', 'koncepcja-architektoniczna']) {
+  WORDS[`film-${id}-en`] = WORDS[`film-${id}`];
+}
+
 /**
  * Callout words at named points of the renders (leader-line labels), per language. Keys are callout ids: usually the
  * anchor's own name, or a variant when one anchor carries different words per state ("jacket" and "shell" both

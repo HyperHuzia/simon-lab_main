@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { DEMO_HOST, DEMO_PING_TIMEOUT } from '../../data/demos';
-import { FILMS, filmUrl } from '../../data/films';
+import { FILMS, filmFor, filmUrl } from '../../data/films';
 import { media, words, type ImageItem } from '../../data/media';
 import { LANG_LABEL, LANGS, type Lang } from '../../i18n/config';
 import { t, type UiKey } from '../../i18n/ui';
@@ -24,7 +24,8 @@ interface Props {
 
 const { film: key, lang, title } = Astro.props;
 const ui = t(lang);
-const film = FILMS[key];
+// the page language's version where the film has one (src/data/films.ts: the English pages play the English narration)
+const film = FILMS[key] ? filmFor(FILMS[key], lang) : undefined;
 const item = film ? media(film.poster)?.item : undefined;
 const image: ImageItem | undefined = item ? (item.kind === 'image' ? item : item.poster) : undefined;
 const srcset = (list: { w: number; src: string }[]) => list.map((s) => `${s.src} ${s.w}w`).join(', ');

@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ADS_ON } from '../src/config.ts';
+import { FILMS, filmFor } from '../src/data/films.ts';
 import { HERO_LOOPS, LOOPS, loopFor } from '../src/data/loops.ts';
 import { PRODUCTS, SERVICE_REDIRECT_SLUGS } from '../src/data/price-list.ts';
 import { langFromPath, switchLang } from '../src/i18n/config.ts';
@@ -143,7 +144,9 @@ for (const dir of ['public/media/services/loops', 'dist/media/services/loops']) 
 
 // the hub's loops in the HTML: in the hero mosaic and in their cards, every <video> without a src (the sources keep
 // their addresses in data-src until the script attaches them), a loop that opens a film with its film button
-const watch = (route) => new RegExp(t(langFromPath(route))('services.watchFilm').replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace('\\{s\\}', '\\d+').replace('\u00a0', '(?:\u00a0|&nbsp;|&#160;)'));
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** the film button's label on a route's language, with this film's length in whole seconds */
+const watch = (route, secs) => new RegExp(esc(t(langFromPath(route))('services.watchFilm')).replace('\\{s\\}', String(secs)).replace(' ', '(?: |&nbsp;|&#160;)'));
 for (const route of same('/services/')) {
   const html = read(route);
   const videos = [...html.matchAll(/<video\b[^>]*\bdata-service-loop="([^"]+)"[^>]*>([\s\S]*?)<\/video>/g)];
@@ -159,28 +162,48 @@ for (const route of same('/services/')) {
     const body = cards.get(id) ?? '';
     assert.ok(body.includes(`data-service-loop="${id}"`), `${route}: card ${id} shows its loop`);
     if (LOOPS[id].film) {
+      // the page language's version of the film where it has one (src/data/films.ts): its file, its length
+      const film = filmFor(FILMS[LOOPS[id].film], langFromPath(route));
       assert.ok(body.includes('data-card-film-play'), `${route}: card ${id} opens its film`);
-      assert.match(body, watch(route), `${route}: card ${id} offers its film with its length`);
+      assert.match(body, watch(route, Math.round(film.duration)), `${route}: card ${id} offers its film with its length`);
+      assert.ok(body.includes(`src="https://demo.simon-lab.org/films/${film.file}"`), `${route}: card ${id} plays ${film.file}`);
     }
   }
 }
 
-// a product's film (src/data/films.ts, named by its example): the block with the site's poster and the three subtitle
-// files, the film itself on the demo host only in the player's template; above the example document, the batch and the
-// model where they exist
+// a product's film (src/data/films.ts, named by its example), in the page language's version where it has one (the
+// English pages play the English-narrated versions): the block with that version's own poster, length and subtitle
+// files, its file on the demo host only in the player's template and no other version's file; the page language's
+// track on by default and the narration named under the frame only where the narration differs from the page's
+// language; above the example document, the batch and the model where they exist
 let filmPages = 0;
+let versionPages = 0;
 for (const p of PRODUCTS.filter((x) => x.example?.film)) {
   const key = p.example.film;
   for (const route of same(`/services/${p.id}/`)) {
+    const lang = langFromPath(route);
+    const film = filmFor(FILMS[key], lang);
     const html = read(route);
     const block = html.match(/<figure\b[^>]*\bdata-sfilm\b[\s\S]*?<\/figure>/)?.[0];
     assert.ok(block, `${route}: the film block of "${key}"`);
-    assert.match(block, new RegExp(`<img\\b[^>]*\\bsrc="/media/services/film-${key}-\\d+\\.webp"`), `${route}: the film's own poster`);
-    assert.match(block, new RegExp(`<template\\b[^>]*data-sfilm-video[^>]*>[\\s\\S]*src="https://demo\\.simon-lab\\.org/films/${key}\\.[0-9a-f]+\\.mp4"`), `${route}: the film on the demo host, in the player's template`);
-    for (const l of languages) {
-      const vtt = `/media/film/${key}-${l}.vtt`;
-      assert.ok(block.includes(`src="${vtt}"`) && fs.existsSync(dist(vtt)), `${route}: subtitles ${vtt}`);
+    assert.match(block, new RegExp(`<img\\b[^>]*\\bsrc="/media/services/${esc(film.poster)}-\\d+\\.webp"`), `${route}: the poster ${film.poster}`);
+    assert.match(block, new RegExp(`<template\\b[^>]*data-sfilm-video[^>]*>[\\s\\S]*src="https://demo\\.simon-lab\\.org/films/${esc(film.file)}"`), `${route}: ${film.file} on the demo host, in the player's template`);
+    for (const other of [FILMS[key], ...Object.values(FILMS[key].versions ?? {})].filter((v) => v.file !== film.file)) {
+      assert.ok(!block.includes(other.file), `${route}: no other version's file (${other.file})`);
     }
+    assert.match(block, watch(route, Math.round(film.duration)), `${route}: the play button with the length of ${film.file}`);
+    const caption = block.match(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/)?.[1] ?? '';
+    const length = `${Math.floor(film.duration / 60)}:${String(Math.round(film.duration % 60)).padStart(2, '0')}`;
+    assert.ok(caption.includes(length), `${route}: the length of ${film.file} (${length}) under the frame`);
+    assert.equal(caption.includes(t(lang)(`film.narration.${film.narration}`)), film.narration !== lang, `${route}: the narration named only where it differs`);
+    const tracks = [...block.matchAll(/<track\b[^>]*>/g)].map((x) => x[0]);
+    assert.equal(tracks.length, Object.keys(film.subtitles).length, `${route}: one track per subtitle file of the version`);
+    for (const [l, vtt] of Object.entries(film.subtitles)) {
+      const track = tracks.find((x) => x.includes(`src="${vtt}"`));
+      assert.ok(track && fs.existsSync(dist(vtt)), `${route}: subtitles ${vtt}`);
+      assert.equal(/\sdefault(?:\s|=|>)/.test(track), l === lang && lang !== film.narration, `${route}: ${vtt} on by default only where the narration differs`);
+    }
+    if (FILMS[key].versions?.[lang]) versionPages++;
     // the film first: above the example document, the batch in a loop and the model to rotate
     const filmAt = html.search(/<figure\b[^>]*\bdata-sfilm\b/);
     if (p.example.doc) assert.ok(html.search(/<a\b[^>]*\bdata-doc\b/) > filmAt, `${route}: the film above the example document`);
@@ -229,7 +252,7 @@ console.log(
     `${presentLoops.length} exported loop(s) (${presentLoops.join(', ') || 'none'})` +
     (pendingMissingLoops.length ? `, ${pendingMissingLoops.length} pending loop(s) not exported yet (${pendingMissingLoops.join(', ')})` : '') +
     (missingActiveLoops.length ? `, ${missingActiveLoops.length} non-pending loop(s) missing (${missingActiveLoops.join(', ')})` : '') +
-    `, ${filmPages} pages with a film, language routes and address-only contact fallbacks checked`,
+    `, ${filmPages} pages with a film (${versionPages} in the page language's own version), language routes and address-only contact fallbacks checked`,
 );
 
 assert.equal(missingActiveLoops.length, 0, `registered non-pending loops the media manifest does not hold: ${missingActiveLoops.join(', ')}`);

@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:01.300 --> 00:00:06.069
+The P&amp;ID is the map of a plant, with every vessel, valve, and measuring point.
+
+2
+00:00:06.600 --> 00:00:11.960
+The software knows what connects to what, so the equipment and signal lists come straight from the diagram.
+
+3
+00:00:12.700 --> 00:00:18.136
+Then we add the recipe and the interlocks, and run a batch on the model with an emulated controller.
+
+4
+00:00:18.400 --> 00:00:26.202
+You can see filling, solids dosing, mixing, and cooling, while the charts track concentration, temperature, and dosing over time.
+
+5
+00:00:26.800 --> 00:00:30.419
+Sequence errors show up on the screen, not during commissioning.

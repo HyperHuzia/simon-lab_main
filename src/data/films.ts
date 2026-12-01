@@ -9,10 +9,17 @@
 // Adding a film: its poster and subtitles through the media repo (tools/services-intake.mjs, its translations in
 // productions/2026-11-uslugi/subtitles.json, the selection, tools/web-export.mjs), then one entry here and its key in
 // the product's example (src/data/price-list.ts).
+//
+// A film can have a version narrated in a page's language (`versions`): that language's pages play it instead, with
+// its own file, poster, length and subtitles; the other pages keep the film itself. Every consumer takes the film
+// through filmFor(film, lang). Nine films have an English-narrated version (demo host release v17): the English pages
+// play it, with its English poster and the subtitles of its English speech, off by default (the narration is the
+// page's language); the Polish and German pages keep the Polish narration with their subtitles.
 import type { Lang } from '../i18n/config';
-import { DEMO_HOST } from './demos';
+import { DEMO_HOST } from './demos.ts';
 
-export interface Film {
+/** what a page plays: the file, its poster, length, narration and subtitles */
+export interface FilmVersion {
   /** the file on the film server: <DEMO_HOST>/films/<file> */
   file: string;
   /** the media id of its poster in the export (src/data/media.generated.json) */
@@ -23,12 +30,23 @@ export interface Film {
   narration: Lang;
   /** the subtitles per language: paths of WebVTT files the media export wrote into public/ */
   subtitles: Partial<Record<Lang, string>>;
+}
+
+export interface Film extends FilmVersion {
   /** the film's title over its block */
   title: Record<Lang, string>;
+  /** a version for a page language, played on that language's pages instead of the film itself */
+  versions?: Partial<Record<Lang, FilmVersion>>;
 }
 
 /** the subtitles the media export writes for a film: /media/film/<id>-<lang>.vtt */
 const subtitles = (id: string) => ({ pl: `/media/film/${id}-pl.vtt`, en: `/media/film/${id}-en.vtt`, de: `/media/film/${id}-de.vtt` });
+
+/** the English-narrated version of a film: <id>-en.<hash>.mp4 on the host, the poster film-<id>-en, and the subtitles of
+ * its English speech (/media/film/<id>-en-voice.vtt; /media/film/<id>-en.vtt is the translation for the Polish speech) */
+const english = (id: string, file: string, duration: number): Partial<Record<Lang, FilmVersion>> => ({
+  en: { file, poster: `film-${id}-en`, duration, narration: 'en', subtitles: { en: `/media/film/${id}-en-voice.vtt` } },
+});
 
 export const FILMS: Record<string, Film> = {
   // the process concept in half a minute: an empty hall, the data, the balance and the layout in 3D, the routes, the
@@ -39,6 +57,7 @@ export const FILMS: Record<string, Film> = {
     duration: 26.11,
     narration: 'pl',
     subtitles: subtitles('koncepcja-procesowa'),
+    versions: english('koncepcja-procesowa', 'koncepcja-procesowa-en.6aeac72a.mp4', 27.31),
     title: { pl: 'Film: koncepcja procesowa w pół minuty', en: 'Film: the process concept in half a minute', de: 'Film: das Verfahrenskonzept in einer halben Minute' },
   },
   // from the scan to the model: one walk-through with camera and lidar, the model of the hall, plans and sections
@@ -48,6 +67,7 @@ export const FILMS: Record<string, Film> = {
     duration: 29.74,
     narration: 'pl',
     subtitles: subtitles('skan-i-inwentaryzacja'),
+    versions: english('skan-i-inwentaryzacja', 'skan-i-inwentaryzacja-en.df434027.mp4', 33.92),
     title: { pl: 'Film: od skanu do modelu w pół minuty', en: 'Film: from the scan to the model in half a minute', de: 'Film: vom Scan zum Modell in einer halben Minute' },
   },
   // a machine assembled part by part: the inline pump-mixer's parts laid out by sub-assembly, its shaft, seal and rotor,
@@ -59,6 +79,7 @@ export const FILMS: Record<string, Film> = {
     duration: 42.82,
     narration: 'pl',
     subtitles: subtitles('rysunki-zlozeniowe'),
+    versions: english('rysunki-zlozeniowe', 'rysunki-zlozeniowe-en.85c2c123.mp4', 44.91),
     title: { pl: 'Film: maszyna złożona część po części', en: 'Film: a machine assembled part by part', de: 'Film: eine Maschine, Teil für Teil zusammengesetzt' },
   },
   // the CFD simulation of an apparatus: the stirred tank cut open with its particle tracks, the velocity sections, the
@@ -69,6 +90,7 @@ export const FILMS: Record<string, Film> = {
     duration: 31.23,
     narration: 'pl',
     subtitles: subtitles('symulacja-cfd'),
+    versions: english('symulacja-cfd', 'symulacja-cfd-en.4c596e6c.mp4', 34.08),
     title: { pl: 'Symulacja CFD aparatu', en: 'CFD simulation of an apparatus', de: 'CFD-Simulation eines Apparats' },
   },
   // the P&ID with process simulation: the diagram as the map of the plant, the lists from it, the recipe and the
@@ -80,6 +102,7 @@ export const FILMS: Record<string, Film> = {
     duration: 29.74,
     narration: 'pl',
     subtitles: subtitles('schemat-pid'),
+    versions: english('schemat-pid', 'schemat-pid-en.8cb7587b.mp4', 32.48),
     title: { pl: 'Schemat P&ID z symulacją procesu', en: 'P&ID with process simulation', de: 'R&I-Fließbild mit Prozesssimulation' },
   },
   // the basic engineering: the unit's sparse model first with the P&ID in its own window, the selection from the
@@ -91,6 +114,7 @@ export const FILMS: Record<string, Film> = {
     duration: 30.48,
     narration: 'pl',
     subtitles: subtitles('basic-engineering'),
+    versions: english('basic-engineering', 'basic-engineering-en.e434862d.mp4', 31.78),
     title: { pl: 'Basic engineering', en: 'Basic engineering', de: 'Basic Engineering' },
   },
   // the detailed design: the structures defined for fabrication (bolted platform, welded column and ladder), the
@@ -102,6 +126,7 @@ export const FILMS: Record<string, Film> = {
     duration: 41.24,
     narration: 'pl',
     subtitles: subtitles('projekt-wykonawczy'),
+    versions: english('projekt-wykonawczy', 'projekt-wykonawczy-en.c34ef160.mp4', 43.35),
     title: { pl: 'Projekt wykonawczy', en: 'Detailed design', de: 'Ausführungsplanung' },
   },
   // the strength calculations of a steel tower that carries a bucket elevator: the analysis model with its loads, the
@@ -113,6 +138,7 @@ export const FILMS: Record<string, Film> = {
     duration: 33.24,
     narration: 'pl',
     subtitles: subtitles('obliczenia-mes'),
+    versions: english('obliczenia-mes', 'obliczenia-mes-en.b65d76c3.mp4', 34.95),
     title: { pl: 'Obliczenia wytrzymałościowe (MES)', en: 'Strength calculations (FEM)', de: 'Festigkeitsberechnungen (FEM)' },
   },
   // the control software and HMI screens: the control cabinet simulated with the basic engineering and the detailed
@@ -137,6 +163,7 @@ export const FILMS: Record<string, Film> = {
     duration: 55.02,
     narration: 'pl',
     subtitles: subtitles('koncepcja-architektoniczna'),
+    versions: english('koncepcja-architektoniczna', 'koncepcja-architektoniczna-en.73391402.mp4', 55.02),
     title: { pl: 'Koncepcja architektoniczna obiektu przemysłowego', en: 'Architectural concept for an industrial facility', de: 'Architekturkonzept für ein Industrieobjekt' },
   },
   // the laboratory procedures: what the process needs checked, the sampling points on the diagram and the tank's
@@ -153,4 +180,7 @@ export const FILMS: Record<string, Film> = {
   },
 };
 
-export const filmUrl = (film: Film) => `${DEMO_HOST}/films/${film.file}`;
+/** the film as a page in `lang` shows it: its version for that language where there is one, the film itself otherwise */
+export const filmFor = (film: Film, lang: Lang): Film => ({ ...film, ...film.versions?.[lang] });
+
+export const filmUrl = (film: FilmVersion) => `${DEMO_HOST}/films/${film.file}`;

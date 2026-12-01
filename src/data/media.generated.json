@@ -2867,6 +2867,240 @@
       ],
       "bg": "#080f17"
     },
+    "film-koncepcja-procesowa-en": {
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/film-koncepcja-procesowa-en-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-koncepcja-procesowa-en-1280.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/film-koncepcja-procesowa-en-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-koncepcja-procesowa-en-1280.webp"
+        }
+      ],
+      "bg": "#a9a687"
+    },
+    "film-skan-i-inwentaryzacja-en": {
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/film-skan-i-inwentaryzacja-en-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-skan-i-inwentaryzacja-en-1280.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/film-skan-i-inwentaryzacja-en-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-skan-i-inwentaryzacja-en-1280.webp"
+        }
+      ],
+      "bg": "#787659"
+    },
+    "film-rysunki-zlozeniowe-en": {
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/film-rysunki-zlozeniowe-en-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-rysunki-zlozeniowe-en-1280.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/film-rysunki-zlozeniowe-en-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-rysunki-zlozeniowe-en-1280.webp"
+        }
+      ],
+      "bg": "#131c25"
+    },
+    "film-schemat-pid-en": {
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/film-schemat-pid-en-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-schemat-pid-en-1280.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/film-schemat-pid-en-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-schemat-pid-en-1280.webp"
+        }
+      ],
+      "bg": "#030918"
+    },
+    "film-basic-engineering-en": {
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/film-basic-engineering-en-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-basic-engineering-en-1280.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/film-basic-engineering-en-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-basic-engineering-en-1280.webp"
+        }
+      ],
+      "bg": "#0c131b"
+    },
+    "film-projekt-wykonawczy-en": {
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/film-projekt-wykonawczy-en-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-projekt-wykonawczy-en-1280.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/film-projekt-wykonawczy-en-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-projekt-wykonawczy-en-1280.webp"
+        }
+      ],
+      "bg": "#0b121a"
+    },
+    "film-symulacja-cfd-en": {
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/film-symulacja-cfd-en-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-symulacja-cfd-en-1280.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/film-symulacja-cfd-en-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-symulacja-cfd-en-1280.webp"
+        }
+      ],
+      "bg": "#131c28"
+    },
+    "film-obliczenia-mes-en": {
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/film-obliczenia-mes-en-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-obliczenia-mes-en-1280.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/film-obliczenia-mes-en-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-obliczenia-mes-en-1280.webp"
+        }
+      ],
+      "bg": "#0c131b"
+    },
+    "film-koncepcja-architektoniczna-en": {
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/film-koncepcja-architektoniczna-en-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-koncepcja-architektoniczna-en-1280.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/film-koncepcja-architektoniczna-en-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-koncepcja-architektoniczna-en-1280.webp"
+        }
+      ],
+      "bg": "#a9aba7"
+    },
     "doc-cfd-raport": {
       "kind": "image",
       "width": 960,

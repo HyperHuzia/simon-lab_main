@@ -21,7 +21,7 @@ import ServiceLoop from '../components/services/ServiceLoop.astro';
 import { appById } from '../data/apps';
 import { DEMOS } from '../data/demos';
 import { DOCUMENTS } from '../data/documents';
-import { FILMS } from '../data/films';
+import { FILMS, filmFor } from '../data/films';
 import { loopFor } from '../data/loops';
 import { media, ogImage, type Figure as FigureItem } from '../data/media';
 import { CURRENCY, amount, fillPrices, formatLead, formatMoney, listOf, stageOf } from '../data/price-list';
@@ -77,7 +77,9 @@ const figures = (p.example?.media ?? []).map(media).filter((f): f is FigureItem 
 const docKey = p.example?.doc;
 const doc = docKey && DOCUMENTS[docKey] && media(DOCUMENTS[docKey].thumb) ? docKey : undefined;
 const filmKey = p.example?.film;
-const film = filmKey && FILMS[filmKey] && media(FILMS[filmKey].poster) ? FILMS[filmKey] : undefined;
+// the page language's version where the film has one (src/data/films.ts), shown once its poster is exported
+const filmHere = filmKey && FILMS[filmKey] ? filmFor(FILMS[filmKey], lang) : undefined;
+const film = filmHere && media(filmHere.poster) ? filmHere : undefined;
 const demo = p.example?.demo && media(DEMOS[p.example.demo].poster) ? { id: p.example.demo, label: copy.demos[p.example.demo] } : undefined;
 const batch = p.example?.batch === true;
 const exampleTitle = c.example?.title ?? film?.title[lang];
