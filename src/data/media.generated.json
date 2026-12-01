@@ -2789,6 +2789,84 @@
       ],
       "bg": "#0c131b"
     },
+    "film-oprogramowanie-sterowania": {
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/film-oprogramowanie-sterowania-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-oprogramowanie-sterowania-1280.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/film-oprogramowanie-sterowania-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-oprogramowanie-sterowania-1280.webp"
+        }
+      ],
+      "bg": "#0d121a"
+    },
+    "film-koncepcja-architektoniczna": {
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/film-koncepcja-architektoniczna-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-koncepcja-architektoniczna-1280.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/film-koncepcja-architektoniczna-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-koncepcja-architektoniczna-1280.webp"
+        }
+      ],
+      "bg": "#a9aba7"
+    },
+    "film-procedury-laboratoryjne": {
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "avif": [
+        {
+          "w": 640,
+          "src": "/media/services/film-procedury-laboratoryjne-640.avif"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-procedury-laboratoryjne-1280.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 640,
+          "src": "/media/services/film-procedury-laboratoryjne-640.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/media/services/film-procedury-laboratoryjne-1280.webp"
+        }
+      ],
+      "bg": "#080f17"
+    },
     "doc-cfd-raport": {
       "kind": "image",
       "width": 960,
@@ -3119,6 +3197,108 @@
           }
         ],
         "bg": "#0a0d18"
+      }
+    },
+    "loop-control-software": {
+      "kind": "video",
+      "width": 640,
+      "height": 360,
+      "duration": 9.36,
+      "sources": [
+        {
+          "src": "/media/services/loop-control-software.webm",
+          "type": "video/webm; codecs=\"av01.0.03M.10\""
+        },
+        {
+          "src": "/media/services/loop-control-software.mp4",
+          "type": "video/mp4; codecs=\"avc1.64001e\""
+        }
+      ],
+      "poster": {
+        "kind": "image",
+        "width": 640,
+        "height": 360,
+        "avif": [
+          {
+            "w": 640,
+            "src": "/media/services/loop-control-software-poster-640.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 640,
+            "src": "/media/services/loop-control-software-poster-640.webp"
+          }
+        ],
+        "bg": "#020617"
+      }
+    },
+    "loop-architecture-concept": {
+      "kind": "video",
+      "width": 640,
+      "height": 360,
+      "duration": 16.32,
+      "sources": [
+        {
+          "src": "/media/services/loop-architecture-concept.webm",
+          "type": "video/webm; codecs=\"av01.0.03M.10\""
+        },
+        {
+          "src": "/media/services/loop-architecture-concept.mp4",
+          "type": "video/mp4; codecs=\"avc1.64001e\""
+        }
+      ],
+      "poster": {
+        "kind": "image",
+        "width": 640,
+        "height": 360,
+        "avif": [
+          {
+            "w": 640,
+            "src": "/media/services/loop-architecture-concept-poster-640.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 640,
+            "src": "/media/services/loop-architecture-concept-poster-640.webp"
+          }
+        ],
+        "bg": "#a9a9a8"
+      }
+    },
+    "loop-lab-procedures": {
+      "kind": "video",
+      "width": 640,
+      "height": 360,
+      "duration": 9.52,
+      "sources": [
+        {
+          "src": "/media/services/loop-lab-procedures.webm",
+          "type": "video/webm; codecs=\"av01.0.03M.10\""
+        },
+        {
+          "src": "/media/services/loop-lab-procedures.mp4",
+          "type": "video/mp4; codecs=\"avc1.64001e\""
+        }
+      ],
+      "poster": {
+        "kind": "image",
+        "width": 640,
+        "height": 360,
+        "avif": [
+          {
+            "w": 640,
+            "src": "/media/services/loop-lab-procedures-poster-640.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 640,
+            "src": "/media/services/loop-lab-procedures-poster-640.webp"
+          }
+        ],
+        "bg": "#cacbc7"
       }
     }
   },

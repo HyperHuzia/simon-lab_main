@@ -114,17 +114,20 @@ export const PRODUCTS: Product[] = [
   // 3. machines and automation
   // the film of the machine assembled part by part, then the inline pump-mixer to rotate (and take apart, in its own viewer)
   { id: 'assembly-drawings', group: 'machines', price: { from: PRICE.b, unit: 'machine' }, lead: { weeks: 1 }, apps: ['mechgraph'], example: { film: 'rysunki-zlozeniowe', demo: 'inliner' } },
-  { id: 'control-software', group: 'machines', price: { from: PRICE.c, unit: 'process-unit' }, lead: { weeks: 1, from: true }, apps: ['processview', 'iongrid'] },
+  // the film of the control software: the cabinet simulated, the software tested on an emulated controller, the operator screens
+  { id: 'control-software', group: 'machines', price: { from: PRICE.c, unit: 'process-unit' }, lead: { weeks: 1, from: true }, apps: ['processview', 'iongrid'], example: { film: 'oprogramowanie-sterowania' } },
   // 4. as-built surveys: a price per 1000 m² of building, or per process unit; plus travel
   { id: 'building-scan', group: 'surveys', price: { from: PRICE.a, unit: 'building' }, unitOnTile: true, travel: true, apps: ['architecture'], example: { film: 'skan-i-inwentaryzacja', demo: 'hala' } },
   { id: 'plant-inventory', group: 'surveys', price: { from: PRICE.b, unit: 'process-unit' }, travel: true, apps: ['plantmesh'], example: { film: 'skan-i-inwentaryzacja' } },
   // 5. the facility and the investment (environmental and grant documents: their applications are announced, not
   // published; laboratory procedures and the supervision of the investment have none)
-  { id: 'architecture-concept', group: 'facility', price: { from: PRICE.c, unit: 'facility' }, apps: ['architecture'] },
+  // the film of the architectural concept: the site from public maps, the site layout plan, the plant's 3D model with its traffic
+  { id: 'architecture-concept', group: 'facility', price: { from: PRICE.c, unit: 'facility' }, apps: ['architecture'], example: { film: 'koncepcja-architektoniczna' } },
   { id: 'environmental-documentation', group: 'facility', price: { from: PRICE.c, unit: 'undertaking' }, apps: [] },
   { id: 'grant-documentation', group: 'facility', price: { from: PRICE.c, unit: 'application' }, apps: [] },
   { id: 'financial-model', group: 'facility', price: { from: PRICE.c, unit: 'investment' }, apps: ['capacityindex'] },
-  { id: 'lab-procedures', group: 'facility', price: { from: PRICE.c, unit: 'process' }, apps: [] },
+  // the film of the laboratory procedures: the sampling points, the schedule and methods, the laboratory furnished and planned
+  { id: 'lab-procedures', group: 'facility', price: { from: PRICE.c, unit: 'process' }, apps: [], example: { film: 'procedury-laboratoryjne' } },
   // quoted by its scope: no price, no lead time
   { id: 'investment-supervision', group: 'facility', apps: [] },
 ];

@@ -1,5 +1,5 @@
 // Short silent looping scenes ("loops") for the services hub (src/components/services/ServiceLoop.astro,
-// src/scripts/service-loops.ts): 640 × 360, about 4 s, seamless and muted, cut from the services' films. They come
+// src/scripts/service-loops.ts): 640 × 360, 4 to 16 s, seamless (a cross-fade, or forward and back for a slow camera move) and muted, cut from the services' films. They come
 // through the media export like every other clip (the media repo's web selection, group "services", ids
 // `loop-<service id>`): a WebM (AV1) and an MP4 (H.264) with a poster of the first frame, all under
 // public/media/services/. Files, formats, sizes and posters are read from the export's manifest through
@@ -39,8 +39,11 @@ export const LOOPS: Partial<Record<ProductId, ServiceLoopSpec>> = {
   'basic-engineering': entry('basic-engineering', { film: 'basic-engineering' }),
   'detailed-design': entry('detailed-design', { film: 'projekt-wykonawczy' }),
   'assembly-drawings': entry('assembly-drawings', { film: 'rysunki-zlozeniowe' }),
+  'control-software': entry('control-software', { film: 'oprogramowanie-sterowania' }),
   'building-scan': entry('building-scan', { film: 'skan-i-inwentaryzacja' }),
   'plant-inventory': entry('plant-inventory', { film: 'skan-i-inwentaryzacja' }),
+  'architecture-concept': entry('architecture-concept', { film: 'koncepcja-architektoniczna' }),
+  'lab-procedures': entry('lab-procedures', { film: 'procedury-laboratoryjne' }),
 };
 
 /** the four loops shown in the services hero mosaic */

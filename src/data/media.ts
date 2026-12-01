@@ -448,6 +448,21 @@ export const WORDS: Record<string, Localized> = {
     pl: { alt: 'Kadr z filmu: stalowa wieża podajnika kubełkowego w kolorach wykorzystania nośności; pręty mają duży zapas, najcieplejsze są blachy podstaw na czterech stopach.' },
     de: { alt: 'Ein Standbild aus dem Film: der Stahlturm eines Becherwerks in den Farben seiner Ausnutzung; die Stäbe haben große Reserven, am wärmsten sind die Fußplatten an den vier Füßen.' },
   },
+  'film-oprogramowanie-sterowania': {
+    en: { alt: 'A still from the film: the caustic soda unit as a 3D model, with the stirred tank, the dosing tower and the bag dump station on a roofed platform with stairs.' },
+    pl: { alt: 'Kadr z filmu: węzeł ługu sodowego jako model 3D, ze zbiornikiem z mieszadłem, wieżą dozowania i stacją zasypu worków na zadaszonym podeście ze schodami.' },
+    de: { alt: 'Ein Standbild aus dem Film: die Natronlauge-Anlage als 3D-Modell, mit dem Rührbehälter, dem Dosierturm und der Sackaufgabestation auf einer überdachten Bühne mit Treppe.' },
+  },
+  'film-koncepcja-architektoniczna': {
+    en: { alt: 'A still from the film: the plant from above as a 3D model on an aerial photo, the hall with solar panels on its roof, the yard with trucks, the parking spaces, the storage bays and containers, a green belt around the site.' },
+    pl: { alt: 'Kadr z filmu: zakład z lotu ptaka jako model 3D na ortofotomapie, hala z panelami fotowoltaicznymi na dachu, plac z ciężarówkami, miejsca postojowe, boksy składowe i kontenery, wokół terenu pas zieleni.' },
+    de: { alt: 'Ein Standbild aus dem Film: das Werk von oben als 3D-Modell auf einem Luftbild, die Halle mit Photovoltaikmodulen auf dem Dach, der Hof mit Lkw, die Parkplätze, die Lagerboxen und Container, ringsum ein Grünstreifen.' },
+  },
+  'film-procedury-laboratoryjne': {
+    en: { alt: 'A still from the film: the laboratory building with an emission stack on its roof, beside the caustic soda unit with its tank, dosing tower and roofed bag dump station.' },
+    pl: { alt: 'Kadr z filmu: budynek laboratorium z emitorem na dachu, obok węzeł ługu sodowego ze zbiornikiem, wieżą dozowania i zadaszoną stacją zasypu worków.' },
+    de: { alt: 'Ein Standbild aus dem Film: das Laborgebäude mit einem Abluftkamin auf dem Dach, daneben die Natronlauge-Anlage mit Behälter, Dosierturm und überdachter Sackaufgabestation.' },
+  },
   'film-symulacja-cfd': {
     en: { alt: 'A still from the film: the stirred tank cut open, the impeller on its shaft and the tracks of particles carried by the liquid.' },
     pl: { alt: 'Kadr z filmu: przecięty zbiornik z mieszadłem, wirnik na wale i tory cząstek niesionych przez ciecz.' },
@@ -503,6 +518,21 @@ export const WORDS: Record<string, Localized> = {
     en: { alt: 'Looping preview of a finite element strength calculation: the steel tower of a bucket elevator swaying in its first natural mode (exaggerated), beside a chart of its natural frequencies and the elevator’s excitation bands.' },
     pl: { alt: 'Zapętlona scenka obliczeń wytrzymałościowych MES: stalowa wieża podajnika kubełkowego drga w pierwszej postaci własnej (przeskalowanej), obok wykres częstotliwości własnych i pasm wymuszeń od podajnika.' },
     de: { alt: 'Wiederkehrende Szene einer Festigkeitsberechnung nach FEM: der Stahlturm eines Becherwerks schwingt in seiner ersten Eigenform (überhöht), daneben ein Diagramm der Eigenfrequenzen und der Anregungsbänder des Becherwerks.' },
+  },
+  'loop-control-software': {
+    en: { alt: 'Looping preview of a control cabinet in the plant, its operator panel showing the P&ID with the batch program running.' },
+    pl: { alt: 'Zapętlona scenka szafy sterowniczej w instalacji, na jej panelu operatorskim schemat P&ID z działającym programem szarży.' },
+    de: { alt: 'Wiederkehrende Szene eines Schaltschranks in der Anlage, auf seinem Bedienpanel das R&I-Fließbild mit laufendem Chargenprogramm.' },
+  },
+  'loop-architecture-concept': {
+    en: { alt: 'Looping preview of a finished plant as a 3D model on an aerial photo, the camera moving between the whole site and a truck at the hall’s gate.' },
+    pl: { alt: 'Zapętlona scenka gotowego zakładu jako modelu 3D na ortofotomapie, kamera przesuwa się między widokiem całego terenu a ciężarówką przy bramie hali.' },
+    de: { alt: 'Wiederkehrende Szene eines fertigen Werks als 3D-Modell auf einem Luftbild, die Kamera bewegt sich zwischen dem ganzen Gelände und einem Lkw am Hallentor.' },
+  },
+  'loop-lab-procedures': {
+    en: { alt: 'Looping preview of a furnished quality control laboratory: benches, fume hoods and analytical instruments.' },
+    pl: { alt: 'Zapętlona scenka urządzonego laboratorium kontroli jakości: stoły laboratoryjne, dygestoria i aparatura analityczna.' },
+    de: { alt: 'Wiederkehrende Szene eines eingerichteten Labors der Qualitätskontrolle: Labortische, Abzüge und Analysegeräte.' },
   },
 };
 

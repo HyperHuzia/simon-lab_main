@@ -1,4 +1,4 @@
-// The services' films (src/components/services/ServiceFilm.astro): 30 to 45 seconds that tell a story, served by
+// The services' films (src/components/services/ServiceFilm.astro): 30 to 60 seconds that tell a story, served by
 // Simon Lab's own film server, the demo host (demo.simon-lab.org/films/), as 720p H.264 with AAC and with Range
 // requests. The page holds the site's own poster; when the block nears the view it asks the host whether it is up (the
 // same ping.json as the models), and only then puts in the player, which loads nothing before the visitor presses play
@@ -114,6 +114,42 @@ export const FILMS: Record<string, Film> = {
     narration: 'pl',
     subtitles: subtitles('obliczenia-mes'),
     title: { pl: 'Obliczenia wytrzymałościowe (MES)', en: 'Strength calculations (FEM)', de: 'Festigkeitsberechnungen (FEM)' },
+  },
+  // the control software and HMI screens: the control cabinet simulated with the basic engineering and the detailed
+  // design, the software written from the process diagram and tested with the user on a test screen, the same software
+  // on the real cabinet's panel, an emulated controller of the client's choice, the computer with open interfaces to
+  // planning, the warehouse and reporting, the operator screens (on the host: 1280 × 720, 7 757 303 bytes)
+  'oprogramowanie-sterowania': {
+    file: 'oprogramowanie-sterowania.1a7cccdc.mp4',
+    poster: 'film-oprogramowanie-sterowania',
+    duration: 50.9,
+    narration: 'pl',
+    subtitles: subtitles('oprogramowanie-sterowania'),
+    title: { pl: 'Oprogramowanie sterowania i ekrany wizualizacji', en: 'Control software and HMI screens', de: 'Steuerungssoftware und Visualisierungsbilder' },
+  },
+  // the architectural concept of a plant: the plots from public maps and land records joined into one site, the
+  // utilities, the zoning plan and the fire distances, the site layout plan with its hatched zones, the plant's 3D model
+  // with the traffic simulation (trucks, unloading, forklifts), the production line, the office, the locker rooms and
+  // the laboratory with their equipment, the plant from above (on the host: 1280 × 720, 7 727 354 bytes)
+  'koncepcja-architektoniczna': {
+    file: 'koncepcja-architektoniczna.f9c129b3.mp4',
+    poster: 'film-koncepcja-architektoniczna',
+    duration: 55.02,
+    narration: 'pl',
+    subtitles: subtitles('koncepcja-architektoniczna'),
+    title: { pl: 'Koncepcja architektoniczna obiektu przemysłowego', en: 'Architectural concept for an industrial facility', de: 'Architekturkonzept für ein Industrieobjekt' },
+  },
+  // the laboratory procedures: what the process needs checked, the sampling points on the diagram and the tank's
+  // sampling valve, the schedule, methods and instruments, the laboratory furnished (benches, fume hoods,
+  // chromatographs), its plan with the airlock and decontamination, the fume hoods' emission stack (on the host:
+  // 1280 × 720, 7 749 182 bytes)
+  'procedury-laboratoryjne': {
+    file: 'procedury-laboratoryjne.e578bbf6.mp4',
+    poster: 'film-procedury-laboratoryjne',
+    duration: 50.44,
+    narration: 'pl',
+    subtitles: subtitles('procedury-laboratoryjne'),
+    title: { pl: 'Procedury laboratoryjne i standardy kontroli jakości', en: 'Laboratory procedures and quality control standards', de: 'Laborverfahren und Standards der Qualitätskontrolle' },
   },
 };
 
