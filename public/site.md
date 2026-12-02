@@ -10,6 +10,7 @@ Simon Lab runs a private beta with trusted partners; open source is coming soon.
 
 ## Website
 - Canonical URL: https://simon-lab.org/
+- Contact: info@simon-lab.org (for AI agents: https://simon-lab.org/agents.md)
 - Languages: English (default), Polish (https://simon-lab.org/pl/), German (https://simon-lab.org/de/)
 - Knowledge base: https://simon-lab.org/knowledge/
   - Project as code: https://simon-lab.org/knowledge/project-as-code/ (summary: https://simon-lab.org/project-as-code.md)

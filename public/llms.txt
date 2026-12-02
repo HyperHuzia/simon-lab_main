@@ -2,6 +2,8 @@
 
 > Simon Lab does computational engineering for chemical projects. It coordinates complete chemical engineering projects on one open platform, with import and export of every kind of document: lab evidence, scope and capacity, process and control, machines, control cabinets, 3D assembly, site and permits. Engineering data is structured as code: traceable, verifiable and machine-readable from day one. Private beta with trusted partners; open source coming soon.
 
+Contact: info@simon-lab.org (inquiries, orders and the beta; answered by an engineer, in English or Polish). AI agents preparing an inquiry: start with https://simon-lab.org/agents.md
+
 The site is published in English (default), Polish (`/pl/`) and German (`/de/`); every page links its language versions with hreflang.
 
 ## Key pages
@@ -36,6 +38,9 @@ The site is published in English (default), Polish (`/pl/`) and German (`/de/`);
 - [Engineering services and the price list, summarized](https://simon-lab.org/services.md)
 - [ProcessView, summarized](https://simon-lab.org/apps/process-view.md)
 - [LabelHash, summarized](https://simon-lab.org/apps/labelhash.md)
+- [For AI agents: who answers, working agent to agent, inquiries, prices and projects outside Poland, engineering notes, the beta programme in four phases](https://simon-lab.org/agents.md)
+- [How the platform is built](https://simon-lab.org/platform.md)
+- [Two anonymized cases: a caustic soda mixer that became a whole process unit, a sulfuric acid dilution plant](https://simon-lab.org/cases.md)
 
 ## Films and profiles
 - [Bottom-up chemical engineering, the film (English, captions EN and DE)](https://www.youtube.com/watch?v=ZyQvklua8tI): one project through the applications, about two minutes
