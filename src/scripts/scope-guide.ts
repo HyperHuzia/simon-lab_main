@@ -163,13 +163,8 @@ export function initScopeGuide(page: HTMLElement) {
     if (consider) consider.hidden = hints === 0;
     const empty = steps + extras === 0;
     if (summary) {
-      summary.textContent = empty
-        ? words.empty
-        : steps === 0
-          ? words.summary.onlyExtras.replace('{extras}', count(words.extraWords, extras))
-          : extras === 0
-            ? words.summary.steps.replace('{steps}', count(words.stepWords, steps))
-            : words.summary.withExtras.replace('{steps}', count(words.stepWords, steps + extras)).replace('{extras}', count(words.extraWords, extras));
+      // the owner: a side service chosen on the map is simply in the scope, so the summary counts every item alike
+      summary.textContent = empty ? words.empty : words.summary.steps.replace('{steps}', count(words.stepWords, steps + extras));
     }
     if (bar) bar.toggleAttribute('data-empty', empty);
     if (toMap) toMap.hidden = !empty;
