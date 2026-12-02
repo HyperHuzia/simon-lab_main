@@ -127,16 +127,15 @@ const guideOf = (prefix) => `${prefix}/services/scope/`;
 for (const [i, route] of same('/services/').entries()) {
   const html = read(route);
   const langPrefix = i === 0 ? '' : `/${languages[i]}`;
-  const mapAt = html.search(/<section\b[^>]*\bdata-process-preview\b/);
+  // the owner (2026-12-02): no map on the hub, only one light line into the guide before the price list
+  const mapAt = html.search(/<section\b[^>]*\bdata-guide-link\b/);
   const pricesAt = html.search(/<section\b[^>]*\bid="prices"/);
-  assert.ok(mapAt > html.search(/<\/aside>/) && mapAt < pricesAt, `${route}: the process map's preview after the hero and before the price list`);
+  assert.ok(mapAt > html.search(/<\/aside>/) && mapAt < pricesAt, `${route}: the line into the scope guide after the hero and before the price list`);
   const map = html.slice(mapAt, pricesAt);
-  const fields = [...map.matchAll(/<li class="pm-field"[^>]*>\s*<a\b[^>]*?\bhref="([^"]+)"/g)].map((m) => m[1]);
-  const want = PROCESS.map((_, k) => `${guideOf(langPrefix)}#zakres=${k + 1}`);
-  assert.deepEqual(fields, want, `${route}: the preview's ${PROCESS.length} fields lead into the guide, in order`);
-  for (const id of SIDE_SERVICES) assert.ok(map.includes(`href="${guideOf(langPrefix)}#zakres=${id}"`), `${route}: the preview's side service ${id} leads into the guide`);
-  assert.match(map, new RegExp(`<a class="btn btn-solid" href="${guideOf(langPrefix)}"`), `${route}: the button to the scope guide under the preview`);
-  assert.doesNotMatch(map, /data-email-reveal|<form\b|<button\b/, `${route}: no contact button, form or other button in the preview`);
+  assert.match(map, new RegExp(`<a\\b[^>]*href="${guideOf(langPrefix)}"`), `${route}: the line links to the scope guide of its language`);
+  assert.doesNotMatch(html, /class="pm-field"|data-process-preview/, `${route}: no process map on the hub`);
+  assert.doesNotMatch(map, /data-email-reveal|<form\b|<button\b/, `${route}: no contact button, form or other button in the line`);
+  const fields = [];
   const groups = [...html.matchAll(/\bid="sv-group-([a-z-]+)"/g)].map((m) => m[1]);
   assert.deepEqual(groups, GROUPS, `${route}: the price list's groups in the order of GROUPS`);
   mapFields += fields.length;
@@ -316,7 +315,7 @@ for (const [i, route] of same('/privacy/').entries()) {
 
 console.log(
   `service checks: ${checked} pages, ${redirects} redirects, ${PRODUCTS.length} expanding cards × ${languages.length} languages, ` +
-    `${mapFields} preview fields into the scope guide, groups in the order ${GROUPS.join(', ')}, ` +
+    `a line into the scope guide on each hub, groups in the order ${GROUPS.join(', ')}, ` +
     `${presentLoops.length} exported loop(s) (${presentLoops.join(', ') || 'none'})` +
     (pendingMissingLoops.length ? `, ${pendingMissingLoops.length} pending loop(s) not exported yet (${pendingMissingLoops.join(', ')})` : '') +
     (missingActiveLoops.length ? `, ${missingActiveLoops.length} non-pending loop(s) missing (${missingActiveLoops.join(', ')})` : '') +

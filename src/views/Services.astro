@@ -1,9 +1,9 @@
 ---
 // The engineering services page (/services/), where "Services" in the header leads, in five parts and nothing more:
 // the owner's slogan with the three-sentence lead under it, a calm mosaic of looping scenes on the right fading into
-// the background towards the headline, and the contact block (under it on a phone); the map of a typical investment
-// process as a preview (services/ProcessBoard: the road from the business idea to commissioning walked once, every
-// field a link into the scope guide, /services/scope/, with the question and the button to the guide under it);
+// the background towards the headline, and the contact block (under it on a phone); one light line with the question
+// and the link into the scope guide (/services/scope/, where the map of a typical investment process is; the owner
+// keeps the map off this page so the price list shows on the first screen);
 // the open price list as expanding cards in their groups (plant design first), nothing under them; the terms of
 // cooperation in brief, with the two legal documents one per
 // line (the general terms of order execution, the general terms of confidentiality); the invitation to write, with
@@ -14,7 +14,6 @@
 // src/content/services (per language), prices from src/data/price-list.ts.
 import EmailReveal from '../components/EmailReveal.astro';
 import Icon from '../components/Icon.astro';
-import ProcessBoard from '../components/services/ProcessBoard.astro';
 import Rich from '../components/services/Rich.astro';
 import ServiceLoop from '../components/services/ServiceLoop.astro';
 import ServiceTiles from '../components/services/ServiceTiles.astro';
@@ -102,22 +101,13 @@ const jsonLd = {
     </aside>
   </section>
 
-  {/* the map of a typical investment process as a preview: before the prices, the road from the idea to
-     commissioning, every field a way into the scope guide */}
-  <section class="hp-sec sv-process" id="process" aria-labelledby="sv-process-title" data-process-preview>
-    <header class="hp-head">
-      <p class="hp-eyebrow">{copy.processMap.eyebrow}</p>
-      <h2 class="hp-title" id="sv-process-title">{copy.processMap.title}</h2>
-      <p class="hp-lede">{copy.processMap.lede}</p>
-    </header>
-    <ProcessBoard lang={lang} mode="preview" />
-    <div class="sv-guide">
-      <p>{copy.processMap.guide.question}</p>
-      <a class="btn btn-solid" href={path('/services/scope/', lang)}>
-        <span>{copy.processMap.guide.link}</span>
-        <Icon name="arrow-right" size={15} />
-      </a>
-    </div>
+  {/* one light line into the scope guide (the owner, 2026-12-02: the map itself shows only in the guide, so the
+     price list stays in view on the first screen) */}
+  <section class="hp-sec sv-guide" id="process" aria-label={copy.processMap.title} data-guide-link>
+    <a href={path('/services/scope/', lang)}>
+      <span class="sv-guide-q">{copy.processMap.guide.question}</span>
+      <span class="sv-guide-cta">{copy.processMap.guide.link}<Icon name="arrow-right" size={15} /></span>
+    </a>
   </section>
 
   <section class="hp-sec sv-prices" id="prices" aria-labelledby="sv-prices-title">
@@ -323,23 +313,42 @@ const jsonLd = {
     padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
   }
 
-  /* under the preview: the question and the button into the scope guide */
+  /* one light line into the scope guide, between the hero and the price list */
   .sv-guide {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.9rem 1.5rem;
-    margin-top: 1.75rem;
+    padding-top: clamp(2rem, 1.5rem + 2vw, 3rem);
   }
 
-  .sv-guide p {
-    margin: 0;
+  .sv-guide a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.9rem;
+    padding: 0.85rem 0;
+    border-block: 1px solid var(--line);
+    color: var(--text-2);
+    text-decoration: none;
+  }
+
+  .sv-guide-q {
+    font-size: var(--fs-lg);
+  }
+
+  .sv-guide-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
     font: 600 var(--fs-lg) / 1.4 var(--font-display);
     color: var(--text);
   }
 
   .sv-guide :global(svg) {
     transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .sv-guide a:hover .sv-guide-cta,
+  .sv-guide a:focus-visible .sv-guide-cta {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .sv-guide a:hover :global(svg) {
