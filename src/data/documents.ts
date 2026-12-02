@@ -23,13 +23,13 @@ export const DOCUMENTS: Record<string, ExampleDocument> = {
   // sections
   'raport-cfd': {
     file: {
-      pl: 'raport-procesowy-mieszalnik-przyklad.4aded0a2.pdf',
-      en: 'process-report-mixer-sample.622b49f0.pdf',
-      de: 'process-report-mixer-sample.622b49f0.pdf',
+      pl: 'raport-procesowy-mieszalnik-przyklad.777e4c69.pdf',
+      en: 'process-report-mixer-sample.22dff6cf.pdf',
+      de: 'process-report-mixer-sample.22dff6cf.pdf',
     },
     thumb: 'doc-cfd-raport',
     title: { pl: 'Raport procesowy mieszalnika z symulacją CFD', en: 'Process report of a mixer with a CFD simulation', de: 'Prozessbericht eines Rührbehälters mit CFD-Simulation' },
-    note: { pl: 'wydanie pokazowe, 43 strony, PDF, 2,8 MB', en: 'sample edition, 43 pages, PDF, 3.3 MB', de: 'Musterausgabe auf Englisch, 43 Seiten, PDF, 3,3 MB' },
+    note: { pl: 'wydanie pokazowe, 43 strony, PDF, 4,5 MB', en: 'sample edition, 43 pages, PDF, 4.9 MB', de: 'Musterausgabe auf Englisch, 43 Seiten, PDF, 4,9 MB' },
   },
 };
 
