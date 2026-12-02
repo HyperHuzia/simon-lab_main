@@ -1,0 +1,926 @@
+---
+// The board of a typical investment process (src/data/process-map.ts), in two modes:
+// - `preview` on the services page: the walk once, no selection; every field and bubble is a link into the scope guide
+//   (a step as the range's start, an optional step or a side service switched on). Without JavaScript a plain list of
+//   the steps, each a link into the guide.
+// - `guide` on the scope guide (/services/scope/): the fields and bubbles are buttons (src/scripts/scope-guide.ts); the
+//   question sits in the middle of the board. Without JavaScript the board is left out (the guide's list shows every
+//   step).
+// On a wide screen (>= 56.25rem) the list of fields is laid over one inline SVG (the solid road for every project, the
+// dashed bypasses through the optional steps, the side services' loops, the flags); the fields, the side bubbles and
+// the texts are HTML at the same points. On a narrow screen the board is a vertical track: numbered dots on a line, the
+// side services as chips under their field. The walk (src/scripts/process-board.ts) plays once when the board comes
+// into view; under reduced motion, Save-Data or without JavaScript nothing moves.
+import Icon from '../Icon.astro';
+import { SIDE_ICONS, VIEW, board, pct } from '../../data/process-map';
+import { servicesFor } from '../../data/services';
+import { path, type Lang } from '../../i18n/config';
+import type { ProductId } from '../../data/price-list';
+
+interface Props {
+  lang: Lang;
+  mode: 'preview' | 'guide';
+}
+
+const { lang, mode } = Astro.props;
+const guide = mode === 'guide';
+const copy = servicesFor(lang);
+const map = copy.processMap;
+const ask = copy.scope;
+const b = board();
+const guideHref = path('/services/scope/', lang);
+const link = (token: string) => `${guideHref}#zakres=${token}`;
+
+const side = (id: ProductId) => {
+  const words = map.sideServices[id];
+  const icon = SIDE_ICONS[id];
+  if (!words || !icon) throw new Error(`process board: ${lang} has no words or no icon for the side service "${id}"`);
+  return { id, icon, ...words, name: copy.products[id].name, href: link(id) };
+};
+// in the preview every item opens the guide with that item selected alone, waiting for the second click
+const fields = b.fields.map((f, i) => {
+  const words = map.fields[f.id];
+  if (!words) throw new Error(`process board: ${lang} has no words for the field "${f.id}"`);
+  return { ...f, i, words, p: pct(f.at), href: link(String(f.n)), sides: (f.sides ?? []).map(side) };
+});
+/** the run of the road (its route between two steps every project has) a walk segment belongs to */
+const runOf = (s: number) => b.routes.findIndex((r) => r.segs.includes(s));
+/** a guide item's button: its key (a step's field id, a side service's id), its state pressed while it is in the scope */
+const item = (key: string, extra: Record<string, string> = {}) => ({ ...extra, type: 'button' as const, 'data-pm-item': key, 'aria-pressed': 'false' as const });
+const stations = b.stations.map((s) => ({ ...s, ...side(s.service), p: pct(s.at) }));
+const middle = { x0: (b.middle.x0 / VIEW.w) * 100, x1: (b.middle.x1 / VIEW.w) * 100, y: (b.middle.y / VIEW.h) * 100 };
+const flag = (p: { x: number; y: number }) => `translate(${p.x} ${p.y})`;
+const Tag = guide ? 'button' : 'a';
+---
+
+<div class="pm" data-pm data-mode={mode} data-pm-routes={guide ? JSON.stringify(b.routes.map((r) => ({ from: r.from, to: r.to, via: r.via }))) : undefined}>
+  <div class="pm-board" data-pm-board>
+    {
+      guide && (
+        <div class="pm-ask" style={`--x0:${middle.x0}%;--x1:${middle.x1}%;--y:${middle.y}%`}>
+          <p class="pm-ask-q">{ask.question}</p>
+          <p class="pm-ask-hint" data-pm-hint data-hint={ask.hint} data-hint-one={ask.hintOne} data-hint-route={ask.hintRoute}>
+            {ask.hint}
+          </p>
+        </div>
+      )
+    }
+
+    <svg class="pm-draw" viewBox={`0 0 ${VIEW.w} ${VIEW.h}`} aria-hidden="true" focusable="false">
+      <path class="pm-road" d={b.road} />
+      {b.bypasses.map((d) => <path class="pm-bypass-band" d={d} />)}
+      {b.loops.map((l) => <path class="pm-loop" d={l.d} data-pm-pop={l.field} data-pm-loop={l.field} />)}
+      <path class="pm-line" d={b.road} />
+      {b.bypasses.map((d) => <path class="pm-bypass" d={d} />)}
+      {
+        guide && (
+          <>
+            {b.segments.map((d, s) => (
+              <path class="pm-hl" d={d} data-hl-seg={s} data-hl-run={runOf(s)} data-via={b.routes[runOf(s)]?.via.length ? '' : undefined} />
+            ))}
+            {b.routes.map((r, k) => r.straight && <path class="pm-hl" d={r.straight} data-hl-straight={k} />)}
+          </>
+        )
+      }
+      {
+        b.segments.map((d, i) => (
+          <path class="pm-trail" d={d} data-pm-seg={i} data-via={b.fields[i].optional || b.fields[i + 1].optional ? '' : undefined} />
+        ))
+      }
+      {b.routes.filter((r) => r.straight).map((r) => <path class="pm-trail" d={r.straight} data-pm-straight={r.to} />)}
+      <g class="pm-flag" transform={flag(b.flags.start)}>
+        <path class="pm-flag-pole" d="M0 0V-22" />
+        <path class="pm-flag-cloth" d="M0 -22C5 -25 9 -19 15 -21V-11C9 -9 5 -15 0 -12Z" />
+      </g>
+      <g class="pm-flag" transform={flag(b.flags.finish)}>
+        <path class="pm-flag-pole" d="M0 0V-22" />
+        <rect class="pm-flag-frame" x="0" y="-22" width="16" height="10.6" />
+        <path class="pm-flag-check" d="M0 -22h5.3v5.3H0ZM10.6 -22h5.4v5.3h-5.4ZM5.3 -16.7h5.3v5.3H5.3Z" />
+      </g>
+    </svg>
+
+    <ol class="pm-fields" data-pm-list>
+      {
+        fields.map((f) => (
+          <li class="pm-field" data-row={f.row} data-at={`${f.at.x} ${f.at.y}`} data-id={f.id} data-optional={f.optional ? '' : undefined} style={`--x:${f.p.x}%;--y:${f.p.y}%`}>
+            <Tag
+              class="pm-toggle"
+              {...(guide ? item(f.id, { 'data-pm-key': '' }) : { href: f.href })}
+            >
+              <span class="pm-dot">
+                <span>{f.n}</span>
+                {f.optional && guide && (
+                  <span class="pm-badge" aria-hidden="true">
+                    <Icon name="check" size={11} stroke={2.4} />
+                  </span>
+                )}
+              </span>
+              <span class="pm-name">
+                {f.words.name}
+                {guide && <span class="visually-hidden" data-pm-state />}
+              </span>
+              {f.optional && (
+                <span class="pm-tag">
+                  {guide && (
+                    <span class="pm-tag-ico" aria-hidden="true">
+                      <Icon name="plus" size={13} stroke={2} />
+                      <Icon name="check" size={13} stroke={2.2} />
+                    </span>
+                  )}
+                  {map.legend.depends}
+                </span>
+              )}
+            </Tag>
+            {f.sides.length > 0 && (
+              <ul class="pm-chips" data-pm-pop={f.i}>
+                {f.sides.map((s) => (
+                  <li>
+                    <Tag class="pm-chip" {...(guide ? item(s.id, { title: s.name }) : { href: s.href, title: s.name })}>
+                      <Icon name={s.icon} size={15} />
+                      <span>
+                        {s.short}
+                        {guide && <span class="visually-hidden" data-pm-state />}
+                      </span>
+                      {guide && (
+                        <span class="pm-chip-state" aria-hidden="true">
+                          <Icon name="plus" size={13} stroke={2} />
+                          <Icon name="check" size={13} stroke={2.2} />
+                        </span>
+                      )}
+                    </Tag>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="pm-bubbles">
+      {
+        stations.map((s) => (
+          <Tag
+            class="pm-side"
+            style={`--x:${s.p.x}%;--y:${s.p.y}%`}
+            data-pm-pop={s.fields[0]}
+            {...(guide ? item(s.id, { 'data-pm-key': '', title: s.name }) : { href: s.href, title: s.name })}
+          >
+            <span class="pm-side-name">
+              {s.short}
+              {guide && <span class="visually-hidden" data-pm-state />}
+            </span>
+            <span class="pm-side-dot">
+              <Icon name={s.icon} size={17} />
+              {guide && (
+                <span class="pm-badge" aria-hidden="true">
+                  <Icon name="check" size={11} stroke={2.4} />
+                </span>
+              )}
+            </span>
+          </Tag>
+        ))
+      }
+    </div>
+
+    <div class="pm-pawn" aria-hidden="true" data-pm-pawn>
+      <svg viewBox="0 0 20 28" focusable="false">
+        <circle cx="10" cy="6.2" r="4.6" />
+        <path d="M6.6 12.2h6.8l2.6 9.8H4z" />
+        <rect x="2.2" y="21.6" width="15.6" height="5" rx="2.5" />
+      </svg>
+    </div>
+  </div>
+
+  <p class="pm-legend">
+    <span class="pm-legend-item"><span class="pm-legend-line" aria-hidden="true"></span>{map.legend.always}</span>
+    <span class="pm-legend-item"><span class="pm-legend-line pm-legend-line--dashed" aria-hidden="true"></span>{map.legend.depends}</span>
+  </p>
+</div>
+
+<script>
+  import { initBoard } from '../../scripts/process-board';
+
+  // the preview walks and keeps its lit road; the guide's board is started by src/scripts/scope-guide.ts
+  document.querySelectorAll<HTMLElement>('[data-pm][data-mode="preview"]').forEach((el) => initBoard(el, { pop: true, keepLit: true }));
+</script>
+
+<style>
+  /* ── without JavaScript: a plain list (the preview's steps as links into the guide; the guide leaves the board out) ── */
+  .pm-fields {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-width: 46rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .pm-field {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pm-toggle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.85rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .pm-dot {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.1rem;
+    height: 2.1rem;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--bg);
+    font: 600 var(--fs-xs) / 1 var(--font-display);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-2);
+  }
+
+  /* the lit ring: the accent fading in as the pawn reaches the field */
+  .pm-dot::after {
+    content: '';
+    position: absolute;
+    inset: -1.5px;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity var(--dur) var(--ease-out);
+  }
+
+  .pm-name {
+    font: 600 var(--fs-base) / 1.3 var(--font-display);
+    color: var(--text);
+  }
+
+  .pm-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.1rem 0.55rem;
+    border: 1px dashed var(--line-strong);
+    border-radius: 999px;
+    font: 500 var(--fs-xs) / 1.4 var(--font-body);
+    color: var(--text-3);
+  }
+
+  .pm-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.55rem 0 0;
+    padding: 0 0 0 2.95rem;
+    list-style: none;
+  }
+
+  .pm-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.1rem;
+    padding: 0.25rem 0.75rem 0.25rem 0.6rem;
+    border: 1px dashed var(--line-strong);
+    border-radius: 999px;
+    background: var(--bg-raised);
+    font: 500 var(--fs-xs) / 1.3 var(--font-body);
+    color: var(--text-2);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .pm-chip :global(svg) {
+    flex: none;
+    color: var(--text-3);
+  }
+
+  .pm-chip:hover {
+    border-color: var(--text-3);
+    color: var(--text);
+  }
+
+  .pm-draw,
+  .pm-bubbles,
+  .pm-pawn,
+  .pm-legend,
+  .pm-ask,
+  .pm-badge,
+  .pm-tag-ico,
+  .pm-chip-state {
+    display: none;
+  }
+
+  :global(html:not(.js)) .pm[data-mode='guide'] {
+    display: none;
+  }
+
+  /* ── with JavaScript: the buttons, the walk's and the selection's states, the legend ── */
+  :global(html.js) .pm-toggle {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  :global(html.js) .pm-toggle:hover .pm-dot {
+    border-color: var(--text-3);
+  }
+
+  :global(html.js) .pm-toggle:hover .pm-name {
+    text-decoration: underline;
+    text-decoration-color: var(--text-3);
+    text-underline-offset: 0.2em;
+  }
+
+  .pm-field.is-lit .pm-dot::after {
+    opacity: 1;
+  }
+
+  /* the selection (the guide): in the range, its ends, an optional item switched on, an optional item suggested */
+  .pm-field.is-in .pm-dot {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 16%, var(--bg));
+    color: var(--text);
+  }
+
+  .pm-field.is-on .pm-dot,
+  .pm-side.is-on .pm-side-dot {
+    border-color: var(--accent);
+    border-style: solid;
+    background: color-mix(in srgb, var(--accent) 16%, var(--bg));
+    color: var(--text);
+    opacity: 1;
+  }
+
+  .pm-field.is-suggest .pm-dot,
+  .pm-side.is-suggest .pm-side-dot {
+    border-style: dashed;
+    border-color: var(--accent);
+    opacity: 0.6;
+  }
+
+  /* the route's start and end (or the one item selected alone), whatever kind of item: white */
+  .pm-field.is-end .pm-dot,
+  .pm-side.is-end .pm-side-dot {
+    border-color: var(--text);
+    border-style: solid;
+    background: var(--text);
+    color: var(--bg);
+    opacity: 1;
+  }
+
+  .pm-field.is-in .pm-name,
+  .pm-field.is-on .pm-name,
+  .pm-field.is-end .pm-name,
+  .pm-side.is-on .pm-side-name,
+  .pm-side.is-end .pm-side-name {
+    color: var(--text);
+  }
+
+  .pm-chips .pm-chip.is-end {
+    border-color: var(--text);
+    color: var(--text);
+  }
+
+  .pm-badge {
+    position: absolute;
+    top: -0.3rem;
+    right: -0.3rem;
+    place-items: center;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .pm-field.is-on .pm-badge,
+  .pm-side.is-on .pm-badge {
+    display: grid;
+  }
+
+  :global(html.js) .pm-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 1rem 0 0;
+    font-size: var(--fs-xs);
+    color: var(--text-3);
+  }
+
+  .pm-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .pm-legend-line {
+    display: inline-block;
+    width: 1.75rem;
+    height: 2px;
+    background: var(--line-strong);
+  }
+
+  .pm-legend-line--dashed {
+    background: repeating-linear-gradient(90deg, var(--text-3) 0 4px, transparent 4px 9px);
+  }
+
+  .pm-pawn {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 4;
+    width: var(--pawn, 1.25rem);
+    pointer-events: none;
+  }
+
+  .pm-pawn svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    fill: var(--text);
+    stroke: var(--bg);
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    overflow: visible;
+  }
+
+  .pm-ask-q {
+    margin: 0 0 0.4rem;
+    font: 600 var(--fs-xl) / 1.25 var(--font-display);
+    color: var(--text);
+    text-wrap: balance;
+  }
+
+  .pm-ask-hint {
+    margin: 0;
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    color: var(--text-3);
+  }
+
+  .pm-ask-hint[data-waiting] {
+    color: var(--accent);
+  }
+
+  /* ── wide screens: the board ── */
+  @media (min-width: 56.25rem) {
+    :global(html.js) .pm {
+      position: relative;
+      max-width: 62.5rem;
+    }
+
+    :global(html.js) .pm-board {
+      position: relative;
+      aspect-ratio: 1000 / 600;
+      container-type: inline-size;
+    }
+
+    :global(html.js) .pm-draw {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .pm-road {
+      fill: none;
+      stroke: var(--grid);
+      stroke-width: 22;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .pm-line {
+      fill: none;
+      stroke: var(--line-strong);
+      stroke-width: 2;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .pm-bypass-band {
+      fill: none;
+      stroke: color-mix(in srgb, var(--grid) 70%, transparent);
+      stroke-width: 14;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .pm-bypass {
+      fill: none;
+      stroke: var(--text-3);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 5;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .pm-loop {
+      fill: none;
+      stroke: var(--text-4);
+      stroke-width: 1.4;
+      stroke-dasharray: 4 5;
+      vector-effect: non-scaling-stroke;
+      transition:
+        opacity var(--dur) var(--ease-out),
+        stroke var(--dur-fast) var(--ease-out);
+    }
+
+    .pm-loop.is-sel {
+      stroke: var(--accent);
+    }
+
+    .pm-hl {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 3;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+      opacity: 0;
+      transition: opacity var(--dur-fast) var(--ease-out);
+    }
+
+    .pm-hl[data-via] {
+      stroke-dasharray: 5 5;
+    }
+
+    .pm-hl.is-sel {
+      opacity: 1;
+    }
+
+    .pm-trail {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+      opacity: 0;
+      transition: opacity 400ms linear;
+    }
+
+    .pm-trail.is-walked {
+      opacity: 0.85;
+    }
+
+    /* the walk through an optional step stays dashed, like its bypass */
+    .pm-trail[data-via] {
+      stroke-dasharray: 5 5;
+    }
+
+    .pm-flag-pole {
+      fill: none;
+      stroke: var(--text-3);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .pm-flag-cloth {
+      fill: var(--accent);
+    }
+
+    .pm-flag-frame {
+      fill: none;
+      stroke: var(--text-2);
+      stroke-width: 1;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .pm-flag-check {
+      fill: var(--text-2);
+    }
+
+    /* the question in the free middle of the board */
+    :global(html.js) .pm[data-mode='guide'] {
+      padding-top: 0;
+    }
+
+    :global(html.js) .pm-ask {
+      display: block;
+      position: absolute;
+      z-index: 2;
+      left: var(--x0);
+      width: calc(var(--x1) - var(--x0));
+      top: var(--y);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    /* the fields laid over the drawing: each list item is a point, its button hangs from it */
+    :global(html.js) .pm-fields {
+      --dot: clamp(2.25rem, 4.4cqw, 2.85rem);
+      --side: clamp(1.95rem, 3.6cqw, 2.4rem);
+      position: absolute;
+      inset: 0;
+      max-width: none;
+      border: 0;
+      pointer-events: none;
+    }
+
+    :global(html.js) .pm-field {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: 0;
+      height: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    :global(html.js) .pm-toggle {
+      position: absolute;
+      left: 0;
+      top: 0;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 0.4rem;
+      width: calc(14.8cqw - 0.4rem);
+      text-align: center;
+      pointer-events: auto;
+      transform: translate(-50%, calc(var(--dot) / -2));
+    }
+
+    /* the first row's names above their fields, the second row's below, away from the loops between the rows */
+    :global(html.js) .pm-field[data-row='0'] .pm-toggle {
+      flex-direction: column-reverse;
+      transform: translate(-50%, calc(var(--dot) / 2 - 100%));
+    }
+
+    :global(html.js) .pm-dot {
+      width: var(--dot);
+      height: var(--dot);
+      font-size: clamp(0.8rem, 1.45cqw, 0.95rem);
+    }
+
+    /* balanced lines, hyphenated only in long words: a German compound breaks between its parts, "Basic" never */
+    :global(html.js) .pm-name {
+      font: 600 clamp(0.78rem, 1.3cqw, 0.875rem) / 1.25 var(--font-body);
+      color: var(--text-2);
+      hyphens: auto;
+      hyphenate-limit-chars: 10 4 4;
+      overflow-wrap: break-word;
+    }
+
+    :global(html.js) .pm-field .pm-tag,
+    :global(html.js) .pm-chips {
+      display: none;
+    }
+
+    /* the side services: a bubble of the fields' kind on its loop, the name on its left */
+    :global(html.js) .pm-bubbles {
+      display: block;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .pm-side {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--text-2);
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      pointer-events: auto;
+      transform: translate(calc(-100% + var(--side, 2.2rem) / 2), -50%);
+      transition: opacity var(--dur) var(--ease-out);
+    }
+
+    .pm-side-name {
+      font: 600 clamp(0.76rem, 1.25cqw, 0.84rem) / 1.25 var(--font-body);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .pm-side-dot {
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: var(--side, 2.2rem);
+      height: var(--side, 2.2rem);
+      border: 1.5px solid var(--line-strong);
+      border-radius: 50%;
+      background: var(--bg-raised);
+      color: var(--text-2);
+    }
+
+    .pm-side:hover .pm-side-dot {
+      border-color: var(--text-3);
+      color: var(--text);
+    }
+
+    .pm-side:hover .pm-side-name {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: var(--text-3);
+      text-underline-offset: 0.2em;
+    }
+
+    :global(html.js) .pm-bubbles {
+      --side: clamp(1.95rem, 3.6cqw, 2.4rem);
+    }
+
+    /* in the preview the side services pop out as the pawn passes their field */
+    .pm[data-mode='preview'] .pm-side,
+    .pm[data-mode='preview'] .pm-loop {
+      opacity: 0;
+    }
+
+    .pm[data-mode='preview'] .pm-side.is-popped,
+    .pm[data-mode='preview'] .pm-loop.is-popped {
+      opacity: 1;
+    }
+
+    :global(html.js) .pm-pawn {
+      --pawn: clamp(1rem, 2.1cqw, 1.4rem);
+      display: block;
+    }
+  }
+
+  /* ── narrow screens: a vertical track ── */
+  @media (max-width: 56.24rem) {
+    :global(html.js) .pm-ask {
+      display: block;
+      margin: 0 0 1.25rem;
+    }
+
+    :global(html.js) .pm-board {
+      position: relative;
+    }
+
+    :global(html.js) .pm-fields {
+      --lane: 1.6rem;
+      --dot: 2.1rem;
+      --row: 2.85rem;
+      max-width: none;
+      border: 0;
+    }
+
+    :global(html.js) .pm-field {
+      position: relative;
+      padding: 0 0 0.6rem;
+      border: 0;
+    }
+
+    /* the track between two dots, dashed next to an optional step, and over it the walked part in the accent */
+    :global(html.js) .pm-field:not(:last-child)::before,
+    :global(html.js) .pm-field:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: calc(var(--lane) + var(--dot) / 2 - 1px);
+      top: calc(var(--row) / 2);
+      bottom: calc(var(--row) / -2);
+      width: 2px;
+      background: var(--line-strong);
+    }
+
+    :global(html.js) .pm-field[data-optional]:not(:last-child)::before,
+    :global(html.js) .pm-field:has(+ .pm-field[data-optional])::before {
+      background: repeating-linear-gradient(180deg, var(--text-3) 0 4px, transparent 4px 9px);
+    }
+
+    :global(html.js) .pm-field:not(:last-child)::after {
+      background: var(--accent);
+      opacity: 0;
+      transition: opacity 400ms linear;
+    }
+
+    :global(html.js) .pm-field.is-walked::after,
+    :global(html.js) .pm-field.is-path::after {
+      opacity: 0.85;
+    }
+
+    :global(html.js) .pm-field[data-optional]:not(:last-child)::after,
+    :global(html.js) .pm-field:has(+ .pm-field[data-optional])::after {
+      background: repeating-linear-gradient(180deg, var(--accent) 0 4px, transparent 4px 9px);
+    }
+
+    :global(html.js) .pm-toggle {
+      display: grid;
+      grid-template-columns: var(--lane) var(--dot) minmax(0, 1fr);
+      align-items: center;
+      min-height: var(--row);
+      gap: 0;
+    }
+
+    :global(html.js) .pm-dot {
+      grid-column: 2;
+      z-index: 1;
+      width: var(--dot);
+      height: var(--dot);
+    }
+
+    :global(html.js) .pm-field[data-optional] .pm-dot {
+      border-style: dashed;
+    }
+
+    :global(html.js) .pm-name {
+      grid-column: 3;
+      padding-left: 0.85rem;
+      font: 600 var(--fs-base) / 1.3 var(--font-display);
+      color: var(--text-2);
+    }
+
+    /* an optional step's tag under its name: a switch's visible state (plus off, check on) */
+    :global(html.js) .pm-field .pm-tag {
+      grid-column: 3;
+      justify-self: start;
+      margin: 0.2rem 0 0 0.85rem;
+    }
+
+    :global(html.js) .pm-chips {
+      margin: 0.1rem 0 0.35rem;
+      padding: 0 0 0 calc(var(--lane) + var(--dot) + 0.85rem);
+    }
+
+    :global(html.js) .pm[data-mode='preview'] .pm-chips li {
+      opacity: 0.35;
+      transition: opacity var(--dur) var(--ease-out);
+    }
+
+    :global(html.js) .pm[data-mode='preview'] .pm-chips.is-popped li {
+      opacity: 1;
+    }
+
+    :global(html.js) .pm-pawn {
+      --pawn: 1rem;
+      display: block;
+    }
+  }
+
+  /* the toggles' visible state on the track: a plus while off, a check while on */
+  :global(html.js) .pm[data-mode='guide'] .pm-tag-ico,
+  :global(html.js) .pm[data-mode='guide'] .pm-chip-state {
+    display: inline-grid;
+  }
+
+  .pm-tag-ico :global(svg),
+  .pm-chip-state :global(svg) {
+    grid-area: 1 / 1;
+  }
+
+  .pm-tag-ico :global(svg + svg),
+  .pm-chip-state :global(svg + svg),
+  .is-on .pm-tag-ico :global(svg:first-child),
+  .pm-chip.is-on .pm-chip-state :global(svg:first-child) {
+    visibility: hidden;
+  }
+
+  .is-on .pm-tag-ico :global(svg + svg),
+  .pm-chip.is-on .pm-chip-state :global(svg + svg) {
+    visibility: visible;
+  }
+
+  .pm-field.is-on .pm-tag,
+  .pm-chip.is-on {
+    border-style: solid;
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 16%, var(--bg-raised));
+    color: var(--text);
+  }
+
+  .pm-chip.is-on :global(svg) {
+    color: var(--accent);
+  }
+
+  .pm-field.is-suggest .pm-tag,
+  .pm-chip.is-suggest {
+    border-color: var(--accent);
+    color: var(--text-2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pm-dot::after,
+    .pm-trail,
+    .pm-loop,
+    .pm-side,
+    .pm-hl,
+    .pm-chips li,
+    .pm-field::after {
+      transition: none !important;
+    }
+  }
+</style>

@@ -12,6 +12,7 @@ import copy from 'lucide-static/icons/copy.svg?raw';
 import cpu from 'lucide-static/icons/cpu.svg?raw';
 import factory from 'lucide-static/icons/factory.svg?raw';
 import database from 'lucide-static/icons/database.svg?raw';
+import draftingCompass from 'lucide-static/icons/drafting-compass.svg?raw';
 import externalLink from 'lucide-static/icons/external-link.svg?raw';
 import fileCheck from 'lucide-static/icons/file-check.svg?raw';
 import fileText from 'lucide-static/icons/file-text.svg?raw';
@@ -29,9 +30,11 @@ import layers from 'lucide-static/icons/layers.svg?raw';
 import lightbulb from 'lucide-static/icons/lightbulb.svg?raw';
 import logIn from 'lucide-static/icons/log-in.svg?raw';
 import mail from 'lucide-static/icons/mail.svg?raw';
+import monitorCog from 'lucide-static/icons/monitor-cog.svg?raw';
 import network from 'lucide-static/icons/network.svg?raw';
 import pause from 'lucide-static/icons/pause.svg?raw';
 import play from 'lucide-static/icons/play.svg?raw';
+import plus from 'lucide-static/icons/plus.svg?raw';
 import rotate3d from 'lucide-static/icons/rotate-3d.svg?raw';
 import scrollText from 'lucide-static/icons/scroll-text.svg?raw';
 import server from 'lucide-static/icons/server.svg?raw';
@@ -39,6 +42,8 @@ import shieldCheck from 'lucide-static/icons/shield-check.svg?raw';
 import triangleAlert from 'lucide-static/icons/triangle-alert.svg?raw';
 import unlink from 'lucide-static/icons/unlink.svg?raw';
 import users from 'lucide-static/icons/users.svg?raw';
+import weight from 'lucide-static/icons/weight.svg?raw';
+import wind from 'lucide-static/icons/wind.svg?raw';
 import x from 'lucide-static/icons/x.svg?raw';
 
 export const ICONS = {
@@ -53,6 +58,7 @@ export const ICONS = {
   copy,
   cpu,
   database,
+  'drafting-compass': draftingCompass,
   'external-link': externalLink,
   factory,
   'file-check': fileCheck,
@@ -71,9 +77,11 @@ export const ICONS = {
   lightbulb,
   'log-in': logIn,
   mail,
+  'monitor-cog': monitorCog,
   network,
   pause,
   play,
+  plus,
   'rotate-3d': rotate3d,
   'scroll-text': scrollText,
   server,
@@ -81,6 +89,8 @@ export const ICONS = {
   'triangle-alert': triangleAlert,
   unlink,
   users,
+  weight,
+  wind,
   x,
 } as const;
 

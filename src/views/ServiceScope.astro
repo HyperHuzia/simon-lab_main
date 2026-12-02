@@ -1,0 +1,458 @@
+---
+// The scope guide (/services/scope/, the owner's remarks of 2026-12-02 and 2026-12-03): the board of a typical
+// investment process (services/ProcessBoard, mode `guide`) is the only control; the click rules are in
+// src/scripts/scope-guide.ts (any item can end the route, a side service routes through its parent step; clicking the
+// start or the end removes it; an optional item inside the route switches on or off). Under the board the chosen scope,
+// read-only: a one-line summary (announced politely) with "Clear", the chosen items in track order, each opening to what
+// the client prepares and gets and its service's page, then the optional items inside the route still off ("To
+// consider", a hint to mark them on the map, each with its service's link). No switches, no badges, no prices, lead
+// times or durations here. The selection lives in the address (`#zakres=...`, src/data/process-map.ts), so the link can
+// be sent on. Without JavaScript the board is left out and the list shows every step with its texts and links. The
+// invitation to write closes the page (its section keeps the id `zapytanie`, where the first step's link leads).
+import EmailReveal from '../components/EmailReveal.astro';
+import Icon from '../components/Icon.astro';
+import ProcessBoard from '../components/services/ProcessBoard.astro';
+import { ogImage } from '../data/media';
+import { productById } from '../data/price-list';
+import { PROCESS, SIDE_ICONS } from '../data/process-map';
+import { servicesFor } from '../data/services';
+import { path, type Lang } from '../i18n/config';
+import Base from '../layouts/Base.astro';
+import '../styles/home.css';
+import type { ProductId } from '../data/price-list';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = servicesFor(lang);
+const map = copy.processMap;
+const scope = copy.scope;
+
+/** the service link of a step or a side service: the start to the inquiry below, the supervision quoted by its scope */
+const cta = (service?: ProductId) => {
+  const product = service ? productById(service) : undefined;
+  return {
+    href: service ? path(`/services/${service}/`, lang) : '#zapytanie',
+    label: !service ? map.start : product?.price ? map.service : map.serviceByScope,
+    serviceName: service ? copy.products[service].name : undefined,
+    byScope: service && !product?.price ? copy.priceList.byScope : undefined,
+  };
+};
+
+// the rows in track order: every step, each side service after the first step it belongs to
+type Row = {
+  key: string;
+  kind: 'step' | 'optional' | 'side';
+  n?: number;
+  icon?: (typeof SIDE_ICONS)[ProductId];
+  name: string;
+  line: string;
+  prepare: string[];
+  get: string[];
+  cta: ReturnType<typeof cta>;
+};
+const rows: Row[] = [];
+PROCESS.forEach((f, i) => {
+  const words = map.fields[f.id];
+  rows.push({ key: f.id, kind: f.optional ? 'optional' : 'step', n: i + 1, name: words.name, line: words.happens, prepare: words.prepare, get: words.get, cta: cta(f.service) });
+  for (const id of f.sides ?? []) {
+    if (rows.some((r) => r.key === id)) continue;
+    const product = copy.products[id];
+    const words2 = map.sideServices[id];
+    if (!words2) throw new Error(`scope guide: ${lang} has no words for the side service "${id}"`);
+    rows.push({ key: id, kind: 'side', icon: SIDE_ICONS[id], name: product.name, line: words2.line, prepare: product.handOver.slice(0, 3), get: product.receive.slice(0, 2), cta: cta(id) });
+  }
+});
+const optional = rows.filter((r) => r.kind !== 'step');
+const words = { summary: scope.summary, stepWords: scope.stepWords, extraWords: scope.extraWords, empty: scope.empty, states: scope.states };
+---
+
+<Base lang={lang} route="/services/scope/" title={scope.meta.title} description={scope.meta.description} ogImage={ogImage('default')} markdown="/services.md">
+  <div data-scope-guide data-lang={lang} data-words={JSON.stringify(words)}>
+    <section class="hp-sec sc-intro" aria-labelledby="sc-title">
+      <header class="hp-head">
+        <p class="hp-eyebrow">{scope.eyebrow}</p>
+        <h1 class="hp-title" id="sc-title">{scope.title}</h1>
+        <p class="hp-lede">{scope.lede}</p>
+      </header>
+      <div class="sc-map" id="map">
+        <ProcessBoard lang={lang} mode="guide" />
+      </div>
+    </section>
+
+    <section class="hp-sec sc-scope" aria-labelledby="sc-list-title">
+      <header class="sc-head">
+        <h2 class="sc-title" id="sc-list-title">{scope.listTitle}</h2>
+        <div class="sc-bar" data-sc-bar hidden>
+          <p class="sc-summary" aria-live="polite" tabindex="-1" data-sc-summary></p>
+          <a class="hp-more sc-tomap" href="#map" data-sc-tomap hidden>{scope.toMap}</a>
+          <button type="button" class="btn sc-clear" data-sc-clear>
+            <Icon name="x" size={15} />
+            <span>{scope.clear}</span>
+          </button>
+        </div>
+      </header>
+
+      <ol class="sc-list" data-sc-list>
+        {
+          rows.map((r) => (
+            <li class="sc-row" data-sc={r.key} data-kind={r.kind}>
+              <details class="sc-details" open>
+                <summary class="sc-sum">
+                  <span class="sc-mark" aria-hidden={r.icon ? 'true' : undefined}>
+                    {r.icon ? <Icon name={r.icon} size={16} /> : r.n}
+                  </span>
+                  <span class="sc-text">
+                    <span class="sc-name">{r.name}</span>
+                    <span class="sc-line">{r.line}</span>
+                  </span>
+                  <span class="sc-chev" aria-hidden="true">
+                    <Icon name="chevron-down" size={18} />
+                  </span>
+                </summary>
+                <div class="sc-more">
+                  <div class="sc-lists">
+                    <div>
+                      <p class="sc-label">{map.prepare}</p>
+                      <ul class="sc-points">
+                        {r.prepare.map((item) => (
+                          <li>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <p class="sc-label">{map.get}</p>
+                      <ul class="sc-points">
+                        {r.get.map((item) => (
+                          <li>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                  <p class="sc-cta">
+                    <a class="btn btn-solid" href={r.cta.href}>
+                      <span>
+                        {r.cta.label}
+                        {r.cta.serviceName && <span class="visually-hidden">: {r.cta.serviceName}</span>}
+                      </span>
+                      <Icon name="arrow-right" size={15} />
+                    </a>
+                    {r.cta.serviceName && (
+                      <span class="sc-cta-note">
+                        <span aria-hidden="true">{r.cta.serviceName}</span>
+                        {r.cta.byScope && <span>{r.cta.byScope}</span>}
+                      </span>
+                    )}
+                  </p>
+                </div>
+              </details>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="sc-consider" data-sc-consider hidden>
+        <h3 class="hp-group">{scope.consider}</h3>
+        <p class="sc-note">{scope.considerNote}</p>
+        <ul class="sc-clist">
+          {
+            optional.map((r) => (
+              <li class="sc-crow" data-sc-c={r.key} hidden>
+                <span class="sc-mark sc-mark--dashed" aria-hidden="true">
+                  {r.icon ? <Icon name={r.icon} size={16} /> : r.n}
+                </span>
+                <span class="sc-text">
+                  <span class="sc-name">{r.name}</span>
+                  <span class="sc-line">{r.line}</span>
+                  <a class="hp-more sc-clink" href={r.cta.href}>
+                    {r.cta.label}
+                    {r.cta.serviceName && <span class="visually-hidden">: {r.cta.serviceName}</span>}
+                    <Icon name="arrow-right" size={15} />
+                  </a>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="hp-sec sc-order" id="zapytanie" aria-labelledby="sc-order-title">
+      <header class="hp-head">
+        <p class="hp-eyebrow">{copy.order.eyebrow}</p>
+        <h2 class="hp-title" id="sc-order-title">{copy.order.title}</h2>
+        <p class="hp-lede">{copy.order.body}</p>
+      </header>
+      <EmailReveal label={copy.order.write} />
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { initScopeGuide } from '../scripts/scope-guide';
+
+  document.querySelectorAll<HTMLElement>('[data-scope-guide]').forEach(initScopeGuide);
+</script>
+
+<style>
+  .sc-intro .hp-title {
+    font-size: var(--fs-3xl);
+  }
+
+  .sc-intro .hp-lede {
+    max-width: 44rem;
+  }
+
+  .sc-map {
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+
+  .sc-scope {
+    padding-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+    max-width: var(--wide);
+  }
+
+  .sc-head {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 52rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .sc-title {
+    margin: 0;
+    font-size: var(--fs-2xl);
+  }
+
+  .sc-bar:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.25rem;
+  }
+
+  .sc-summary {
+    margin: 0;
+    font: 600 var(--fs-lg) / 1.4 var(--font-display);
+    color: var(--text);
+  }
+
+  .sc-bar[data-empty] .sc-summary {
+    font: 400 var(--fs-base) / 1.55 var(--font-body);
+    color: var(--text-2);
+  }
+
+  .sc-tomap[hidden],
+  .sc-clear[hidden] {
+    display: none;
+  }
+
+  .sc-clear {
+    padding: 0.55em 1em;
+    font-size: var(--fs-xs);
+    color: var(--text-2);
+  }
+
+  .sc-clear:hover {
+    color: var(--text);
+  }
+
+  .sc-list,
+  .sc-clist {
+    max-width: 52rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .sc-row,
+  .sc-crow {
+    display: block;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sc-row[hidden],
+  .sc-crow[hidden] {
+    display: none;
+  }
+
+  .sc-sum {
+    display: grid;
+    grid-template-columns: 2.1rem minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.85rem;
+    padding: 0.9rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .sc-sum::-webkit-details-marker {
+    display: none;
+  }
+
+  .sc-mark {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent) 16%, var(--bg));
+    font: 600 var(--fs-xs) / 1 var(--font-display);
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+
+  .sc-mark--dashed {
+    border-style: dashed;
+    background: transparent;
+    color: var(--text-2);
+  }
+
+  .sc-text {
+    display: grid;
+    gap: 0.2rem;
+    min-width: 0;
+    padding-top: 0.15rem;
+  }
+
+  .sc-name {
+    font: 600 var(--fs-base) / 1.35 var(--font-display);
+    color: var(--text);
+  }
+
+
+  .sc-line {
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+    color: var(--text-2);
+  }
+
+  .sc-chev {
+    padding-top: 0.45rem;
+    color: var(--text-3);
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .sc-details[open] .sc-chev {
+    transform: rotate(180deg);
+  }
+
+  .sc-sum:hover .sc-name {
+    text-decoration: underline;
+    text-decoration-color: var(--text-3);
+    text-underline-offset: 0.2em;
+  }
+
+  .sc-more {
+    display: grid;
+    gap: 1rem;
+    padding: 0 0 1.25rem 2.95rem;
+  }
+
+  .sc-lists {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem 2rem;
+  }
+
+  .sc-label {
+    margin: 0 0 0.5rem;
+    font: 600 var(--fs-xs) / 1.4 var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .sc-points {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sc-points li {
+    position: relative;
+    padding-left: 1.1rem;
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+    color: var(--text-2);
+  }
+
+  .sc-points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.75em;
+    width: 0.45rem;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .sc-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    margin: 0;
+  }
+
+  .sc-cta :global(svg) {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .sc-cta a:hover :global(svg) {
+    transform: translateX(3px);
+  }
+
+  .sc-cta-note {
+    display: grid;
+    font-size: var(--fs-sm);
+    line-height: 1.4;
+    color: var(--text-3);
+  }
+
+  .sc-consider:not([hidden]) {
+    display: block;
+    max-width: 52rem;
+    margin-top: 2.25rem;
+  }
+
+  .sc-note {
+    margin: -0.35rem 0 0.75rem;
+    font-size: var(--fs-sm);
+    color: var(--text-3);
+  }
+
+  /* a hint row: the item, its sentence and its service's link; it is added on the map */
+  .sc-crow:not([hidden]) {
+    display: grid;
+    grid-template-columns: 2.1rem minmax(0, 1fr);
+    gap: 0 0.85rem;
+    padding: 0.75rem 0;
+  }
+
+  .sc-crow .sc-name {
+    color: var(--text-2);
+  }
+
+  .sc-clink {
+    justify-self: start;
+    margin-top: 0.35rem;
+    font-size: var(--fs-xs);
+  }
+
+  .sc-order {
+    padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+
+  @media (max-width: 40rem) {
+    .sc-more {
+      padding-left: 0;
+    }
+  }
+</style>

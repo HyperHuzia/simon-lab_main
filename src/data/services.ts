@@ -34,13 +34,16 @@ export function groupsFor(lang: Lang): { id: GroupId; items: CatalogueItem[] }[]
 
 export type ServicePageProps = { id: ProductId };
 
+/** the static pages beside the products under /services/ (their own routes): no product may take their slugs */
+export const SERVICE_STATIC_SLUGS = ['terms', 'confidentiality', 'scope'] as const;
+
 /** the static paths of /services/<slug>/ in a language, for its one dynamic route (src/pages/[lang/]services/[slug].astro):
  * every product of the price list, its id as the slug in every language (ServicePage). Fails if any product slug would
- * collide with another product, a static page beside them (terms, confidentiality), or one of the retired landing-page
- * redirect slugs under public/. */
+ * collide with another product, a static page beside them (terms, confidentiality, the scope guide), or one of the
+ * retired landing-page redirect slugs under public/. */
 export function servicePaths(lang: Lang): { params: { slug: string }; props: ServicePageProps }[] {
   const products = PRODUCTS.map((p) => ({ params: { slug: p.id as string }, props: { id: p.id } }));
-  const taken = new Set<string>(['terms', 'confidentiality', ...SERVICE_REDIRECT_SLUGS[lang]]);
+  const taken = new Set<string>([...SERVICE_STATIC_SLUGS, ...SERVICE_REDIRECT_SLUGS[lang]]);
   for (const { params } of products) {
     if (taken.has(params.slug)) throw new Error(`services: the slug "${params.slug}" names two pages in ${lang}`);
     taken.add(params.slug);

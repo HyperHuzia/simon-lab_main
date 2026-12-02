@@ -25,8 +25,8 @@ const PRICE = {
 } satisfies Record<string, Money>;
 
 export type GroupId = 'calculations' | 'plant-design' | 'machines' | 'surveys' | 'facility';
-/** the groups in the order of the price list */
-export const GROUPS: GroupId[] = ['calculations', 'plant-design', 'machines', 'surveys', 'facility'];
+/** the groups in the order of the price list: plant design first, the calculations below it (the owner, 2026-12-01) */
+export const GROUPS: GroupId[] = ['plant-design', 'calculations', 'machines', 'surveys', 'facility'];
 
 /** what a price is for */
 export type UnitId = 'apparatus' | 'structure' | 'process-unit' | 'machine' | 'building' | 'facility' | 'undertaking' | 'application' | 'investment' | 'process';
@@ -74,13 +74,9 @@ export interface Product {
   example?: { doc?: string; film?: string; demo?: DemoId; batch?: true; media?: string[] };
 }
 
+// in the order of the price list (GROUPS); the catalogue reads it group by group
 export const PRODUCTS: Product[] = [
-  // 1. calculations and simulations
-  // the half-minute film, then the example report of a mixer with its CFD simulation, both from the demo host
-  { id: 'cfd', group: 'calculations', price: { from: PRICE.a, unit: 'apparatus' }, lead: { hours: 24 }, apps: ['mechgraph'], example: { film: 'symulacja-cfd', doc: 'raport-cfd' } },
-  // the half-minute film of the steel tower of a bucket elevator
-  { id: 'strength-calculations', group: 'calculations', price: { from: PRICE.a, unit: 'structure' }, lead: { hours: 24 }, apps: ['mechgraph'], example: { film: 'obliczenia-mes' } },
-  // 2. plant design, per process unit: the P&ID first, then the three stages in their order (STAGES)
+  // 1. plant design, per process unit: the P&ID first, then the three stages in their order (STAGES)
   // the half-minute film, then the batch on the diagram, in a loop while in view
   { id: 'pid-simulation', group: 'plant-design', price: { from: PRICE.b, unit: 'process-unit' }, lead: { weeks: 1, from: true }, apps: ['processview'], example: { film: 'schemat-pid', batch: true } },
   {
@@ -111,6 +107,11 @@ export const PRODUCTS: Product[] = [
     // the film, then the same unit as the detailed design to rotate, then the cabinet and the drawings
     example: { film: 'projekt-wykonawczy', demo: 'naoh-wykonawczy', media: ['ig-open', 'doc-16', 'doc-06', 'doc-11'] },
   },
+  // 2. calculations and simulations
+  // the half-minute film, then the example report of a mixer with its CFD simulation, both from the demo host
+  { id: 'cfd', group: 'calculations', price: { from: PRICE.a, unit: 'apparatus' }, lead: { hours: 24 }, apps: ['mechgraph'], example: { film: 'symulacja-cfd', doc: 'raport-cfd' } },
+  // the half-minute film of the steel tower of a bucket elevator
+  { id: 'strength-calculations', group: 'calculations', price: { from: PRICE.a, unit: 'structure' }, lead: { hours: 24 }, apps: ['mechgraph'], example: { film: 'obliczenia-mes' } },
   // 3. machines and automation
   // the film of the machine assembled part by part, then the inline pump-mixer to rotate (and take apart, in its own viewer)
   { id: 'assembly-drawings', group: 'machines', price: { from: PRICE.b, unit: 'machine' }, lead: { weeks: 1 }, apps: ['mechgraph'], example: { film: 'rysunki-zlozeniowe', demo: 'inliner' } },

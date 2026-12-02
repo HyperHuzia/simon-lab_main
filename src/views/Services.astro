@@ -1,8 +1,11 @@
 ---
-// The engineering services page (/services/), where "Services" in the header leads, in four parts and nothing more:
+// The engineering services page (/services/), where "Services" in the header leads, in five parts and nothing more:
 // the owner's slogan with the three-sentence lead under it, a calm mosaic of looping scenes on the right fading into
-// the background towards the headline, and the contact block (under it on a phone); the open price list as expanding
-// cards in their groups, nothing under them; the terms of cooperation in brief, with the two legal documents one per
+// the background towards the headline, and the contact block (under it on a phone); the map of a typical investment
+// process as a preview (services/ProcessBoard: the road from the business idea to commissioning walked once, every
+// field a link into the scope guide, /services/scope/, with the question and the button to the guide under it);
+// the open price list as expanding cards in their groups (plant design first), nothing under them; the terms of
+// cooperation in brief, with the two legal documents one per
 // line (the general terms of order execution, the general terms of confidentiality); the invitation to write, with
 // one "Write to us" (no form).
 // Both "Write to us" buttons are `EmailReveal`: a click shows the selectable address in the button's place, with no
@@ -11,6 +14,7 @@
 // src/content/services (per language), prices from src/data/price-list.ts.
 import EmailReveal from '../components/EmailReveal.astro';
 import Icon from '../components/Icon.astro';
+import ProcessBoard from '../components/services/ProcessBoard.astro';
 import Rich from '../components/services/Rich.astro';
 import ServiceLoop from '../components/services/ServiceLoop.astro';
 import ServiceTiles from '../components/services/ServiceTiles.astro';
@@ -96,6 +100,24 @@ const jsonLd = {
       <p>{copy.hero.contact}</p>
       <EmailReveal label={copy.order.write} />
     </aside>
+  </section>
+
+  {/* the map of a typical investment process as a preview: before the prices, the road from the idea to
+     commissioning, every field a way into the scope guide */}
+  <section class="hp-sec sv-process" id="process" aria-labelledby="sv-process-title" data-process-preview>
+    <header class="hp-head">
+      <p class="hp-eyebrow">{copy.processMap.eyebrow}</p>
+      <h2 class="hp-title" id="sv-process-title">{copy.processMap.title}</h2>
+      <p class="hp-lede">{copy.processMap.lede}</p>
+    </header>
+    <ProcessBoard lang={lang} mode="preview" />
+    <div class="sv-guide">
+      <p>{copy.processMap.guide.question}</p>
+      <a class="btn btn-solid" href={path('/services/scope/', lang)}>
+        <span>{copy.processMap.guide.link}</span>
+        <Icon name="arrow-right" size={15} />
+      </a>
+    </div>
   </section>
 
   <section class="hp-sec sv-prices" id="prices" aria-labelledby="sv-prices-title">
@@ -299,6 +321,29 @@ const jsonLd = {
 
   .sv-order {
     padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+
+  /* under the preview: the question and the button into the scope guide */
+  .sv-guide {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.5rem;
+    margin-top: 1.75rem;
+  }
+
+  .sv-guide p {
+    margin: 0;
+    font: 600 var(--fs-lg) / 1.4 var(--font-display);
+    color: var(--text);
+  }
+
+  .sv-guide :global(svg) {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .sv-guide a:hover :global(svg) {
+    transform: translateX(3px);
   }
 
   @media (max-width: 1023px) {

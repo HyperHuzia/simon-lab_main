@@ -1,6 +1,7 @@
 // Cross-language route and built-page invariants of the services pages (after a build): the nine retired landing-page
-// redirects (three localized slugs per language, pointing to /services/ of their language), the catalogue (expanding
-// cards and registered looping scenes, which come from the media export's manifest), every product page of the price
+// redirects (three localized slugs per language, pointing to /services/ of their language), the catalogue (the process
+// map before the price list, the groups in their order, expanding cards and registered looping scenes, which come from
+// the media export's manifest), every product page of the price
 // list (the same slug in every language; a film where the example has one, above the example document), the two legal
 // pages (version date and EEA wording), and the privacy note's facts about them.
 import assert from 'node:assert/strict';
@@ -9,7 +10,8 @@ import path from 'node:path';
 import { ADS_ON } from '../src/config.ts';
 import { FILMS, filmFor } from '../src/data/films.ts';
 import { HERO_LOOPS, LOOPS, loopFor } from '../src/data/loops.ts';
-import { PRODUCTS, SERVICE_REDIRECT_SLUGS } from '../src/data/price-list.ts';
+import { GROUPS, PRODUCTS, SERVICE_REDIRECT_SLUGS } from '../src/data/price-list.ts';
+import { PROCESS, SIDE_SERVICES } from '../src/data/process-map.ts';
 import { langFromPath, switchLang } from '../src/i18n/config.ts';
 import { t } from '../src/i18n/ui.ts';
 
@@ -82,6 +84,8 @@ const pages = [
   ...PRODUCTS.map((p) => ({ route: `/services/${p.id}/`, reveals: 1, what: 'one address reveal beside the price' })),
   { route: '/services/terms/', reveals: 1, what: 'one address reveal at the end of the terms' },
   { route: '/services/confidentiality/', reveals: 0, what: 'no contact button in the confidentiality terms' },
+  // the scope guide: one "Write to us" at the end, under the chosen scope
+  { route: '/services/scope/', reveals: 1, what: 'one address reveal at the end of the scope guide' },
 ];
 for (const page of pages) {
   const group = same(page.route);
@@ -112,6 +116,69 @@ for (const [i, route] of same('/services/').entries()) {
     const linkMatches = body.match(new RegExp(`href="${serviceHref}"`, 'g')) ?? [];
     assert.ok(linkMatches.length >= 2, `${route}: card ${p.id} links to ${serviceHref} in header (no-JS) and inside panel`);
   }
+}
+
+// the hub's order: the process map's preview between the hero and the price list, its fields in the order of
+// src/data/process-map.ts, each a link into the scope guide of the page's language with that item selected alone (a
+// step by its number, a side service by its id), and the button to the guide under it; then the price list's groups
+// in the order of GROUPS (plant design first)
+let mapFields = 0;
+const guideOf = (prefix) => `${prefix}/services/scope/`;
+for (const [i, route] of same('/services/').entries()) {
+  const html = read(route);
+  const langPrefix = i === 0 ? '' : `/${languages[i]}`;
+  const mapAt = html.search(/<section\b[^>]*\bdata-process-preview\b/);
+  const pricesAt = html.search(/<section\b[^>]*\bid="prices"/);
+  assert.ok(mapAt > html.search(/<\/aside>/) && mapAt < pricesAt, `${route}: the process map's preview after the hero and before the price list`);
+  const map = html.slice(mapAt, pricesAt);
+  const fields = [...map.matchAll(/<li class="pm-field"[^>]*>\s*<a\b[^>]*?\bhref="([^"]+)"/g)].map((m) => m[1]);
+  const want = PROCESS.map((_, k) => `${guideOf(langPrefix)}#zakres=${k + 1}`);
+  assert.deepEqual(fields, want, `${route}: the preview's ${PROCESS.length} fields lead into the guide, in order`);
+  for (const id of SIDE_SERVICES) assert.ok(map.includes(`href="${guideOf(langPrefix)}#zakres=${id}"`), `${route}: the preview's side service ${id} leads into the guide`);
+  assert.match(map, new RegExp(`<a class="btn btn-solid" href="${guideOf(langPrefix)}"`), `${route}: the button to the scope guide under the preview`);
+  assert.doesNotMatch(map, /data-email-reveal|<form\b|<button\b/, `${route}: no contact button, form or other button in the preview`);
+  const groups = [...html.matchAll(/\bid="sv-group-([a-z-]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(groups, GROUPS, `${route}: the price list's groups in the order of GROUPS`);
+  mapFields += fields.length;
+}
+
+// the scope guide: in the sitemap; its board left out without JavaScript, the list of every step and side service in
+// track order in the HTML (each with its link: the start to the inquiry at the end of the page, the others to their
+// service's page in the page's language), the summary announced politely, no prices or lead times in the list
+const SCOPE_ORDER = [...new Set(PROCESS.flatMap((f) => [f.id, ...(f.sides ?? [])]))];
+for (const [i, route] of same('/services/scope/').entries()) {
+  const html = read(route);
+  const langPrefix = i === 0 ? '' : `/${languages[i]}`;
+  if (sitemap) assert.ok(sitemap.includes(`https://simon-lab.org${route}`), `${route}: in sitemap-0.xml`);
+  assert.match(html, /<div class="pm" data-pm data-mode="guide"/, `${route}: the board in its guide mode`);
+  const rows = [...html.matchAll(/<li class="sc-row" data-sc="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(rows, SCOPE_ORDER, `${route}: every step and side service in the list, in track order`);
+  const list = html.slice(html.search(/data-sc-list/), html.search(/data-sc-consider/));
+  const links = [...list.matchAll(/class="sc-cta"[^>]*>\s*<a\b[^>]*?\bhref="([^"]+)"/g)].map((m) => m[1]);
+  const service = (key) => PROCESS.find((f) => f.id === key)?.service ?? (SIDE_SERVICES.includes(key) ? key : undefined);
+  assert.deepEqual(links, SCOPE_ORDER.map((k) => (service(k) ? `${langPrefix}/services/${service(k)}/` : '#zapytanie')), `${route}: each row's link`);
+  const gap = '(?:\\s|\\u00a0|&nbsp;|&#160;)*';
+  const priceOrLead = new RegExp(`\\d${gap}(?:zł|€)|€${gap}\\d|\\d${gap}(?:hours?|godzin[ya]?|Stunden?|weeks?|tygodni[ea]?|Wochen?|months?|miesiąc|miesięcy|Monate?)\\b`);
+  assert.doesNotMatch(list, priceOrLead, `${route}: no prices or lead times in the list`);
+  // the list is read-only (the owner, 2026-12-03): no switch and no extra-service badge in it or in "To consider",
+  // whose rows each carry their service's link
+  const hints = html.slice(html.search(/data-sc-consider/), html.search(/\bid="zapytanie"/));
+  assert.doesNotMatch(list + hints, /role="switch"|sc-switch|sc-tag|aria-checked/, `${route}: no switch or badge in the list`);
+  const optionalKeys = SCOPE_ORDER.filter((k) => SIDE_SERVICES.includes(k) || PROCESS.find((f) => f.id === k)?.optional);
+  const hintRows = [...hints.matchAll(/<li class="sc-crow" data-sc-c="([^"]+)"[^>]*>[\s\S]*?class="hp-more sc-clink"[^>]*?\bhref="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(hintRows, optionalKeys, `${route}: "To consider" has every optional item, each with its service's link`);
+  assert.match(html, /<p class="sc-summary" aria-live="polite"/, `${route}: the summary announced politely`);
+  assert.match(html, /\bid="zapytanie"/, `${route}: the closing block keeps #zapytanie`);
+}
+
+// the detailed design's short name (the owner, 2026-12-02): the page's heading and title, no longer the long one
+const SHORT = { en: 'Detailed design', pl: 'Projekt wykonawczy', de: 'Ausführungsplanung' };
+for (const [i, route] of same('/services/detailed-design/').entries()) {
+  const html = read(route);
+  const name = SHORT[languages[i]];
+  assert.match(html, new RegExp(`<h1\\b[^>]*>\\s*${name}\\s*</h1>`), `${route}: the heading is "${name}"`);
+  assert.match(html, new RegExp(`<title>${name} \\|`), `${route}: the title starts with "${name}"`);
+  assert.doesNotMatch(html, /technologia, mechanika, automatyka|process, mechanical, automation<|Verfahrenstechnik, Mechanik, Automatisierung</, `${route}: no long name`);
 }
 
 // registered looping scenes: every entry is a clip of the media export's manifest (a WebM and an MP4 of about 350 kB
@@ -249,6 +316,7 @@ for (const [i, route] of same('/privacy/').entries()) {
 
 console.log(
   `service checks: ${checked} pages, ${redirects} redirects, ${PRODUCTS.length} expanding cards × ${languages.length} languages, ` +
+    `${mapFields} preview fields into the scope guide, groups in the order ${GROUPS.join(', ')}, ` +
     `${presentLoops.length} exported loop(s) (${presentLoops.join(', ') || 'none'})` +
     (pendingMissingLoops.length ? `, ${pendingMissingLoops.length} pending loop(s) not exported yet (${pendingMissingLoops.join(', ')})` : '') +
     (missingActiveLoops.length ? `, ${missingActiveLoops.length} non-pending loop(s) missing (${missingActiveLoops.join(', ')})` : '') +
