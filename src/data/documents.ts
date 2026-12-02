@@ -7,8 +7,8 @@ import type { Lang } from '../i18n/config';
 import { DEMO_HOST } from './demos';
 
 export interface ExampleDocument {
-  /** the file on the server: <DEMO_HOST>/docs/<file> */
-  file: string;
+  /** the file on the server per page language: <DEMO_HOST>/docs/<file> */
+  file: Record<Lang, string>;
   /** the media id of the thumbnail in the export */
   thumb: string;
   /** the title under the thumbnail */
@@ -18,14 +18,19 @@ export interface ExampleDocument {
 }
 
 export const DOCUMENTS: Record<string, ExampleDocument> = {
-  // the anonymized process report of the mixer with the results of its CFD simulation (36 pages, 8.8 MB); the
-  // thumbnail is page 12, the velocity sections
+  // the anonymized process report of the mixer with the results of its CFD simulation (43 pages): the Polish edition
+  // on the Polish pages, the English one on the English and German pages; the thumbnail is the page of the velocity
+  // sections
   'raport-cfd': {
-    file: 'raport-procesowy-mieszalnik-przyklad.95ba4cf8.pdf',
+    file: {
+      pl: 'raport-procesowy-mieszalnik-przyklad.4aded0a2.pdf',
+      en: 'process-report-mixer-sample.622b49f0.pdf',
+      de: 'process-report-mixer-sample.622b49f0.pdf',
+    },
     thumb: 'doc-cfd-raport',
     title: { pl: 'Raport procesowy mieszalnika z symulacją CFD', en: 'Process report of a mixer with a CFD simulation', de: 'Prozessbericht eines Rührbehälters mit CFD-Simulation' },
-    note: { pl: 'wydanie pokazowe, 36 stron, PDF, 8,8 MB', en: 'sample edition, 36 pages, PDF, 8.8 MB', de: 'Musterausgabe, 36 Seiten, PDF, 8,8 MB' },
+    note: { pl: 'wydanie pokazowe, 43 strony, PDF, 2,8 MB', en: 'sample edition, 43 pages, PDF, 3.3 MB', de: 'Musterausgabe auf Englisch, 43 Seiten, PDF, 3,3 MB' },
   },
 };
 
-export const documentUrl = (doc: ExampleDocument) => `${DEMO_HOST}/docs/${doc.file}`;
+export const documentUrl = (doc: ExampleDocument, lang: Lang) => `${DEMO_HOST}/docs/${doc.file[lang]}`;

@@ -469,9 +469,9 @@ export const WORDS: Record<string, Localized> = {
     de: { alt: 'Ein Standbild aus dem Film: der aufgeschnittene Rührbehälter, das Rührorgan an seiner Welle und die Bahnen der Partikel, die die Flüssigkeit mitträgt.' },
   },
   'doc-cfd-raport': {
-    en: { alt: 'Page 12 of the example process report: the liquid velocity in two vertical sections and one horizontal section of the stirred tank, with the flow directions.' },
-    pl: { alt: 'Strona 12 przykładowego raportu procesowego: prędkość cieczy w dwóch przekrojach pionowych i jednym poziomym zbiornika z mieszadłem, z kierunkami przepływu.' },
-    de: { alt: 'Seite 12 des Beispiel-Prozessberichts: die Flüssigkeitsgeschwindigkeit in zwei senkrechten und einem waagerechten Schnitt des Rührbehälters, mit den Strömungsrichtungen.' },
+    en: { alt: 'A page of the example process report: the liquid velocity in two vertical sections and one horizontal section of the stirred tank, with the flow directions.' },
+    pl: { alt: 'Strona przykładowego raportu procesowego: prędkość cieczy w dwóch przekrojach pionowych i jednym poziomym zbiornika z mieszadłem, z kierunkami przepływu.' },
+    de: { alt: 'Eine Seite des Beispiel-Prozessberichts: die Flüssigkeitsgeschwindigkeit in zwei senkrechten und einem waagerechten Schnitt des Rührbehälters, mit den Strömungsrichtungen.' },
   },
   // short silent looping scenes on the services hub (src/data/loops.ts): the media ids of the exported clips
   'loop-cfd': {

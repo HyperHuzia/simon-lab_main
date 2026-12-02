@@ -23,7 +23,7 @@ const thumb = doc ? media(doc.thumb) : undefined;
 
 {
   doc && thumb && (
-    <a class="dtile" data-doc data-href={documentUrl(doc)} data-host={DEMO_HOST} data-timeout={DEMO_PING_TIMEOUT}>
+    <a class="dtile" data-doc data-href={documentUrl(doc, lang)} data-host={DEMO_HOST} data-timeout={DEMO_PING_TIMEOUT}>
       <Figure item={thumb} lang={lang} tile bare sizes="(min-width: 1024px) 40vw, 100vw" />
       <span class="dtile-title">{doc.title[lang]}</span>
       <span class="dtile-note">{doc.note[lang]}</span>
