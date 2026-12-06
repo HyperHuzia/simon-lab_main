@@ -383,9 +383,9 @@ export const WORDS: Record<string, Localized> = {
     de: { alt: 'Eine Prozesshalle mit einem Rührbehälter auf einer Stahlbühne und einer Zentrifuge; davor sitzt Szymon auf einem Holzstuhl, mit Vollmaske.', caption: 'Inbetriebnahme, der entspannte Teil' },
   },
   'team-homelab': {
-    en: { alt: 'A basement corner with several desktop computers, a router and a laptop on a yellow steel post, cables everywhere.', caption: 'HomeLab Enterprises, mid-reorganisation' },
-    pl: { alt: 'Kąt piwnicy z kilkoma komputerami, routerem i laptopem na żółtym stalowym słupku, wszędzie kable.', caption: 'HomeLab Enterprises w trakcie reorganizacji' },
-    de: { alt: 'Eine Kellerecke mit mehreren Rechnern, einem Router und einem Laptop auf einem gelben Stahlpfosten, überall Kabel.', caption: 'HomeLab Enterprises, mitten in der Umstrukturierung' },
+    en: { alt: 'A basement niche with wooden shelves on yellow steel posts: two small computers, a disk enclosure and a network switch with coloured cables on the middle shelf, several tower computers below, a UPS standing at the side and a monitor on top.', caption: 'HomeLab Enterprises, mid-reorganisation' },
+    pl: { alt: 'Wnęka w piwnicy z drewnianymi półkami na żółtych stalowych słupkach: na środkowej półce dwa małe komputery, obudowa dysku i switch z kolorowymi kablami, niżej kilka komputerów typu tower, z boku stojący UPS, na górze monitor.', caption: 'HomeLab Enterprises w trakcie reorganizacji' },
+    de: { alt: 'Eine Kellernische mit Holzregalen an gelben Stahlpfosten: auf dem mittleren Regal zwei kleine Rechner, ein Festplattengehäuse und ein Netzwerk-Switch mit bunten Kabeln, darunter mehrere Tower-Rechner, seitlich eine stehende USV, oben ein Monitor.', caption: 'HomeLab Enterprises, mitten in der Umstrukturierung' },
   },
   // the services pages: the posters of the models to rotate and of the films (demo host), the example report's page
   'demo-hala': {

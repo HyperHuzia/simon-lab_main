@@ -2380,7 +2380,7 @@
     "team-homelab": {
       "kind": "image",
       "width": 1920,
-      "height": 1080,
+      "height": 1440,
       "avif": [
         {
           "w": 640,
@@ -2409,7 +2409,7 @@
           "src": "/media/team/team-homelab-1920.webp"
         }
       ],
-      "bg": "#272727"
+      "bg": "#070707"
     },
     "demo-hala": {
       "kind": "image",
