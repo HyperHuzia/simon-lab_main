@@ -1,5 +1,5 @@
 ---
-// Site header: logo, eight links (the last one the beta page, a link like the others) and a discreet language menu.
+// Site header: logo, nine links (the last one the beta page, a link like the others) and a discreet language menu.
 // "Sign in" (the platform) has its place reserved: it shows again when SIGN_IN is set in src/config.ts. Below 1240px
 // the links move into a menu panel; the language menu stays in the bar. Strings carry data-ui / data-ui-aria keys so
 // the single 404 page can swap them (src/pages/404.astro).
@@ -20,6 +20,7 @@ const nav = [
   { href: `${home}#mission`, key: 'nav.mission', match: null },
   { href: path('/apps/', lang), key: 'nav.apps', match: '/apps/' },
   { href: path('/services/', lang), key: 'nav.services', match: '/services/' },
+  { href: 'https://projects.simon-lab.org/', key: 'nav.projects', match: null },
   { href: path('/knowledge/', lang), key: 'nav.knowledge', match: '/knowledge/' },
   { href: path('/roadmap/', lang), key: 'nav.roadmap', match: '/roadmap/' },
   { href: path('/team/', lang), key: 'nav.team', match: '/team/' },
@@ -197,7 +198,7 @@ const current = (match: string | null) => (match && route.startsWith(match) ? 'p
 
   .nav a:not(.signin) {
     display: block;
-    padding: 0.5rem 0.7rem;
+    padding: 0.5rem 0.5rem;
     font: 500 var(--fs-sm) / 1 var(--font-display);
     color: var(--text-2);
     text-decoration: none;
